@@ -1,0 +1,37 @@
+"use client";
+
+import { actions, useWorld } from "@/lib/store";
+
+const NAV = [
+  { label: "About", section: "about" },
+  { label: "Research", section: "research" },
+  { label: "Workbench", section: "workbench" },
+  { label: "Contact", section: "contact" },
+] as const;
+
+export function TopBar() {
+  const focusedId = useWorld((s) => s.focusedId);
+  return (
+    <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-4 px-4 py-4 md:px-7 md:py-5">
+      <button
+        type="button"
+        className="pointer-events-auto font-mono text-sm tracking-wide text-slate-300 transition-colors hover:text-white"
+        onClick={() => focusedId && actions.unfocus()}
+        aria-label={focusedId ? "Back to overview" : "localhost home"}
+      >
+        <span className="text-cyan-300">~/</span>localhost
+        <span className="ml-3 hidden text-slate-500 sm:inline">Mansi Aher</span>
+      </button>
+      <nav aria-label="Sections" className="pointer-events-auto flex items-center gap-1">
+        {NAV.map((n) => (
+          <button key={n.label} type="button" className="nav-link hidden lg:inline-flex" onClick={() => actions.openQuickView(n.section)}>
+            {n.label}
+          </button>
+        ))}
+        <button type="button" className="btn btn--small ml-2" onClick={() => actions.openQuickView()}>
+          Quick View
+        </button>
+      </nav>
+    </header>
+  );
+}
