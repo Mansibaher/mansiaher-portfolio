@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { INDEXABLE, SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -15,6 +15,7 @@ export const metadata: Metadata = {
   description,
   openGraph: { title: SITE_NAME, description, type: "website" },
   twitter: { card: "summary", title: SITE_NAME, description },
+  ...(INDEXABLE ? {} : { robots: { index: false, follow: false } }),
 };
 
 // Runs before first paint on the homepage only. Shows the boot sequence for

@@ -130,13 +130,11 @@ export const projects: Project[] = [
     ],
     results: [
       { label: "Leak-node localization, Anytown (22 nodes)", value: "84.5% accuracy", source: "Random Forest, macro-F1 0.85. Printed in the thesis notebook." },
-      { label: "Leak detection, LeakDB (21,120 samples)", value: "96.4% accuracy", source: "Random Forest. Reported in the Spring 2026 defense slides." },
-      { label: "Precision / recall / F1 (same run)", value: "95.8% / 96.1% / 95.9%", source: "Spring 2026 defense slides" },
     ],
-    resultsNote: "Each number shows its source. Detection and localization are different tasks, so they aren't directly comparable.",
+    resultsNote: "Only results reproduced in the thesis notebooks are shown. Leak-detection results will be added once they are reproduced.",
     roadmap: [
       { label: "Simulation pipeline", state: "done", detail: "EPANET network with controlled leak injection" },
-      { label: "LeakDB evaluation", state: "done", detail: "Detection and node localization" },
+      { label: "LeakDB evaluation", state: "done", detail: "Leak-node localization on the Anytown network" },
       { label: "Hardware testbed", state: "planned", detail: "Real sensors and sensor-noise modeling" },
       { label: "Sequence models", state: "planned", detail: "CNN/LSTM on pressure time series" },
       { label: "Monitoring dashboard", state: "planned", detail: "Real-time view of network sensors" },
@@ -151,7 +149,7 @@ export const projects: Project[] = [
     accent: "cyan",
     missing: [
       "Thesis PDF or link (final document not found locally)",
-      "Confirm the 96.4% LeakDB result and its notebook",
+      "Leak-detection results, once reproduced in a notebook",
       "Testbed (3-fold CV) results if they should appear",
       "Any figures you'd like shown (confusion matrix, network diagram)",
     ],
@@ -262,7 +260,7 @@ export const projects: Project[] = [
       },
     ],
     results: [],
-    resultsNote: "The repository doesn't record evaluation metrics yet, so none are shown.",
+    resultsNote: "Evaluation metrics are not yet available: the repository doesn't record them, so none are shown.",
     roadmap: [],
     links: [{ label: "GitHub", url: "https://github.com/Mansibaher/BrainTumorClassifier" }],
     demo: {

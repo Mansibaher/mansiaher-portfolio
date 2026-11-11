@@ -19,8 +19,9 @@ npm start          # serve the production build
 Requires Node 20.9 or newer. On Windows PowerShell, pass a port with
 `npx next dev -p 3001` (PowerShell drops the `--` in `npm run dev -- -p 3001`).
 
-Set `NEXT_PUBLIC_SITE_URL` when deploying so canonical URLs and `sitemap.xml`
-use the real domain. Nothing has been deployed. See [DEPLOY.md](DEPLOY.md).
+Set `NEXT_PUBLIC_SITE_URL` for production so canonical URLs and `sitemap.xml`
+use the real domain (see `.env.example`). Vercel previews use their own URL and
+are marked `noindex` automatically. Nothing has been deployed. See [DEPLOY.md](DEPLOY.md).
 
 ## What's here
 

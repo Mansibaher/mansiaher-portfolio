@@ -144,7 +144,7 @@ export function ResearchSection({ onOpenProject }: { onOpenProject?: (id: string
           <Link className="btn btn--small" href={`/?project=${thesis.id}`}>Explore the lab in 3D</Link>
         )}
         <Link className="btn btn--small" href={`/projects/${thesis.id}`}>Full project page</Link>
-        <Placeholder>Thesis PDF link to be added</Placeholder>
+        <Placeholder>Thesis PDF not yet available</Placeholder>
       </div>
     </div>
   );
