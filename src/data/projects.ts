@@ -110,7 +110,6 @@ export const projects: Project[] = [
         { name: "Hydraulic simulation", detail: "EPANET/WNTR networks with controlled leak injection. Benchmark scenarios come from LeakDB." },
         { name: "Pressure residuals", detail: "Features are ΔP = P(baseline) − P(leak) at each sensor node, e.g. X = (ΔP₁ … ΔP₂₂)." },
         { name: "Models", detail: "Random Forest plus baseline classifiers (XGBoost, SVM) for detection and node localization." },
-        { name: "Validation", detail: "5-fold cross-validation, scenario holdout and noise-robustness tests (0–20% noise)." },
       ],
     },
     decisions: [
@@ -122,10 +121,6 @@ export const projects: Project[] = [
       {
         challenge: "Weak signal at some nodes",
         solution: "Per-node analysis showed which locations are hard to localize (nodes 14, 17, 21 and 22 on Anytown), guiding where sensors and features matter most.",
-      },
-      {
-        challenge: "Generalizing beyond one scenario",
-        solution: "Scenario-holdout validation and injected sensor noise test whether the model learns hydraulics rather than memorizing cases.",
       },
     ],
     results: [

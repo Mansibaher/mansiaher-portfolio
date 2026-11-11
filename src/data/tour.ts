@@ -91,7 +91,7 @@ export const TOUR_ZONES: TourZone[] = [
       {
         kicker: "Detect",
         title: "Follow the evidence to the leak",
-        body: `${layer(water, "Models")} ${layer(water, "Validation")}`,
+        body: layer(water, "Models"),
       },
     ],
   },
