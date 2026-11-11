@@ -1,17 +1,23 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Component, type ReactNode, useEffect, useState } from "react";
+import { Component, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { getProject, projectIndex, projects } from "@/data/projects";
 import { actions, getWorld, setWorld, useWorld } from "@/lib/store";
+import { entrance } from "@/lib/entrance";
 import { layoutFor } from "@/lib/layout";
 import { ProjectPanel } from "./ui/ProjectPanel";
 import { DemoOverlay } from "./ui/DemoOverlay";
 import { QuickView } from "./ui/QuickView";
 import { PlatformLabels } from "./ui/PlatformLabels";
 import { TopBar } from "./ui/TopBar";
+import { Landing } from "./ui/Landing";
+import { BootSequence } from "./ui/BootSequence";
 
-const Experience = dynamic(() => import("./scene/Experience"), { ssr: false });
+const loadExperience = () => import("./scene/Experience");
+const Experience = dynamic(loadExperience, { ssr: false });
 
 function hasWebGL() {
   try {
@@ -22,7 +28,7 @@ function hasWebGL() {
   }
 }
 
-/** Falls back to the static message + Quick View if the 3D scene throws. */
+/** Falls back to the landing + Quick View if the 3D scene throws. */
 class SceneBoundary extends Component<{ children: ReactNode; onError: () => void }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
@@ -37,15 +43,31 @@ class SceneBoundary extends Component<{ children: ReactNode; onError: () => void
   }
 }
 
+const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+
 export default function Portfolio() {
   const [mode, setMode] = useState<"checking" | "3d" | "fallback">("checking");
+  const [engine, setEngine] = useState<Promise<unknown> | null>(null);
+  const root = useRef<HTMLElement>(null);
+  const track = useRef<HTMLDivElement>(null);
+  const flying = useRef<gsap.core.Tween | null>(null);
   const focusedId = useWorld((s) => s.focusedId);
   const ready = useWorld((s) => s.sceneReady);
+  const entered = useWorld((s) => s.entered);
+  const overlayOpen = useWorld((s) => s.quickViewOpen || s.demoOpen);
+
+  const applyProgress = useCallback((p: number) => {
+    entrance.progress = p;
+    root.current?.style.setProperty("--entry", p.toFixed(4));
+    const s = getWorld();
+    if (!s.entered && p >= 0.985) setWorld({ entered: true });
+    else if (s.entered && p < 0.95 && !s.focusedId) setWorld({ entered: false, hoveredId: null });
+  }, []);
 
   useEffect(() => {
     const ok = hasWebGL();
     setMode(ok ? "3d" : "fallback");
-    if (!ok) actions.openQuickView();
+    if (ok) setEngine(loadExperience());
 
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
     const applyMotion = () => setWorld({ reducedMotion: mq.matches });
@@ -59,9 +81,14 @@ export default function Portfolio() {
     applyLayout();
     window.addEventListener("resize", applyLayout);
 
-    // Deep link: /?project=water-leak
+    // Direct links skip the entrance: /?project=water-leak or /#work.
     const requested = new URLSearchParams(window.location.search).get("project");
-    if (ok && getProject(requested)) window.setTimeout(() => actions.focus(requested!), 500);
+    const deep = ok && !!getProject(requested);
+    if (deep || (ok && window.location.hash === "#work")) {
+      window.scrollTo(0, maxScroll());
+      applyProgress(1);
+      if (deep) window.setTimeout(() => actions.focus(requested!), 400);
+    }
 
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -84,76 +111,132 @@ export default function Portfolio() {
       window.removeEventListener("resize", applyLayout);
       window.removeEventListener("keydown", onKey);
     };
+  }, [applyProgress]);
+
+  // The scroll entrance: one ScrollTrigger over a short runway, lightly smoothed.
+  useEffect(() => {
+    if (mode !== "3d" || !track.current) return;
+    gsap.registerPlugin(ScrollTrigger);
+    // Always map the full runway 0 → 1, even when a direct link already jumped
+    // to the end; otherwise scrolling back up could never leave the world.
+    const proxy = { p: entrance.progress };
+    const tween = gsap.fromTo(proxy, { p: 0 }, {
+      p: 1,
+      ease: "none",
+      immediateRender: false,
+      onUpdate: () => applyProgress(proxy.p),
+      scrollTrigger: {
+        trigger: track.current,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: getWorld().reducedMotion ? true : 0.6,
+        invalidateOnRefresh: true,
+      },
+    });
+    return () => {
+      tween.scrollTrigger?.kill();
+      tween.kill();
+    };
+  }, [mode, applyProgress]);
+
+  // Anything that needs the world (Quick View's "Explore in 3D", deep links) lands there.
+  useEffect(() => {
+    if (focusedId && entrance.progress < 1) {
+      flying.current?.kill();
+      window.scrollTo(0, maxScroll());
+      applyProgress(1);
+    }
+  }, [focusedId, applyProgress]);
+
+  // While a project, demo or Quick View is open, the page itself shouldn't scroll.
+  useEffect(() => {
+    const lock = !!focusedId || overlayOpen;
+    document.documentElement.style.overflow = lock ? "hidden" : "";
+    return () => {
+      document.documentElement.style.overflow = "";
+    };
+  }, [focusedId, overlayOpen]);
+
+  // Any scroll input takes back control from an in-progress jump.
+  useEffect(() => {
+    const cancel = () => {
+      flying.current?.kill();
+      flying.current = null;
+    };
+    window.addEventListener("wheel", cancel, { passive: true });
+    window.addEventListener("touchstart", cancel, { passive: true });
+    return () => {
+      window.removeEventListener("wheel", cancel);
+      window.removeEventListener("touchstart", cancel);
+    };
   }, []);
 
+  const flyTo = useCallback((y: number, then?: () => void) => {
+    flying.current?.kill();
+    if (getWorld().reducedMotion) {
+      window.scrollTo(0, y);
+      then?.();
+      return;
+    }
+    const proxy = { y: window.scrollY };
+    flying.current = gsap.to(proxy, {
+      y,
+      duration: Math.min(1.6, 0.6 + Math.abs(y - proxy.y) / window.innerHeight * 0.5),
+      ease: "power2.inOut",
+      onUpdate: () => window.scrollTo(0, proxy.y),
+      onComplete: then,
+    });
+  }, []);
+
+  const explore = useCallback(() => {
+    if (mode !== "3d") {
+      actions.openQuickView("projects");
+      return;
+    }
+    // Land keyboard users on the first workspace label once inside.
+    flyTo(maxScroll(), () => {
+      applyProgress(1);
+      window.setTimeout(() => document.querySelector<HTMLElement>(".platform-label")?.focus({ preventScroll: true }), 60);
+    });
+  }, [mode, flyTo, applyProgress]);
+
+  const toLanding = useCallback(() => flyTo(0), [flyTo]);
+
   return (
-    <main className="relative h-dvh w-full overflow-hidden bg-[var(--bg)]">
-      <h1 className="sr-only">Mansi Aher · localhost, an interactive developer portfolio</h1>
+    <main ref={root} className="home" data-entered={entered || undefined} data-mode={mode}>
       <a href="#quick-view-entry" className="skip-link" onClick={(e) => (e.preventDefault(), actions.openQuickView())}>
         Skip the 3D world: open Quick View
       </a>
 
-      <div className="absolute inset-0">
+      <div className="home__stage" style={{ pointerEvents: entered ? "auto" : "none" }} data-ready={ready || undefined}>
         {mode === "3d" && (
-          <SceneBoundary onError={() => (setMode("fallback"), actions.openQuickView())}>
+          <SceneBoundary onError={() => setMode("fallback")}>
             <Experience />
           </SceneBoundary>
         )}
-        {mode === "fallback" && <Fallback />}
       </div>
+
+      <Landing onExplore={explore} worldAvailable={mode !== "fallback"} />
 
       {mode === "3d" && <PlatformLabels />}
-      <TopBar />
-
-      {/* Loading veil */}
-      <div
-        className="pointer-events-none absolute inset-0 z-[15] flex items-center justify-center bg-[var(--bg)] transition-opacity duration-700"
-        style={{ opacity: mode === "3d" && !ready ? 1 : 0 }}
-        aria-hidden={ready}
-      >
-        <div className="text-center">
-          <div className="loader mx-auto" />
-          <p className="mt-4 font-mono text-[11px] tracking-[0.2em] text-slate-500">BOOTING LOCALHOST</p>
-        </div>
-      </div>
+      <TopBar onHome={toLanding} />
 
       {mode === "3d" && (
-        <p
-          className="pointer-events-none absolute bottom-4 left-1/2 z-10 hidden -translate-x-1/2 whitespace-nowrap md:block font-mono text-[11px] tracking-wider text-slate-500 transition-opacity duration-500 md:bottom-6"
-          style={{ opacity: focusedId || !ready ? 0 : 1 }}
-          aria-hidden
-        >
+        <p className="home__hint" style={{ opacity: focusedId || !ready || !entered ? 0 : 1 }} aria-hidden>
           Select a workspace to explore
         </p>
       )}
 
+      {/* Scroll runway: landing screen + the camera's approach. */}
+      <div ref={track} className="home__track" data-active={mode !== "fallback" || undefined} aria-hidden>
+        <span id="work" className="home__work-anchor" />
+      </div>
+
       <span id="quick-view-entry" className="sr-only" />
+      <BootSequence engine={engine} />
       <ProjectPanel />
       <DemoOverlay />
       <QuickView />
     </main>
-  );
-}
-
-function Fallback() {
-  return (
-    <div className="absolute inset-0 flex items-center justify-center p-6">
-      <div className="max-w-md text-center">
-        <p className="font-mono text-xs tracking-widest text-cyan-300">~/localhost</p>
-        <p className="mt-3 text-sm leading-relaxed text-slate-400">
-          The 3D workspace needs WebGL, which isn&apos;t available here. Everything is still in Quick View, and each project has its own page.
-        </p>
-        <div className="mt-5 flex flex-wrap justify-center gap-2">
-          <button type="button" className="btn btn--primary" onClick={() => actions.openQuickView()}>
-            Open Quick View
-          </button>
-          {projects.map((p) => (
-            <a key={p.id} className="btn btn--small" href={`/projects/${p.id}`}>
-              {p.shortTitle ?? p.title}
-            </a>
-          ))}
-        </div>
-      </div>
-    </div>
   );
 }

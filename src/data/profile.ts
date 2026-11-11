@@ -98,10 +98,10 @@ export const education: EducationItem[] = [
 export const workbench: WorkbenchItem[] = [
   {
     title: "Job Market Dashboard",
-    summary: "Details coming soon.",
-    stack: [],
-    links: [],
-    note: "Placeholder: description, stack, screenshots and link still needed.",
+    summary:
+      "A Streamlit dashboard that analyzes current skill demand across Data Analyst and ML Engineer job listings, using live search data and interactive charts.",
+    stack: ["Python", "Streamlit", "SerpAPI"],
+    links: [{ label: "GitHub", url: "https://github.com/Mansibaher/Job-Market-Analytics" }],
   },
   {
     title: "Parley",

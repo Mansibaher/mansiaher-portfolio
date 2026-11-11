@@ -11,6 +11,7 @@ export function StaticShell({ children }: { children: ReactNode }) {
         </Link>
         <nav aria-label="Pages" className="flex gap-4 text-sm text-slate-400">
           <Link className="hover:text-white" href="/about">About</Link>
+          <Link className="hover:text-white" href="/tour">Take a Tour</Link>
           <Link className="hover:text-white" href="/">3D workspace</Link>
         </nav>
       </header>

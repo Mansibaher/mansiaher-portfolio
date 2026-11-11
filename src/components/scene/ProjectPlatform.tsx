@@ -170,6 +170,7 @@ export function ProjectPlatform({ project, position, size = [7, 5], children }: 
           <planeGeometry args={[w - 0.06, d - 0.06]} />
           <meshStandardMaterial color={palette.platformTop} roughness={0.9} />
         </mesh>
+        <GlowPool size={Math.min(w, d) * 1.5} color={palette.cyan} strength={otherFocused ? 0.015 : 0.06} y={0.003} />
         {/* Faint inset border on the floor */}
         <lineSegments geometry={inset} position-y={0.004} rotation-x={-Math.PI / 2} raycast={noRaycast}>
           <lineBasicMaterial color={insetColor} />

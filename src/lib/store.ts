@@ -25,6 +25,8 @@ export interface WorldState {
   reducedMotion: boolean;
   layout: LayoutMode;
   sceneReady: boolean;
+  /** True once the visitor has scrolled (or jumped) from the landing into the world. */
+  entered: boolean;
 }
 
 let state: WorldState = {
@@ -36,6 +38,7 @@ let state: WorldState = {
   reducedMotion: false,
   layout: "diamond",
   sceneReady: false,
+  entered: false,
 };
 
 const listeners = new Set<() => void>();

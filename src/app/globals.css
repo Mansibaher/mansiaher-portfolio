@@ -513,6 +513,288 @@ body {
   50% { transform: rotate(225deg) scale(1); opacity: 1; }
 }
 
+/* ---------- Homepage entrance ---------- */
+.home {
+  --entry: 0;
+  position: relative;
+  background: var(--bg);
+}
+.home__stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+.home__stage[data-ready] {
+  opacity: 1;
+}
+/* Landing screen + the camera's approach. The page ends where the world begins. */
+.home__track {
+  height: 0;
+}
+.home__track[data-active] {
+  height: calc(100svh + 110svh);
+}
+.home[data-mode="fallback"] .home__track {
+  height: 100svh;
+}
+.home__work-anchor {
+  position: absolute;
+  bottom: 0;
+}
+/* The runway only exists to be scrolled; it must never catch clicks meant for the canvas. */
+.home__track {
+  position: relative;
+  pointer-events: none;
+}
+.home__hint {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  z-index: 10;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  color: rgb(100 116 139);
+  pointer-events: none;
+  transition: opacity 0.5s;
+}
+
+.landing {
+  position: fixed;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  padding: 96px 7vw 72px;
+  pointer-events: none;
+  opacity: clamp(0, calc(1 - var(--entry) * 2.6), 1);
+  transform: translate3d(0, calc(var(--entry) * -48px), 0);
+}
+.home[data-entered] .landing {
+  visibility: hidden;
+}
+/* Quiet scrim so the type always reads over the distant scene. */
+.landing::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: radial-gradient(ellipse 60% 75% at 18% 50%, rgba(5, 7, 10, 0.92), rgba(5, 7, 10, 0.55) 55%, transparent 80%);
+}
+.landing__inner {
+  max-width: 34rem;
+  pointer-events: auto;
+}
+.landing__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  color: var(--cyan);
+}
+.landing__name {
+  margin-top: 18px;
+  font-size: clamp(2.75rem, 6.4vw, 5rem);
+  font-weight: 650;
+  line-height: 0.98;
+  letter-spacing: -0.035em;
+  color: white;
+}
+.landing__role {
+  margin-top: 14px;
+  font-size: clamp(1.1rem, 1.7vw, 1.4rem);
+  color: rgb(203 213 225);
+}
+.landing__lede {
+  margin-top: 22px;
+  max-width: 31rem;
+  font-size: 15.5px;
+  line-height: 1.7;
+  color: rgb(148 163 184);
+}
+.landing__meta {
+  margin-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: rgb(100 116 139);
+}
+.landing__actions {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+.landing__cta {
+  white-space: nowrap;
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 15px;
+}
+.landing__link {
+  min-height: 44px;
+  padding: 0 8px;
+  font-size: 14px;
+  color: rgb(148 163 184);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: rgba(148, 163, 184, 0.4);
+  cursor: pointer;
+}
+.landing__link:hover {
+  color: white;
+}
+.landing__note {
+  margin-top: 18px;
+  font-size: 13px;
+  color: rgb(148 163 184);
+}
+.landing__hint {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgb(100 116 139);
+}
+.landing__hint::after {
+  content: "";
+  display: block;
+  width: 1px;
+  height: 28px;
+  margin: 10px auto 0;
+  background: linear-gradient(var(--cyan), transparent);
+  animation: landing-cue 2.4s ease-in-out infinite;
+}
+@keyframes landing-cue {
+  0%, 100% { transform: scaleY(0.4); transform-origin: top; opacity: 0.5; }
+  50% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+}
+@media (max-width: 767px) {
+  .home__track[data-active] {
+    height: calc(100svh + 55svh);
+  }
+  .landing {
+    align-items: flex-end;
+    padding: 0 20px 88px;
+  }
+  .landing::before {
+    background: linear-gradient(transparent 20%, rgba(5, 7, 10, 0.88) 55%, rgba(5, 7, 10, 0.96));
+  }
+  .landing__name {
+    margin-top: 10px;
+  }
+  .landing__lede {
+    margin-top: 14px;
+    font-size: 15px;
+  }
+  .landing__actions {
+    margin-top: 22px;
+  }
+  .landing__actions .btn {
+    flex: 1 1 140px;
+  }
+  .landing__hint,
+  .home__hint {
+    display: none;
+  }
+}
+
+/* ---------- Boot sequence ---------- */
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: var(--bg);
+  transition: opacity 0.32s ease;
+}
+html[data-boot="1"] .boot {
+  display: flex;
+}
+.boot[data-leaving] {
+  opacity: 0;
+}
+.boot__panel {
+  width: min(520px, 100%);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: rgb(148 163 184);
+}
+.boot__prompt {
+  color: rgb(203 213 225);
+}
+.boot__user {
+  color: var(--cyan);
+}
+.boot__steps {
+  margin-top: 18px;
+  display: grid;
+  gap: 8px;
+}
+.boot__step {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+.boot__dots {
+  flex: 1;
+  border-bottom: 1px dotted rgba(148, 163, 184, 0.3);
+  transform: translateY(-3px);
+}
+.boot__state {
+  min-width: 96px;
+  text-align: right;
+  color: rgb(100 116 139);
+}
+.boot__step[data-done] .boot__label {
+  color: rgb(226 232 240);
+}
+.boot__step[data-done] .boot__state {
+  color: var(--cyan);
+}
+.boot__bar {
+  margin-top: 22px;
+  height: 2px;
+  background: rgba(148, 163, 184, 0.15);
+}
+.boot__bar span {
+  display: block;
+  height: 100%;
+  background: var(--cyan);
+  transform-origin: left;
+  transition: transform 0.25s ease;
+}
+.boot__footer {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  color: rgb(100 116 139);
+}
+.boot__skip {
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  border-radius: 8px;
+  font-size: 12px;
+  color: rgb(226 232 240);
+  cursor: pointer;
+}
+.boot__skip:hover {
+  border-color: var(--cyan);
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

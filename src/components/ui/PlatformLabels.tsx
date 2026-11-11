@@ -10,9 +10,10 @@ export function PlatformLabels() {
   const focusedId = useWorld((s) => s.focusedId);
   const hoveredId = useWorld((s) => s.hoveredId);
   const ready = useWorld((s) => s.sceneReady);
+  const entered = useWorld((s) => s.entered);
 
   return (
-    <nav aria-label="Projects in the 3D world" className="pointer-events-none absolute inset-0 z-10 overflow-hidden">
+    <nav aria-label="Projects in the 3D world" className="pointer-events-none fixed inset-0 z-10 overflow-hidden">
       {projects.map((p) => (
         <button
           key={p.id}
@@ -22,7 +23,7 @@ export function PlatformLabels() {
           }}
           type="button"
           className="platform-label pointer-events-auto absolute left-0 top-0"
-          style={{ opacity: focusedId || !ready ? 0 : 1, visibility: focusedId ? "hidden" : "visible" }}
+          style={{ opacity: focusedId || !ready || !entered ? 0 : 1, visibility: focusedId || !entered ? "hidden" : "visible" }}
           onClick={() => actions.focus(p.id)}
           onMouseEnter={() => actions.hover(p.id)}
           onMouseLeave={() => actions.hover(null)}

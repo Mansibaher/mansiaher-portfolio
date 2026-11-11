@@ -52,8 +52,8 @@ export default function DevPilotDemo({ project }: { project: Project }) {
       </div>
       <StepNav step={step} count={STEPS.length} onStep={setStep} />
       <p className="mt-6 text-xs text-slate-500">
-        Not built yet ({project.roadmap.filter((m) => m.state === "planned").map((m) => m.label).join(", ")}): hybrid retrieval, LLM-written answers and a
-        web UI. This demo doesn't simulate those.
+        Not built yet ({project.roadmap.filter((m) => m.state === "planned").map((m) => m.label).join(", ")}): hybrid retrieval and LLM-written answers.
+        DevPilot&apos;s own browser workspace runs locally and isn&apos;t hosted publicly, so this walkthrough uses sample responses instead.
       </p>
     </div>
   );

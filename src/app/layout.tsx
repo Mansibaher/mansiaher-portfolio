@@ -17,6 +17,11 @@ export const metadata: Metadata = {
   twitter: { card: "summary", title: SITE_NAME, description },
 };
 
+// Runs before first paint on the homepage only. Shows the boot sequence for
+// first-time desktop visitors (or ?boot to replay it), never for direct links,
+// phones or reduced-motion users. Sets an attribute, so it needs no hydration.
+const BOOT_SCRIPT = `try{var l=location,q=new URLSearchParams(l.search);if(l.pathname==="/"&&!q.has("project")&&l.hash!=="#work"&&(q.has("boot")||(!localStorage.getItem("localhost-boot-seen")&&!matchMedia("(max-width: 767px), (pointer: coarse), (prefers-reduced-motion: reduce)").matches))){document.documentElement.dataset.boot="1"}}catch(e){}`;
+
 export const viewport: Viewport = {
   themeColor: "#05070a",
   width: "device-width",
@@ -25,7 +30,10 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: BOOT_SCRIPT }} />
+      </head>
       <body>{children}</body>
     </html>
   );

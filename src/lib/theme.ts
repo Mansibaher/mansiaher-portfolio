@@ -14,7 +14,7 @@ export const palette = {
   green: "#4ade80",
   red: "#f87171",
   platform: "#0d1218",
-  platformTop: "#121921",
+  platformTop: "#151d26",
   furniture: "#1b232d",
   furnitureLight: "#2a3542",
   metal: "#3b4756",

@@ -84,6 +84,7 @@ export function QuickView() {
             ))}
           </ul>
           <div className="mt-auto space-y-2 text-xs">
+            <Link className="link block" href="/tour">Take a Tour →</Link>
             <Link className="link block" href="/about">Open as a page ↗</Link>
             <button type="button" className="link" onClick={() => actions.closeQuickView()}>
               ← Back to the 3D world

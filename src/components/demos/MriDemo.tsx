@@ -16,9 +16,9 @@ const SAMPLES = [
 
 const PIPELINE = [
   { name: "Input scan", detail: "Axial MRI slice" },
-  { name: "Preprocess", detail: "Resize, normalize, augment (training only)" },
-  { name: "Pretrained CNN", detail: "Fine-tuned with transfer learning" },
-  { name: "Class scores", detail: "Softmax over tumor classes" },
+  { name: "Preprocess", detail: "Resize to 224×224, normalize" },
+  { name: "ResNet18", detail: "ImageNet-pretrained, fine-tuned for two classes" },
+  { name: "Scores", detail: "Tumor vs. no tumor" },
   { name: "Grad-CAM", detail: "Gradients of the predicted class to find influential regions" },
 ];
 

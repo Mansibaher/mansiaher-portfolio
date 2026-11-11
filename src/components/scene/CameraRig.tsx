@@ -6,7 +6,8 @@ import { OrthographicCamera as OrthoCam, Vector3 } from "three";
 import { OrthographicCamera } from "@react-three/drei";
 import gsap from "gsap";
 import { projectIndex, projects } from "@/data/projects";
-import { useWorld } from "@/lib/store";
+import { getWorld, useWorld } from "@/lib/store";
+import { entrance } from "@/lib/entrance";
 import { overviewZoom, platformPosition } from "@/lib/layout";
 
 // True isometric direction (camera looks down this vector toward the target).
@@ -14,10 +15,20 @@ const ISO_DIR = new Vector3(1, Math.SQRT2 * 0.5774, 1).normalize();
 const DISTANCE = 60;
 const WORLD_UP = new Vector3(0, 1, 0);
 
+// The landing view: higher, swung round, and much further away.
+const INTRO_AZIMUTH = Math.PI / 4 + 0.95;
+const INTRO_ELEVATION = 1.9;
+
 // Panel dimensions mirrored from ProjectPanel so the platform stays visible.
 export const DESKTOP_PANEL = 440;
 const MOBILE_BREAKPOINT = 768;
 
+const smooth = (t: number) => t * t * (3 - 2 * t);
+
+/**
+ * The only camera controller on the homepage. GSAP tweens the overview/focus
+ * target; the scroll entrance blends from a distant view into that same pose.
+ */
 export function CameraRig() {
   const camRef = useRef<OrthoCam>(null);
   const size = useThree((s) => s.size);
@@ -71,12 +82,44 @@ export function CameraRig() {
     };
   }, [focusedId, size, axes, layout, reducedMotion]);
 
-  useFrame(() => {
+  const dir = useMemo(() => new Vector3(), []);
+  const intro = useMemo(() => new Vector3(), []);
+  const target = useMemo(() => new Vector3(), []);
+  const right = useMemo(() => new Vector3(), []);
+  const up = useMemo(() => new Vector3(), []);
+
+  useFrame(({ clock }) => {
     const cam = camRef.current;
     if (!cam) return;
-    const { x, y, z, zoom } = rig.current;
-    cam.position.set(x, y, z).addScaledVector(ISO_DIR, DISTANCE);
-    cam.lookAt(x, y, z);
+    const world = getWorld();
+    const { width: w, height: h } = size;
+    const mobile = w < MOBILE_BREAKPOINT;
+
+    // Reduced motion: no scroll-linked camera move, the world simply waits.
+    const raw = world.focusedId || world.reducedMotion ? 1 : entrance.progress;
+    const k = smooth(Math.min(1, Math.max(0, raw)));
+    const away = 1 - k;
+
+    // Phones get a simpler entrance: same angle, just a gentle zoom.
+    const drift = mobile ? 0 : Math.sin(clock.elapsedTime * 0.06) * 0.18 * away;
+    const azimuth = mobile ? Math.PI / 4 : INTRO_AZIMUTH + drift;
+    intro.set(Math.sin(azimuth), mobile ? Math.SQRT2 * 0.5774 : INTRO_ELEVATION, Math.cos(azimuth)).normalize();
+    dir.copy(intro).lerp(ISO_DIR, k).normalize();
+
+    const { x, y, z, zoom: baseZoom } = rig.current;
+    const zoom = baseZoom * (mobile ? 0.72 + 0.28 * k : 0.4 + 0.6 * k);
+    target.set(x, y, z);
+
+    // Keep the distant world clear of the landing text: right on desktop, up on phones.
+    if (away > 0.001) {
+      right.crossVectors(dir, WORLD_UP).multiplyScalar(-1).normalize();
+      up.crossVectors(right, dir.clone().negate()).normalize();
+      if (mobile) target.addScaledVector(up, -((h * 0.2) / zoom) * away);
+      else target.addScaledVector(right, -((w * 0.2) / zoom) * away);
+    }
+
+    cam.position.copy(target).addScaledVector(dir, DISTANCE);
+    cam.lookAt(target);
     if (cam.zoom !== zoom) {
       cam.zoom = zoom;
       cam.updateProjectionMatrix();

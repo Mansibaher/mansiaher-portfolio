@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { actions, useWorld } from "@/lib/store";
 
 const NAV = [
@@ -9,15 +10,15 @@ const NAV = [
   { label: "Contact", section: "contact" },
 ] as const;
 
-export function TopBar() {
+export function TopBar({ onHome }: { onHome?: () => void }) {
   const focusedId = useWorld((s) => s.focusedId);
   return (
-    <header className="pointer-events-none absolute inset-x-0 top-0 z-20 flex items-center justify-between gap-4 px-4 py-4 md:px-7 md:py-5">
+    <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-4 px-4 py-4 md:px-7 md:py-5">
       <button
         type="button"
         className="pointer-events-auto font-mono text-sm tracking-wide text-slate-300 transition-colors hover:text-white"
-        onClick={() => focusedId && actions.unfocus()}
-        aria-label={focusedId ? "Back to overview" : "localhost home"}
+        onClick={() => (focusedId ? actions.unfocus() : onHome?.())}
+        aria-label={focusedId ? "Back to overview" : "localhost, back to the top"}
       >
         <span className="text-cyan-300">~/</span>localhost
         <span className="ml-3 hidden text-slate-500 sm:inline">Mansi Aher</span>
@@ -28,6 +29,9 @@ export function TopBar() {
             {n.label}
           </button>
         ))}
+        <Link href="/tour" className="btn btn--small btn--primary ml-2">
+          Take a Tour
+        </Link>
         <button type="button" className="btn btn--small ml-2" onClick={() => actions.openQuickView()}>
           Quick View
         </button>

@@ -1,7 +1,7 @@
 "use client";
 
-import { type ComponentType, useState } from "react";
-import { Canvas } from "@react-three/fiber";
+import { type ComponentType, useRef, useState } from "react";
+import { Canvas, useFrame } from "@react-three/fiber";
 import { AdaptiveDpr, PerformanceMonitor } from "@react-three/drei";
 import { projects } from "@/data/projects";
 import type { Project } from "@/data/types";
@@ -32,15 +32,15 @@ export default function Experience() {
 
   return (
     <Canvas
-      shadows
+      shadows="percentage"
       dpr={[1, 1.75]}
       gl={{ antialias: true, powerPreference: "high-performance" }}
       onPointerMissed={() => actions.hover(null)}
-      onCreated={() => setWorld({ sceneReady: true })}
       aria-hidden
     >
       <color attach="background" args={[palette.background]} />
       <CameraRig />
+      <ReadySignal />
       <AdaptiveDpr pixelated={false} />
       {/* Drop bloom on slow devices; bring it back if things recover. */}
       <PerformanceMonitor onDecline={() => setQuality("low")} onIncline={() => setQuality("high")} flipflops={3} />
@@ -75,4 +75,15 @@ export default function Experience() {
       {quality === "high" && <Bloom strength={0.6} radius={0.55} threshold={1} />}
     </Canvas>
   );
+}
+
+/** Marks the scene ready once real frames have been drawn (shaders compiled). */
+function ReadySignal() {
+  const frames = useRef(0);
+  useFrame(() => {
+    if (frames.current > 2) return;
+    frames.current++;
+    if (frames.current === 2) setWorld({ sceneReady: true });
+  });
+  return null;
 }

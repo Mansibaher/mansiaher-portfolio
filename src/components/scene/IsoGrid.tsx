@@ -1,7 +1,9 @@
 "use client";
 
 import { useMemo } from "react";
+import { useFrame } from "@react-three/fiber";
 import { Color, DoubleSide } from "three";
+import { entrance } from "@/lib/entrance";
 import { palette } from "@/lib/theme";
 
 const vertex = /* glsl */ `
@@ -18,6 +20,7 @@ const fragment = /* glsl */ `
   uniform vec3 uColor;
   uniform float uCell;
   uniform float uRadius;
+  uniform float uOpacity;
   varying vec3 vWorld;
 
   float gridLine(vec2 p) {
@@ -31,8 +34,8 @@ const fragment = /* glsl */ `
     float major = gridLine(p / (uCell * 4.0));
     float d = length(p);
     float fade = 1.0 - smoothstep(uRadius * 0.15, uRadius, d);
-    float alpha = (minor * 0.06 + major * 0.2) * fade;
-    gl_FragColor = vec4(uColor, alpha);
+    float alpha = (minor * 0.035 + major * 0.12) * fade;
+    gl_FragColor = vec4(uColor, alpha * uOpacity);
   }
 `;
 
@@ -42,9 +45,13 @@ export function IsoGrid({ y = -1.4 }: { y?: number }) {
       uColor: { value: new Color(palette.grid) },
       uCell: { value: 1 },
       uRadius: { value: 48 },
+      uOpacity: { value: 1 },
     }),
     [],
   );
+  useFrame(() => {
+    uniforms.uOpacity.value = 0.45 + 0.55 * Math.min(1, entrance.progress);
+  });
 
   return (
     <mesh rotation-x={-Math.PI / 2} position-y={y} renderOrder={-1}>
