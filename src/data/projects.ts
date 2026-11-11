@@ -59,7 +59,7 @@ export const projects: Project[] = [
       },
     ],
     results: [
-      { label: "Automated tests", value: "≈143", source: "Counted in the milestone-4 code: 19 test files, 77 unit and 66 integration against real Postgres" },
+      { label: "Automated tests", value: "144", source: "Counted in the public repository: 19 test files, 78 unit and 66 integration tests against real Postgres" },
       { label: "Milestones complete", value: "4 / 9", source: "Project README roadmap" },
       { label: "Retrieval eval harness", value: "Built", source: "15 hand-labeled queries, recall@1/5/10 and MRR. Not yet run." },
     ],

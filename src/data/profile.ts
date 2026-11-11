@@ -8,12 +8,14 @@ export const profile = {
   headline: "Software engineer · Backend, AI/ML & intelligent systems",
   location: "Los Angeles, California",
   about: [
-    "I'm a Computer Science graduate (M.S., Cal State LA, 2026) who builds backend systems and applied AI: services with clean architecture, data pipelines, retrieval systems and machine-learning models I can measure and explain.",
-    "My master's research used machine learning to detect and localize leaks in water distribution networks. My recent projects range from a code-search backend with a durable job queue and pgvector to a general-purpose RAG platform and an explainable medical-imaging classifier.",
-    "I care about the unglamorous parts that make software trustworthy: tests, honest metrics, secure defaults and documentation someone else can follow.",
+    "I'm a software engineer with a Master's in Computer Science from California State University, Los Angeles, focused on backend engineering, AI/ML, and building intelligent systems.",
+    "I enjoy turning complex problems into practical software, whether that's designing scalable backend services, developing AI-powered applications, or exploring machine learning through research.",
+    "My master's thesis focused on AI-enabled leak detection in urban water distribution networks, combining machine learning with simulation-based experimentation.",
+    "I care about building software that goes beyond a working prototype: systems that are reliable, maintainable, thoughtfully designed, and grounded in real-world impact.",
+    "I'm always exploring new technologies, experimenting with ideas, and finding better ways to build things.",
   ],
-  /** The About text is drafted from the resume; flip to false once reviewed. */
-  aboutDraft: true,
+  /** True while the About text is a draft awaiting review. */
+  aboutDraft: false,
   /** Set to "/resume.pdf" after placing the file in /public. */
   resumeUrl: null as string | null,
   contact: {
@@ -113,22 +115,22 @@ export const workbench: WorkbenchItem[] = [
   {
     title: "DataGuard",
     summary:
-      "A fault-tolerant data-quality platform with CSV/HTTP ingestion, versioned validation rules, quarantine and replay, and audit history. Uses transactional checkpoints, worker leases and fencing tokens.",
-    stack: ["Next.js", "FastAPI", "PostgreSQL", "Celery", "Redis", "Docker"],
+      "A fault-tolerant data-quality platform with CSV/HTTP ingestion, versioned validation rules, quarantine and replay, and an audit trail. Batches commit with durable checkpoints, worker leases and fencing tokens, so interrupted work resumes without duplicates.",
+    stack: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Celery", "Redis", "Docker"],
     links: [{ label: "GitHub", url: "https://github.com/Mansibaher/dataguard" }],
   },
   {
     title: "RoleMatch",
     summary:
-      "Explainable job matching and an application tracker. Greenhouse/Lever ingestion with rate limiting and idempotent upserts, plus pgvector-based matching evaluated on a self-labeled benchmark.",
-    stack: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Celery", "Next.js"],
+      "Resume-based job discovery and application tracking. Ingests public Greenhouse and Lever boards with per-host rate limiting and idempotent upserts, ranks openings with hybrid full-text + pgvector search and evidence-based reranking, and shows the resume line behind every match. Evaluated on synthetic data with developer-written labels.",
+    stack: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Celery", "Redis", "Next.js"],
     links: [{ label: "GitHub", url: "https://github.com/Mansibaher/rolematch" }],
   },
   {
     title: "ClosetWise",
     summary:
-      "A wardrobe and outfit planner that runs CLIP locally through ONNX Runtime to tag category, color and pattern, with weather- and occasion-based suggestions.",
-    stack: ["Next.js", "TypeScript", "FastAPI", "SQLAlchemy", "ONNX Runtime"],
+      "A private wardrobe and outfit planner: recommendations constrained by occasion, the weather you choose and formality, with explainable single-item substitutions and feedback-based personalization. CLIP runs locally through ONNX Runtime to estimate clothing type, color and pattern from photos.",
+    stack: ["Next.js", "TypeScript", "FastAPI", "SQLAlchemy", "PostgreSQL", "ONNX Runtime"],
     links: [{ label: "GitHub", url: "https://github.com/Mansibaher/closetwise" }],
     note: "In progress",
   },

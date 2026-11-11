@@ -603,6 +603,10 @@ body {
   letter-spacing: -0.035em;
   color: white;
 }
+.landing__role,
+.landing__meta {
+  text-wrap: balance;
+}
 .landing__role {
   margin-top: 14px;
   font-size: clamp(1.1rem, 1.7vw, 1.4rem);

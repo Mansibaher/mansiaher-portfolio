@@ -15,10 +15,10 @@ export function Landing({ onExplore, worldAvailable }: { onExplore: () => void; 
         <h1 id="landing-title" className="landing__name">
           {profile.name}
         </h1>
-        <p className="landing__role">Software engineer · AI/ML developer</p>
+        <p className="landing__role">{profile.headline}</p>
         <p className="landing__lede">
-          I build backend systems and applied AI, from a code-search service with a durable job queue to master&apos;s research on detecting leaks in
-          water networks.
+          I build intelligent software, from scalable backend systems and AI-powered applications to machine learning solutions for real-world
+          problems.
         </p>
         <p className="landing__meta">M.S. Computer Science · {profile.location}</p>
 
