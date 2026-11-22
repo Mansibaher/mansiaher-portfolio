@@ -118,6 +118,13 @@ export const workbench: WorkbenchItem[] = [
       "A fault-tolerant data-quality platform with CSV/HTTP ingestion, versioned validation rules, quarantine and replay, and an audit trail. Batches commit with durable checkpoints, worker leases and fencing tokens, so interrupted work resumes without duplicates.",
     stack: ["Next.js", "TypeScript", "FastAPI", "PostgreSQL", "Celery", "Redis", "Docker"],
     links: [{ label: "GitHub", url: "https://github.com/Mansibaher/dataguard" }],
+    image: {
+      src: "/media/dataguard-dashboard.jpg",
+      alt: "DataGuard overview dashboard with accepted and quarantined record counts, a data quality chart and failing rules",
+      width: 960,
+      height: 560,
+      caption: "Local demo with synthetic seeded data. Screenshot from the DataGuard repository.",
+    },
   },
   {
     title: "RoleMatch",
@@ -125,6 +132,13 @@ export const workbench: WorkbenchItem[] = [
       "Resume-based job discovery and application tracking. Ingests public Greenhouse and Lever boards with per-host rate limiting and idempotent upserts, ranks openings with hybrid full-text + pgvector search and evidence-based reranking, and shows the resume line behind every match. Evaluated on synthetic data with developer-written labels.",
     stack: ["Python", "FastAPI", "PostgreSQL", "pgvector", "Celery", "Redis", "Next.js"],
     links: [{ label: "GitHub", url: "https://github.com/Mansibaher/rolematch" }],
+    image: {
+      src: "/media/rolematch-job-feed.jpg",
+      alt: "RoleMatch job feed ranking demo postings by qualification match, with the resume skills behind each match",
+      width: 960,
+      height: 636,
+      caption: "Demo account with synthetic postings. Screenshot from the RoleMatch repository.",
+    },
   },
   {
     title: "ClosetWise",

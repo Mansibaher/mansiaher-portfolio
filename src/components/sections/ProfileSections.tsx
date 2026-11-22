@@ -159,6 +159,13 @@ export function WorkbenchSection() {
             <h3 className="font-medium text-white">{w.title}</h3>
             {w.note && <span className={`chip ${w.note.startsWith("Placeholder") ? "chip--warn" : ""}`}>{w.note.startsWith("Placeholder") ? "Placeholder" : w.note}</span>}
           </div>
+          {w.image && (
+            <figure className="media mt-3">
+              {/* eslint-disable-next-line @next/next/no-img-element -- static export, pre-sized JPEG */}
+              <img className="media__frame" src={w.image.src} alt={w.image.alt} width={w.image.width} height={w.image.height} loading="lazy" decoding="async" />
+              <figcaption className="media__caption">{w.image.caption}</figcaption>
+            </figure>
+          )}
           <p className="mt-1.5 text-[13px] leading-relaxed text-slate-400">{w.summary}</p>
           {w.note?.startsWith("Placeholder") && <p className="mt-1 text-xs text-slate-500">{w.note}</p>}
           {w.stack.length > 0 && (

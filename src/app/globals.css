@@ -206,6 +206,30 @@ body {
 }
 
 
+.media {
+  margin: 0;
+}
+.media__frame {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: top;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: #05070b;
+}
+video.media__frame {
+  object-fit: contain;
+}
+.media__caption {
+  margin-top: 6px;
+  font-size: 11px;
+  line-height: 1.45;
+  color: rgb(100 116 139);
+}
+
 .notice {
   border: 1px solid rgba(191, 233, 255, 0.25);
   background: rgba(191, 233, 255, 0.05);

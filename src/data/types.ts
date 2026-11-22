@@ -56,6 +56,24 @@ export type DemoInfo =
   | { kind: "guided"; scenario: "devpilot" | "water-leak" | "copilot" | "mri"; dataNote: string }
   | { kind: "placeholder"; note: string };
 
+/** A screen recording of the real project running. `caption` says how it was recorded. */
+export interface ProjectVideo {
+  src: string;
+  poster: string;
+  /** Accessible name, e.g. "DevPilot AI demo recording". */
+  title: string;
+  caption: string;
+}
+
+/** A screenshot taken from the project's own repository. */
+export interface ScreenshotInfo {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+  caption: string;
+}
+
 export interface Project {
   id: string;
   title: string;
@@ -77,6 +95,7 @@ export interface Project {
   roadmap: Milestone[];
   links: Link[];
   demo: DemoInfo;
+  video?: ProjectVideo;
   disclaimer?: string;
   accent: Accent;
   /** Content you still need to supply for this project. */
@@ -104,4 +123,5 @@ export interface WorkbenchItem {
   stack: string[];
   links: Link[];
   note?: string;
+  image?: ScreenshotInfo;
 }

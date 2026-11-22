@@ -21,9 +21,32 @@ export function ProjectBadges({ project }: { project: Project }) {
   );
 }
 
+export function ProjectVideo({ project }: { project: Project }) {
+  const v = project.video;
+  if (!v) return null;
+  return (
+    <figure className="media">
+      <video
+        className="media__frame"
+        src={v.src}
+        poster={v.poster}
+        controls
+        muted
+        playsInline
+        preload="none"
+        width={1280}
+        height={720}
+        aria-label={v.title}
+      />
+      <figcaption className="media__caption">{v.caption}</figcaption>
+    </figure>
+  );
+}
+
 export function ProjectOverview({ project }: { project: Project }) {
   return (
     <div className="space-y-6">
+      <ProjectVideo project={project} />
       <section>
         <p className="text-[15px] leading-relaxed text-slate-200">{project.tagline}</p>
         <p className="mt-3 text-sm leading-relaxed text-slate-400">{project.overview}</p>
