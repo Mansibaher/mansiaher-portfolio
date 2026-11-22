@@ -1,6 +1,6 @@
 import type { EducationItem, ExperienceItem, WorkbenchItem } from "./types";
 
-// Personal content, taken from Mansi's resume (Oct 2026 version) and project
+// Personal content, taken from Mansi's resume (Oct and Nov 2026 versions) and project
 // sources. See CONTENT.md for what is still missing or needs confirming.
 
 export const profile = {
@@ -16,8 +16,8 @@ export const profile = {
   ],
   /** True while the About text is a draft awaiting review. */
   aboutDraft: false,
-  /** Set to "/resume.pdf" after placing the file in /public. */
-  resumeUrl: null as string | null,
+  /** The resume in /public (November 2026 version). */
+  resumeUrl: "/Mansi-Aher-Resume.pdf" as string | null,
   contact: {
     email: "mansiaher.work@gmail.com",
     github: "https://github.com/Mansibaher",
@@ -39,17 +39,17 @@ export const skills: { group: string; blurb: string; items: string[] }[] = [
   {
     group: "Data",
     blurb: "Storage, search and analysis",
-    items: ["PostgreSQL (pgvector, full-text)", "MySQL", "SQLite", "MongoDB", "ChromaDB", "Redis", "Pandas", "NumPy", "Tableau"],
+    items: ["PostgreSQL (pgvector, full-text)", "MySQL", "SQLite", "MongoDB", "ChromaDB", "Redis", "Supabase", "Pandas", "NumPy", "Tableau"],
   },
   {
     group: "Frontend",
     blurb: "Enough to ship the whole product",
-    items: ["TypeScript", "JavaScript", "Next.js", "React", "Streamlit"],
+    items: ["TypeScript", "JavaScript", "Next.js", "React", "Node.js", "Streamlit"],
   },
   {
     group: "Infrastructure & quality",
     blurb: "Reproducible builds and tests that catch things",
-    items: ["Docker / Compose", "Kubernetes", "GitHub Actions CI/CD", "pytest", "Playwright", "GCP", "Azure ML", "Firebase"],
+    items: ["Docker / Compose", "Kubernetes", "GitHub Actions CI/CD", "pytest", "Playwright", "GCP", "AWS (EC2, S3)", "Azure ML", "Firebase"],
   },
   {
     group: "Languages",
