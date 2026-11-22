@@ -106,13 +106,6 @@ export const workbench: WorkbenchItem[] = [
     links: [{ label: "GitHub", url: "https://github.com/Mansibaher/Job-Market-Analytics" }],
   },
   {
-    title: "Parley",
-    summary:
-      "A Windows desktop assistant that transcribes microphone and system audio in real time, understands chosen screenshots and streams AI answers. Built security-first: sandboxed renderer, strict CSP, validated IPC, encrypted credentials.",
-    stack: ["Electron", "React 19", "TypeScript", "Vite", "zod", "Vitest", "OpenAI SDK"],
-    links: [],
-  },
-  {
     title: "DataGuard",
     summary:
       "A fault-tolerant data-quality platform with CSV/HTTP ingestion, versioned validation rules, quarantine and replay, and an audit trail. Batches commit with durable checkpoints, worker leases and fencing tokens, so interrupted work resumes without duplicates.",
