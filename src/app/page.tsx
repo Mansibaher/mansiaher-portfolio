@@ -51,21 +51,13 @@ export default function Home() {
 
       <main id="top">
         <section className="h-hero h-wrap" aria-labelledby="hero-name">
-          <div className="h-hero__mosaic" aria-hidden>
-            {featured.map((p) => (
-              <picture key={p.id} style={{ "--accent": p.accent } as React.CSSProperties}>
-                <source srcSet={`${p.image.base}.webp`} type="image/webp" />
-                {/* eslint-disable-next-line @next/next/no-img-element -- decorative preview, pre-sized static file */}
-                <img src={`${p.image.base}.jpg`} alt="" width={p.image.width} height={p.image.height} loading="lazy" decoding="async" />
-              </picture>
-            ))}
-          </div>
-          <p className="h-hero__eyebrow">Software engineer · Los Angeles, CA</p>
           <h1 id="hero-name" className="h-hero__name">{profile.name}</h1>
-          <p className="h-hero__headline">Backend, AI/ML &amp; intelligent systems</p>
+          <p className="h-hero__headline">
+            Software engineer <span className="h-hero__sep" aria-hidden>/</span> backend, AI/ML &amp; intelligent systems
+          </p>
           <p className="h-hero__lede">
             I build intelligent software, from scalable backend systems and AI-powered applications to machine learning
-            solutions for real-world problems. M.S. in Computer Science, California State University, Los Angeles (2026).
+            solutions for real-world problems.
           </p>
           <div className="h-hero__ctas">
             <a className="h-btn h-btn--solid h-btn--lg" href="#projects">
@@ -80,30 +72,15 @@ export default function Home() {
               Contact
             </a>
           </div>
-          <nav className="h-hero__jump" aria-label="Featured projects">
-            <span className="h-hero__jump-label">Featured</span>
-            {featured.map((p) => (
-              <a key={p.id} href={`#${p.id}`} style={{ "--accent": p.accent } as React.CSSProperties}>
-                {p.title.replace("AI-Enabled ", "")}
-              </a>
-            ))}
-          </nav>
           <p className="h-hero__alt">
-            Prefer to explore?{" "}
-            <Link className="h-link" href="/world" prefetch={false}>
-              Open the interactive 3D workspace <span aria-hidden>→</span>
+            <Link className="h-link-quiet" href="/world" prefetch={false}>
+              Explore the interactive 3D workspace <span aria-hidden>→</span>
             </Link>
           </p>
         </section>
 
         <section id="projects" className="h-section h-section--first h-wrap" aria-labelledby="projects-h">
-          <SectionHead
-            id="projects-h"
-            index="01"
-            label="Selected work"
-            title="Things I've built"
-            intro="Four projects, each with a real screenshot, the problem, what I built and one result you can check at its source."
-          />
+          <SectionHead id="projects-h" index="01" label="Selected work" title="Projects" />
           <div className="h-projects">
             {featured.map((p, i) => (
               <FeaturedCard key={p.id} p={p} index={i} />

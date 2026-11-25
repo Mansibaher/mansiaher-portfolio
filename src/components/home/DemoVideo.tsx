@@ -17,6 +17,8 @@ type Mode = "auto" | "manual";
 interface Player {
   id: string;
   ratio: number;
+  /** The video's frame, measured live when deciding who plays. */
+  el: HTMLElement | null;
   /** The visitor paused it; don't autoplay it again until they press play. */
   userPaused: boolean;
   /** The visitor started it themselves (manual mode). */
@@ -43,13 +45,26 @@ function reconcile() {
     players.forEach((p) => p.pause());
     return;
   }
+  // Measure live: observer ratios only update at thresholds.
+  const vh = window.innerHeight;
+  players.forEach((p) => {
+    if (!p.el || p.ratio === 0) return;
+    const r = p.el.getBoundingClientRect();
+    const visible = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+    p.ratio = r.height ? visible / r.height : 0;
+  });
+  const center = (p: Player) => {
+    const r = p.el!.getBoundingClientRect();
+    return Math.abs((r.top + r.bottom) / 2 - vh / 2);
+  };
   // A demo the visitor started keeps the floor while any of it is in view.
   const pinned = [...players.values()].find((p) => p.userPlaying && p.ratio > 0.2);
   let winner: Player | undefined = pinned;
   if (!winner && autoplayAllowed()) {
     winner = [...players.values()]
-      .filter((p) => p.ratio >= 0.5 && !p.userPaused)
-      .sort((a, b) => b.ratio - a.ratio)[0];
+      .filter((p) => p.ratio >= 0.5 && !p.userPaused && p.el)
+      // Most visible first; when two are about equally visible, the one nearer the middle.
+      .sort((a, b) => (Math.abs(b.ratio - a.ratio) > 0.1 ? b.ratio - a.ratio : center(a) - center(b)))[0];
   }
   players.forEach((p) => {
     if (p === winner) p.play();
@@ -83,7 +98,7 @@ export function DemoVideo({
   poster: string;
   width: number;
   height: number;
-  caption: string;
+  caption?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const frame = useRef<HTMLDivElement>(null);
@@ -106,6 +121,7 @@ export function DemoVideo({
     const player: Player = {
       id,
       ratio: 0,
+      el: frame.current,
       userPaused: false,
       userPlaying: false,
       play: () => {
@@ -154,7 +170,7 @@ export function DemoVideo({
         for (const e of entries) player.ratio = e.isIntersecting ? e.intersectionRatio : 0;
         reconcile();
       },
-      { threshold: [0, 0.2, 0.35, 0.5, 0.65, 0.8, 1] },
+      { threshold: Array.from({ length: 21 }, (_, i) => i / 20) },
     );
     seen.observe(frame.current!);
 
@@ -234,10 +250,12 @@ export function DemoVideo({
           {playing ? "Playing · muted · loops" : mode === "manual" ? "Paused · press play" : "Paused"}
         </span>
       </div>
-      <figcaption>
-        {caption}
-        {mode === "manual" && !playing && <span className="h-demo__hint"> Press play to watch.</span>}
-      </figcaption>
+      {(caption || (mode === "manual" && !playing)) && (
+        <figcaption>
+          {caption}
+          {mode === "manual" && !playing && <span className="h-demo__hint">{caption ? " " : ""}Autoplay is off here. Press play to watch.</span>}
+        </figcaption>
+      )}
     </figure>
   );
 }
