@@ -96,7 +96,7 @@ export function BootSequence({ engine }: { engine: Promise<unknown> | null }) {
     <div className="boot" data-leaving={leaving || undefined} aria-hidden={!active}>
       <div className="boot__panel" role="status" aria-label="Loading the 3D portfolio">
         <p className="boot__prompt">
-          <span className="boot__user">mansi@localhost</span>:~$ ./start-portfolio
+          <span className="boot__user">mansi@portfolio</span>:~$ ./start-portfolio
         </p>
         <ol className="boot__steps">
           {STEPS.map((s) => {

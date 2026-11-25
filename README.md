@@ -1,10 +1,10 @@
-# localhost
+# Mansi Aher · portfolio
 
-Mansi Aher's interactive developer portfolio: a dark, isometric collection of
-miniature engineering workspaces. There is one workspace per flagship project,
-each with tiny working characters, a project panel and a guided demo.
-Quick View, a guided tour and static pages carry the same content for anyone
-who'd rather skip the 3D.
+Source for [mansiaher.com](https://mansiaher.com). The homepage is a fast,
+scrolling portfolio: an introduction, four featured projects with real
+screenshots and the result behind each one, more projects, experience,
+education, skills and contact. An optional interactive 3D workspace and a 3D
+project tour are linked from it for anyone who wants to explore.
 
 ## Run
 
@@ -19,27 +19,32 @@ npm start          # serve the production build
 Requires Node 20.9 or newer. On Windows PowerShell, pass a port with
 `npx next dev -p 3001` (PowerShell drops the `--` in `npm run dev -- -p 3001`).
 
-Set `NEXT_PUBLIC_SITE_URL` for production so canonical URLs and `sitemap.xml`
-use the real domain (see `.env.example`). Vercel previews use their own URL and
-are marked `noindex` automatically. Nothing has been deployed. See [DEPLOY.md](DEPLOY.md).
+Production on Vercel uses `https://mansiaher.com` for canonical URLs, Open
+Graph and `sitemap.xml` (override with `NEXT_PUBLIC_SITE_URL`). Vercel previews
+use their own URL and are marked `noindex` automatically. See [DEPLOY.md](DEPLOY.md).
 
 ## What's here
 
 | Area | Where |
 | --- | --- |
-| Landing + scroll transition into the 3D world (4 platforms, hover, zoom, dimming) | `/` |
-| Replay the first-visit boot sequence | `/?boot` |
-| Jump straight into the world, or to a project | `/#work`, `/?project=water-leak` |
-| Scroll-driven project world tour (static route, no-JS and calm fallbacks) | `/tour` |
-| Static, crawlable project pages | `/projects/[slug]` |
+| Scrolling portfolio (static, no WebGL). Content in `src/data/showcase.ts` and `src/data/profile.ts` | `/` |
+| Interactive 3D workspace (4 platforms, hover, zoom, guided demos, Quick View) | `/world` |
+| Replay the 3D workspace's first-visit boot sequence | `/world?boot` |
+| Jump into the 3D world, or to a project. Old `/?project=…` links redirect here | `/world#work`, `/world?project=water-leak` |
+| Scroll-driven 3D project tour (no-JS and calm fallbacks) | `/tour` |
+| Static, crawlable project case studies | `/projects/[slug]` |
 | Static profile (About, Skills, Experience, Research, Workbench, Resume, Contact) | `/about` |
-| Quick View overlay (same content, no 3D needed) | "Quick View" button / top nav |
+| Social preview image | `src/app/opengraph-image.png` |
 
-Keyboard: Tab reaches every control. "Explore My Work" lands focus on the first
+On the homepage, every project detail is visible without interaction. Demo
+recordings sit behind a native "Watch the demo recording" disclosure and load
+only when opened. Phones get tighter screenshot crops (`public/media/stills/*-m.*`).
+
+In the 3D workspace: Tab reaches every control. "Explore My Work" lands focus on the first
 workspace label. ←/→ switch projects while zoomed in. Esc steps back
 (demo → project → overview). A skip link opens Quick View.
 
-## Homepage flow
+## 3D workspace flow (`/world`)
 
 1. **Boot** (first desktop visit only): a terminal screen listing real loading
    steps with measured times: 3D engine chunk, fonts, first rendered frame.

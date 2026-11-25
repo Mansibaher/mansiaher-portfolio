@@ -295,8 +295,8 @@ export function TourShell({ children }: { children: ReactNode }) {
       </div>
 
       <header className="tour-hud__top">
-        <Link href="/" className="tour-hud__home" aria-label="localhost, return to the 3D portfolio world">
-          <span className="text-cyan-300">~/</span>localhost
+        <Link href="/" className="tour-hud__home" aria-label="Mansi Aher, back to the portfolio">
+          <span className="text-cyan-300">~/</span>mansi-aher
         </Link>
         <div className="tour-hud__actions">
           {canAnimate && (
@@ -306,7 +306,7 @@ export function TourShell({ children }: { children: ReactNode }) {
             </button>
           )}
           <Link href="/" className="tour-hud__exit">
-            <span aria-hidden>←</span> <span className="tour-hud__exit-long">Return to the </span>3D world
+            <span aria-hidden>←</span> <span className="tour-hud__exit-long">Back to the </span>portfolio
           </Link>
         </div>
       </header>

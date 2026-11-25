@@ -15,7 +15,7 @@ export function TourStory() {
     <main id="tour-main">
       <section id="tour-gate" className="tour-gate" data-stop aria-labelledby="tour-heading">
         <p className="tour-boot" data-intro>
-          <span aria-hidden>~/localhost $ </span>./tour --start
+          <span aria-hidden>~/mansi-aher $ </span>./tour --start
         </p>
         <h1 id="tour-heading" className="tour-gate__title">
           {OPENING_WORDS.map((word) => (
@@ -33,7 +33,7 @@ export function TourStory() {
             Start the flight <span aria-hidden>↓</span>
           </a>
           <Link className="tour-cta" href="/">
-            Return to the 3D portfolio world
+            Back to the portfolio
           </Link>
         </div>
         <p className="tour-gate__hint" data-intro aria-hidden>
@@ -72,7 +72,7 @@ export function TourStory() {
           </ul>
           <div className="tour-finale__actions">
             <Link className="tour-cta tour-cta--primary" href="/">
-              Return to the 3D portfolio world
+              Back to the portfolio
             </Link>
             <Link className="tour-cta" href="/about">
               About Mansi

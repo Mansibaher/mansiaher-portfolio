@@ -18,9 +18,9 @@ export function TopBar({ onHome }: { onHome?: () => void }) {
         type="button"
         className="pointer-events-auto font-mono text-sm tracking-wide text-slate-300 transition-colors hover:text-white"
         onClick={() => (focusedId ? actions.unfocus() : onHome?.())}
-        aria-label={focusedId ? "Back to overview" : "localhost, back to the top"}
+        aria-label={focusedId ? "Back to overview" : "Back to the top of the 3D workspace"}
       >
-        <span className="text-cyan-300">~/</span>localhost
+        <span className="text-cyan-300">~/</span>mansi-aher
         <span className="ml-3 hidden text-slate-500 sm:inline">Mansi Aher</span>
       </button>
       <nav aria-label="Sections" className="pointer-events-auto flex items-center gap-1">
@@ -29,7 +29,10 @@ export function TopBar({ onHome }: { onHome?: () => void }) {
             {n.label}
           </button>
         ))}
-        <Link href="/tour" className="btn btn--small btn--primary ml-2">
+        <Link href="/" className="btn btn--small btn--primary ml-2">
+          <span aria-hidden>←</span> Portfolio
+        </Link>
+        <Link href="/tour" className="btn btn--small ml-2 hidden sm:inline-flex">
           Take a Tour
         </Link>
         <button type="button" className="btn btn--small ml-2" onClick={() => actions.openQuickView()}>

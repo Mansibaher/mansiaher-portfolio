@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { projects, statusLabel } from "@/data/projects";
 import { profile } from "@/data/profile";
-import { SITE_NAME } from "@/lib/site";
 import { StaticShell } from "@/components/sections/StaticShell";
 import {
   AboutSection,
@@ -16,7 +15,7 @@ import {
 } from "@/components/sections/ProfileSections";
 
 export const metadata: Metadata = {
-  title: `About · ${SITE_NAME}`,
+  title: "About",
   description: `${profile.name}: ${profile.headline}. Projects, research, experience and contact.`,
   alternates: { canonical: "/about" },
 };

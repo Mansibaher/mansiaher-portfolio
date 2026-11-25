@@ -11,7 +11,7 @@ export function Landing({ onExplore, worldAvailable }: { onExplore: () => void; 
   return (
     <section className="landing" aria-labelledby="landing-title">
       <div className="landing__inner">
-        <p className="landing__eyebrow">~/localhost · portfolio</p>
+        <p className="landing__eyebrow">~/mansi-aher · 3D workspace</p>
         <h1 id="landing-title" className="landing__name">
           {profile.name}
         </h1>

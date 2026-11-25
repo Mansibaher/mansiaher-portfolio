@@ -4,6 +4,11 @@ const nextConfig: NextConfig = {
   reactStrictMode: true,
   devIndicators: false,
   poweredByHeader: false,
+  // The 3D workspace moved from / to /world. Old deep links such as
+  // /?project=water-leak keep working; the query string is carried over.
+  async redirects() {
+    return [{ source: "/", has: [{ type: "query", key: "project" }], destination: "/world", permanent: true }];
+  },
   // Conservative defaults. A Content-Security-Policy is left out on purpose:
   // the pre-paint boot script and JSON-LD are inline and would need nonces.
   async headers() {

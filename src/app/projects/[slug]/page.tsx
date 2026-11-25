@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getProject, projects } from "@/data/projects";
-import { SITE_NAME } from "@/lib/site";
 import { StaticShell } from "@/components/sections/StaticShell";
 import {
   ProjectArchitecture,
@@ -23,7 +22,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const p = getProject(slug);
   if (!p) return {};
   return {
-    title: `${p.title} · ${SITE_NAME}`,
+    title: p.title,
     description: p.tagline,
     alternates: { canonical: `/projects/${p.id}` },
     openGraph: { title: p.title, description: p.tagline, type: "article" },
@@ -55,7 +54,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <ProjectBadges project={p} />
       </div>
       <div className="mt-6 flex flex-wrap gap-2">
-        <Link className="btn btn--primary" href={`/?project=${p.id}`}>
+        <Link className="btn btn--primary" href={`/world?project=${p.id}`} prefetch={false}>
           Explore in 3D + guided demo
         </Link>
       </div>

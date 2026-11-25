@@ -7,12 +7,12 @@ export function StaticShell({ children }: { children: ReactNode }) {
     <div className="static-page min-h-dvh">
       <header className="mx-auto flex max-w-4xl items-center justify-between px-5 py-6">
         <Link href="/" className="font-mono text-sm text-slate-300 hover:text-white">
-          <span className="text-cyan-300">~/</span>localhost
+          <span className="text-cyan-300">~/</span>mansi-aher
         </Link>
         <nav aria-label="Pages" className="flex gap-4 text-sm text-slate-400">
+          <Link className="hover:text-white" href="/#projects">Projects</Link>
           <Link className="hover:text-white" href="/about">About</Link>
-          <Link className="hover:text-white" href="/tour">Take a Tour</Link>
-          <Link className="hover:text-white" href="/">3D workspace</Link>
+          <Link className="hidden hover:text-white sm:inline" href="/world" prefetch={false}>3D workspace</Link>
         </nav>
       </header>
       <main className="mx-auto max-w-4xl px-5 pb-20">{children}</main>

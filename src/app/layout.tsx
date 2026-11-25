@@ -1,27 +1,27 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, JetBrains_Mono } from "next/font/google";
-import { INDEXABLE, SITE_NAME, SITE_URL } from "@/lib/site";
+import { INDEXABLE, SITE_DESCRIPTION, SITE_NAME, SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const sans = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains" });
 
-const description =
-  "Mansi Aher: software engineer working on backend systems, AI/ML and intelligent systems. Explore four miniature project workspaces: DevPilot AI, water-leak detection research, AI Knowledge Copilot and a brain MRI classifier.";
-
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: SITE_NAME,
-  description,
-  openGraph: { title: SITE_NAME, description, type: "website" },
-  twitter: { card: "summary", title: SITE_NAME, description },
+  title: { default: SITE_TITLE, template: `%s · ${SITE_NAME}` },
+  description: SITE_DESCRIPTION,
+  applicationName: SITE_NAME,
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
+  openGraph: { type: "website", siteName: SITE_NAME, locale: "en_US", title: SITE_TITLE, description: SITE_DESCRIPTION },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
   ...(INDEXABLE ? {} : { robots: { index: false, follow: false } }),
 };
 
-// Runs before first paint on the homepage only. Shows the boot sequence for
+// Runs before first paint on the 3D workspace (/world) only. Shows the boot sequence for
 // first-time desktop visitors (or ?boot to replay it), never for direct links,
 // phones or reduced-motion users. Sets an attribute, so it needs no hydration.
-const BOOT_SCRIPT = `try{var l=location,q=new URLSearchParams(l.search);if(l.pathname==="/"&&!q.has("project")&&l.hash!=="#work"&&(q.has("boot")||(!localStorage.getItem("localhost-boot-seen")&&!matchMedia("(max-width: 767px), (pointer: coarse), (prefers-reduced-motion: reduce)").matches))){document.documentElement.dataset.boot="1"}}catch(e){}`;
+const BOOT_SCRIPT = `try{var l=location,q=new URLSearchParams(l.search);if(l.pathname==="/world"&&!q.has("project")&&l.hash!=="#work"&&(q.has("boot")||(!localStorage.getItem("localhost-boot-seen")&&!matchMedia("(max-width: 767px), (pointer: coarse), (prefers-reduced-motion: reduce)").matches))){document.documentElement.dataset.boot="1"}}catch(e){}`;
 
 export const viewport: Viewport = {
   themeColor: "#05070a",
