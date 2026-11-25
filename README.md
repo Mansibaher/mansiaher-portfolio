@@ -36,9 +36,11 @@ use their own URL and are marked `noindex` automatically. See [DEPLOY.md](DEPLOY
 | Static profile (About, Skills, Experience, Research, Workbench, Resume, Contact) | `/about` |
 | Social preview image | `src/app/opengraph-image.png` |
 
-On the homepage, every project detail is visible without interaction. Demo
-recordings sit behind a native "Watch the demo recording" disclosure and load
-only when opened. Phones get tighter screenshot crops (`public/media/stills/*-m.*`).
+On the homepage, every project detail is visible without interaction. Featured
+demo recordings (`src/components/home/DemoVideo.tsx`) load a screen ahead,
+autoplay muted and looping once half visible, pause when off screen or when the
+tab is hidden, and only one plays at a time. With reduced motion, data saver or
+blocked autoplay they show the poster and a Play button. Phones get tighter screenshot crops (`public/media/stills/*-m.*`).
 
 In the 3D workspace: Tab reaches every control. "Explore My Work" lands focus on the first
 workspace label. ←/→ switch projects while zoomed in. Esc steps back

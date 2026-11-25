@@ -1,9 +1,10 @@
 import Link from "next/link";
+import { DemoVideo } from "./DemoVideo";
 import type { FeaturedProject, MoreProject, ShowcaseImage, ShowcaseLink } from "@/data/showcase";
 
 // Server-rendered building blocks for the scrolling homepage. No client
-// JavaScript: every detail is visible without interaction, and the optional
-// demo videos use native <details> + <video> so nothing loads until asked for.
+// JavaScript apart from the demo players: every detail is visible without
+// interaction, and the recordings load only near the viewport (DemoVideo).
 
 export function Shot({ image, eager = false, className = "" }: { image: ShowcaseImage; eager?: boolean; className?: string }) {
   return (
@@ -79,17 +80,18 @@ export function FeaturedCard({ p, index }: { p: FeaturedProject; index: number }
   return (
     <article id={p.id} className="h-project" aria-labelledby={`${p.id}-title`} style={{ "--accent": p.accent } as React.CSSProperties}>
       <div className="h-project__media">
-        <Shot image={p.image} eager={index === 0} />
-        {p.video && (
-          <details className="h-video">
-            <summary>
-              <span className="h-video__play" aria-hidden>▶</span> Watch the demo recording <span className="h-video__len">{p.video.duration}</span>
-            </summary>
-            <video controls muted playsInline preload="none" poster={`${p.image.base}.jpg`} width={1280} height={720} aria-label={`${p.title} demo recording`}>
-              <source src={p.video.src} type="video/mp4" />
-            </video>
-            <p className="h-video__cap">{p.video.caption}</p>
-          </details>
+        {p.video ? (
+          <DemoVideo
+            id={p.id}
+            title={p.title}
+            src={p.video.src}
+            poster={p.video.poster}
+            width={p.video.width}
+            height={p.video.height}
+            caption={p.video.caption}
+          />
+        ) : (
+          <Shot image={p.image} eager={index === 0} />
         )}
       </div>
 

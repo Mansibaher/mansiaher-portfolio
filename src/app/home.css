@@ -456,7 +456,7 @@
 }
 @media (min-width: 1024px) {
   .h-project {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     gap: 36px;
     padding: 28px;
   }
@@ -468,6 +468,11 @@
 }
 .h-project__body {
   min-width: 0;
+}
+@media (min-width: 1280px) {
+  .h-project {
+    grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  }
 }
 .h-project__meta {
   display: flex;
@@ -565,54 +570,134 @@
   color: var(--h-dim);
 }
 
-/* Optional demo recording: native disclosure, nothing loads until opened. */
-.h-video {
-  margin-top: 14px;
+/* Inline demo recordings (DemoVideo). */
+.h-demo {
+  margin: 0;
 }
-.h-video summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  padding: 0 16px;
-  border-radius: 999px;
-  border: 1px solid var(--h-line-strong);
-  cursor: pointer;
-  list-style: none;
-  font-size: 14.5px;
-  color: var(--h-text);
-}
-.h-video summary::-webkit-details-marker {
-  display: none;
-}
-.h-video summary:hover {
-  border-color: var(--accent);
-}
-.h-video__play {
-  font-size: 11px;
-  color: var(--accent);
-}
-.h-video__len {
-  font-family: var(--font-mono);
-  font-size: 12.5px;
-  color: var(--h-dim);
-}
-.h-video[open] summary {
-  margin-bottom: 12px;
-}
-.h-video video {
-  display: block;
+.h-demo__frame {
+  position: relative;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 9;
   border-radius: 12px;
+  overflow: hidden;
   border: 1px solid var(--h-line);
   background: #000;
 }
-.h-video__cap {
+.h-demo__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: #000;
+  cursor: pointer;
+}
+.h-demo__big {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(3, 6, 10, 0.18);
+  cursor: pointer;
+}
+.h-demo__big span {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(5, 7, 10, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  color: #fff;
+  font-size: 22px;
+  padding-left: 4px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.h-demo[data-state="paused"] .h-demo__big {
+  background: transparent;
+}
+.h-demo__controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.h-demo__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  min-width: 44px;
+  justify-content: center;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: var(--h-surface-2);
+  border: 1px solid var(--h-line-strong);
+  color: var(--h-text);
+  font-size: 14px;
+  font-weight: 500;
+}
+.h-demo__btn:hover {
+  border-color: var(--accent);
+}
+.h-demo__btn span[aria-hidden] {
+  font-size: 12px;
+  letter-spacing: -1px;
+  color: var(--accent);
+}
+.h-demo__status {
+  white-space: nowrap;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--h-dim);
+}
+@media (max-width: 479px) {
+  .h-demo__status {
+    display: none;
+  }
+}
+.h-demo figcaption {
   margin-top: 8px;
   font-size: 13px;
+  line-height: 1.5;
   color: var(--h-dim);
+}
+.h-demo__hint {
+  color: var(--h-muted);
+}
+@media (max-width: 767px) {
+  /* Phones: cards run edge to edge, so the recording uses the full width. */
+  .h-projects {
+    margin-inline: -20px;
+  }
+  .h-project {
+    padding: 0 0 20px;
+    overflow: hidden;
+    border-radius: 0;
+    border-left: 0;
+    border-right: 0;
+  }
+  .h-project__media .h-demo__controls {
+    padding: 0 16px;
+  }
+  .h-project__body {
+    padding: 0 16px;
+  }
+  .h-project__media .h-demo__frame,
+  .h-project__media .h-shot img {
+    border-radius: 0;
+    border-width: 0 0 1px;
+  }
+  .h-project__media figcaption {
+    padding: 0 16px;
+  }
+  .h-project::before {
+    z-index: 1;
+    top: 0;
+    left: 0;
+    right: 0;
+    border-radius: 0;
+  }
 }
 
 /* ---------- More projects ---------- */

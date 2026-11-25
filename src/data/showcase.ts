@@ -39,7 +39,8 @@ export interface FeaturedProject {
   note?: string;
   tech: string[];
   image: ShowcaseImage;
-  video?: { src: string; duration: string; caption: string };
+  /** A real screen recording. Autoplays inline on the homepage (see DemoVideo). */
+  video?: { src: string; poster: string; width: number; height: number; caption: string };
   links: ShowcaseLink[];
   accent: string;
 }
@@ -84,7 +85,13 @@ export const featured: FeaturedProject[] = [
       alt: "DevPilot's browser workspace: the question “Where is the dataset split into training and validation data?” and the matching lines of src/utils.py with a similarity score.",
       caption: "The browser workspace searching an indexed repository. Screenshot from the DevPilot repository.",
     },
-    video: { src: "/media/devpilot-demo.mp4", duration: "0:30", caption: "A real search in the local workspace. Recording from the DevPilot repository." },
+    video: {
+      src: "/media/devpilot-demo.mp4",
+      poster: "/media/devpilot-demo-poster.jpg",
+      width: 1280,
+      height: 888,
+      caption: "A real search in DevPilot's local browser workspace. Recording from the DevPilot repository.",
+    },
     links: [
       { label: "Case study", href: "/projects/devpilot-ai", kind: "case" },
       { label: "Source code", href: "https://github.com/Mansibaher/devpilot", kind: "source" },
@@ -149,8 +156,10 @@ export const featured: FeaturedProject[] = [
     },
     video: {
       src: "/media/copilot-demo.mp4",
-      duration: "0:39",
-      caption: "Uploading a fictional handbook and asking two questions, run locally with the default local models.",
+      poster: "/media/copilot-demo-poster.jpg",
+      width: 1280,
+      height: 720,
+      caption: "Uploading a fictional sample handbook and asking two questions, run locally with the default local models. The uploaded PDF was written for the recording.",
     },
     links: [
       { label: "Case study", href: "/projects/knowledge-copilot", kind: "case" },
@@ -187,8 +196,10 @@ export const featured: FeaturedProject[] = [
     },
     video: {
       src: "/media/aquatrace-demo.mp4",
-      duration: "0:41",
-      caption: "Injecting a leak, replaying the sensor pressures and saving the experiment in AquaTrace, run locally.",
+      poster: "/media/aquatrace-demo-poster.jpg",
+      width: 1280,
+      height: 720,
+      caption: "AquaTrace run locally: injecting a leak, replaying the sensor pressures and saving the experiment. It uses a separate demonstration model, not the thesis model.",
     },
     links: [
       { label: "Case study", href: "/projects/water-leak", kind: "case" },
