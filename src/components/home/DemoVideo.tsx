@@ -90,7 +90,6 @@ export function DemoVideo({
   poster,
   width,
   height,
-  caption,
 }: {
   id: string;
   title: string;
@@ -98,13 +97,15 @@ export function DemoVideo({
   poster: string;
   width: number;
   height: number;
-  caption?: string;
 }) {
   const ref = useRef<HTMLVideoElement>(null);
   const frame = useRef<HTMLDivElement>(null);
   const [playing, setPlaying] = useState(false);
   const [mode, setMode] = useState<Mode>("auto");
   const [loaded, setLoaded] = useState(false);
+  /** The first real frame has been painted; until then the poster image stays on top. */
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
   const self = useRef<Player | null>(null);
 
   const attach = useCallback(() => {
@@ -152,7 +153,21 @@ export function DemoVideo({
     v.addEventListener("play", onPlay);
     v.addEventListener("pause", onPause);
 
-    // Attach the source a screen or so before the video arrives.
+    // Keep the poster up until a frame is actually on screen, so a slow load
+    // never shows an empty panel.
+    type FrameVideo = HTMLVideoElement & { requestVideoFrameCallback?: (cb: () => void) => number };
+    const fv = v as FrameVideo;
+    const onPlaying = () => {
+      if (fv.requestVideoFrameCallback) fv.requestVideoFrameCallback(() => setReady(true));
+      else setReady(true);
+    };
+    const onError = () => {
+      if (v.getAttribute("src")) setFailed(true);
+    };
+    v.addEventListener("playing", onPlaying);
+    v.addEventListener("error", onError);
+
+    // Attach the source about half a screen before the video arrives.
     const near = new IntersectionObserver(
       (entries) => {
         if (entries.some((e) => e.isIntersecting) && autoplayAllowed()) {
@@ -160,7 +175,7 @@ export function DemoVideo({
           near.disconnect();
         }
       },
-      { rootMargin: "100% 0px" },
+      { rootMargin: "50% 0px" },
     );
     near.observe(frame.current!);
 
@@ -181,13 +196,15 @@ export function DemoVideo({
       blockedListeners = blockedListeners.filter((fn) => fn !== update);
       v.removeEventListener("play", onPlay);
       v.removeEventListener("pause", onPause);
+      v.removeEventListener("playing", onPlaying);
+      v.removeEventListener("error", onError);
       players.delete(id);
     };
   }, [id, attach]);
 
   const toggle = () => {
     const p = self.current;
-    if (!p) return;
+    if (!p || failed) return;
     if (playing) {
       p.userPaused = true;
       p.userPlaying = false;
@@ -212,7 +229,7 @@ export function DemoVideo({
     else v.webkitEnterFullscreen?.();
   };
 
-  const state = playing ? "playing" : mode === "manual" ? "manual" : "paused";
+  const state = failed ? "failed" : playing ? "playing" : mode === "manual" ? "manual" : "paused";
 
   return (
     <figure className="h-demo" data-state={state}>
@@ -231,30 +248,36 @@ export function DemoVideo({
           data-loaded={loaded ? "1" : "0"}
           onClick={toggle}
         />
-        {!playing && (
-          <button type="button" className="h-demo__big" onClick={toggle} tabIndex={-1} aria-hidden>
-            <span>▶</span>
-          </button>
+        {(!ready || failed) && (
+          // eslint-disable-next-line @next/next/no-img-element -- the video's own poster frame
+          <img className="h-demo__poster" src={poster} alt="" aria-hidden width={width} height={height} decoding="async" />
+        )}
+        {failed ? (
+          <p className="h-demo__error" role="status">
+            The recording couldn’t load, so this is a still from it.
+          </p>
+        ) : (
+          !playing && (
+            <button type="button" className="h-demo__big" onClick={toggle} tabIndex={-1} aria-hidden>
+              <span>▶</span>
+            </button>
+          )
         )}
       </div>
-      <div className="h-demo__controls">
-        <button type="button" className="h-demo__btn" onClick={toggle} aria-label={`${playing ? "Pause" : "Play"} the ${title} demo`}>
-          <span aria-hidden>{playing ? "❚❚" : "▶"}</span>
-          <span className="h-demo__btn-text">{playing ? "Pause" : "Play"}</span>
-        </button>
-        <button type="button" className="h-demo__btn" onClick={expand} aria-label={`Show the ${title} demo full screen`}>
-          <span aria-hidden>⤢</span>
-          <span className="h-demo__btn-text">Full screen</span>
-        </button>
-        <span className="h-demo__status" aria-hidden>
-          {playing ? "Playing · muted · loops" : mode === "manual" ? "Paused · press play" : "Paused"}
-        </span>
-      </div>
-      {(caption || (mode === "manual" && !playing)) && (
-        <figcaption>
-          {caption}
-          {mode === "manual" && !playing && <span className="h-demo__hint">{caption ? " " : ""}Autoplay is off here. Press play to watch.</span>}
-        </figcaption>
+      {!failed && (
+        <div className="h-demo__controls">
+          <button type="button" className="h-demo__btn" onClick={toggle} aria-label={`${playing ? "Pause" : "Play"} the ${title} demo`}>
+            <span aria-hidden>{playing ? "❚❚" : "▶"}</span>
+            <span>{playing ? "Pause" : "Play"}</span>
+          </button>
+          <button type="button" className="h-demo__btn" onClick={expand} aria-label={`Show the ${title} demo full screen`}>
+            <span aria-hidden>⤢</span>
+            <span className="h-demo__btn-long">Full screen</span>
+          </button>
+          <span className="h-demo__status" aria-hidden>
+            {playing ? "Muted · loops" : mode === "manual" ? "Autoplay off · press play" : "Paused"}
+          </span>
+        </div>
       )}
     </figure>
   );
