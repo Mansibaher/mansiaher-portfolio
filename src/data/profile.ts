@@ -89,7 +89,7 @@ export const education: EducationItem[] = [
     degree: "M.S., Computer Science",
     school: "California State University, Los Angeles",
     period: "Aug 2024 – May 2026",
-    details: ["Thesis: AI-Enabled Leak Detection in Simulated Urban Water Distribution Networks (advisor: Dr. Navid Amini)"],
+    details: ["GPA: 3.9/4.0", "Thesis: AI-Enabled Leak Detection in Simulated Urban Water Distribution Networks (advisor: Dr. Navid Amini)"],
   },
   {
     degree: "B.E., Computer Engineering",

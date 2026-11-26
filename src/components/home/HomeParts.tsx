@@ -100,7 +100,10 @@ export function MoreRow({ p }: { p: MoreProject }) {
     <article className={`h-more ${p.image ? "" : "h-more--text"}`} aria-label={p.title}>
       {p.image && <Shot image={p.image} />}
       <div className="h-more__body">
-        <h3 className="h-more__title">{p.title}</h3>
+        <h3 className="h-more__title">
+          {p.title}
+          {p.status && <span className="h-status h-more__status">{p.status}</span>}
+        </h3>
         <p className="h-more__what">{p.what}</p>
         {p.note && <p className="h-note">{p.note}</p>}
         <div className="h-more__foot">

@@ -77,16 +77,16 @@
   <div class="row"><span><b><a href="https://github.com/Mansibaher/dataguard">DataGuard</a></b> – Data Quality and Pipeline Recovery | <span class="tech">Python, FastAPI, PostgreSQL, Celery, Redis, Docker</span></span><span class="when">Oct 2026</span></div>
   <ul>
     <li>Built a data quality service that ingests CSV files and paginated HTTP sources, validates rows against versioned rules, and quarantines failures with their original values for correction and replay with an audit trail.</li>
-    <li>Made batch processing crash-safe: each batch commits records, failures, checkpoint, and lease renewal in one transaction, while fencing tokens and unique constraints block duplicate accepted writes.</li>
-    <li>Verified recovery by hard-killing a run at 250 of 2,000 rows: it resumed with 0 duplicate writes. A 100,000-row benchmark caught all 4 seeded failures with 0 duplicates after redelivery; 23 pytest tests pass on PostgreSQL.</li>
+    <li>Designed batch processing for crash recovery: each batch commits records, failures, checkpoint, and lease renewal in one transaction, while fencing tokens and unique constraints block duplicate accepted writes.</li>
+    <li>In a crash-recovery test, hard-killed a 2,000-row run after 250 rows committed; it resumed from its checkpoint with 0 duplicate records. A 100,000-row benchmark caught all 4 seeded failures; 23 pytest tests pass on PostgreSQL.</li>
   </ul>
 </div>
 <div class="entry">
   <div class="row"><span><b><a href="https://github.com/Mansibaher/devpilot">DevPilot</a></b> – Semantic Code Search API | <span class="tech">Python, FastAPI, PostgreSQL, pgvector, SQLAlchemy, Alembic, Docker</span></span><span class="when">Sep 2026</span></div>
   <ul>
     <li>Built a FastAPI service that indexes public GitHub repositories and answers natural-language questions with ranked code excerpts cited to file, line range, and commit.</li>
-    <li>Designed a durable PostgreSQL job queue (FOR UPDATE SKIP LOCKED) with heartbeat leases, bounded retries, and reclaim of crashed workers' jobs; indexing runs in a separate worker and skips unchanged commits.</li>
-    <li>Implemented Argon2id password hashing, 15-minute JWT access tokens, and identical login failures to prevent account enumeration; hardened repository cloning; 196 backend tests pass against PostgreSQL.</li>
+    <li>Designed a PostgreSQL job queue: workers claim indexing jobs with FOR UPDATE SKIP LOCKED and renew heartbeat leases, and jobs with stale leases are requeued up to a retry limit; indexing skips unchanged commits.</li>
+    <li>Implemented Argon2id password hashing, 15-minute JWT access tokens, and identical login failures to prevent account enumeration; hardened repository cloning; 196 backend tests passed, including concurrent-claim and stale-lease cases.</li>
   </ul>
 </div>
 <div class="entry">

@@ -68,12 +68,13 @@ export default function Home() {
 
       <main>
         <section className="h-hero h-wrap" aria-labelledby="hero-name">
+          <div className="h-hero__main">
           <p className="h-hero__kicker">Los Angeles · M.S. Computer Science</p>
           <h1 id="hero-name" className="h-hero__name">
             Mansi Aher<span className="h-hero__caret" aria-hidden />
           </h1>
           <p className="h-hero__headline">
-            Backend software engineer for <em>APIs</em>, <em>data pipelines</em> and <em>applied AI</em>.
+            Backend software engineer building <em>APIs</em>, <em>data pipelines</em>, and <em className="h-nowrap">AI applications</em>.
           </p>
           <p className="h-hero__lede">I build Python and PostgreSQL services with background workers, authentication, crash recovery and tests.</p>
           <div className="h-hero__row">
@@ -99,6 +100,22 @@ export default function Home() {
               </Link>
             </p>
           </div>
+          </div>
+          {/* Wide screens: a short index of the featured projects fills the right side and links straight to them. */}
+          <nav className="h-hero__index" aria-label="Featured projects">
+            <p className="h-hero__index-h">Featured projects</p>
+            <ol>
+              {featured.map((p, i) => (
+                <li key={p.id}>
+                  <a href={`#${p.id}`}>
+                    <span className="h-hero__index-n">{String(i + 1).padStart(2, "0")}</span>
+                    <span className="h-hero__index-t">{p.title.replace("AI-Enabled ", "")}</span>
+                    <span className="h-hero__index-k">{p.kind.replace("Backend · ", "")}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </section>
 
         <section id="work" className="h-section h-section--work" aria-labelledby="work-h">

@@ -355,7 +355,7 @@ export const caseStudies: Project[] = [
       },
     ],
     results: [
-      { label: "Hard-kill recovery: 2,000 rows, killed after 250", value: "0 duplicates", source: "docs/recovery-results.json. Exercises the processing core on PostgreSQL; Redis/Celery transport excluded." },
+      { label: "Crash-recovery test: 2,000-row run hard-killed after 250 committed rows, resumed after lease expiry", value: "0 duplicate records", source: "docs/recovery-results.json: 2,000 accepted, 2 attempts. One test of the processing core on PostgreSQL; Redis/Celery transport excluded." },
       { label: "100,000-row benchmark: accepted / quarantined", value: "99,996 / 4", source: "Exactly the 4 seeded failures; 0 extra writes after two repeated deliveries (docs/VERIFICATION.md)." },
       { label: "Backend tests on PostgreSQL 16", value: "23 passed", source: "Concurrent delivery, partial-batch rollback, lease fencing, duplicate prevention, replay, ownership." },
       { label: "Browser end-to-end tests", value: "2 passed", source: "Playwright against the full Docker Compose stack: correction and replay, and the paginated HTTP import." },

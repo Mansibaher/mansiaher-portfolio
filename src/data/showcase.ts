@@ -42,6 +42,8 @@ export interface FeaturedProject {
 
 export interface MoreProject {
   title: string;
+  /** Maturity label shown beside the name, e.g. "Prototype", "In progress". */
+  status?: string;
   what: string;
   note?: string;
   tags: string[];
@@ -56,8 +58,8 @@ export const featured: FeaturedProject[] = [
     kind: "Backend · Data pipelines",
     what: "Validates uploaded data against versioned rules, quarantines bad rows, and replays corrected records with an audit trail.",
     result: {
-      value: "0 duplicate writes",
-      context: "after a run was hard-killed at 250 of 2,000 rows and resumed from its last committed checkpoint (PostgreSQL).",
+      value: "0 duplicate records in a crash-recovery test.",
+      context: "2,000-row run on PostgreSQL: the processing process was hard-killed after 250 rows had committed, then the run resumed from its checkpoint once the worker lease expired.",
     },
     note: "Runs locally on synthetic demo data.",
     tags: ["FastAPI", "PostgreSQL", "Celery", "Redis"],
@@ -74,8 +76,8 @@ export const featured: FeaturedProject[] = [
     status: "In development",
     what: "Ask a GitHub repository a question in plain English and get back the exact files and lines that answer it.",
     result: {
-      value: "No double-claimed jobs",
-      context: "Indexing runs on a PostgreSQL queue with worker leases; tests cover concurrent workers and reclaiming a crashed worker's job.",
+      value: "Tested concurrent job claiming and crash recovery.",
+      context: "Workers claim indexing jobs from PostgreSQL with SKIP LOCKED and renew a heartbeat lease. Integration tests run two concurrent claimers and requeue a job whose lease went stale, simulating a crashed worker.",
     },
     tags: ["FastAPI", "PostgreSQL", "pgvector", "Docker"],
     video: { src: "/media/devpilot-demo.mp4?v=3", poster: "/media/devpilot-demo-poster.jpg?v=3", width: 1280, height: 800 },
@@ -90,10 +92,10 @@ export const featured: FeaturedProject[] = [
     kind: "Backend · Search & ranking",
     what: "Ranks job postings by how well a résumé documents each requirement, and cites the résumé line behind every match.",
     result: {
-      value: "nDCG@10 0.96 vs 0.84",
-      context: "for keyword matching, on a held-out split of a synthetic benchmark.",
+      value: "Improved ranking on a synthetic benchmark.",
+      context: "Evidence-based ranking scored above keyword-only and vector-only baselines on a held-out split. Method and numbers are on the project page.",
     },
-    note: "Synthetic postings and labels I wrote; live Greenhouse and Lever calls not yet verified.",
+    note: "Synthetic postings and labels I wrote; not evidence about hiring outcomes. Live Greenhouse and Lever calls not yet verified.",
     tags: ["FastAPI", "PostgreSQL", "pgvector", "Celery"],
     image: {
       base: "/media/stills/rolematch-evidence",
@@ -129,8 +131,9 @@ export const featured: FeaturedProject[] = [
 export const more: MoreProject[] = [
   {
     title: "AI Knowledge Copilot",
+    status: "Prototype",
     what: "Retrieval-augmented Q&A over your PDFs: answers cite the file and page they came from.",
-    note: "Prototype on a small local model; answer quality not measured. Hosted model providers are planned.",
+    note: "Runs on a small local model; answer quality not measured.",
     tags: ["FastAPI", "ChromaDB", "Hugging Face"],
     image: {
       base: "/media/stills/copilot",
@@ -145,6 +148,7 @@ export const more: MoreProject[] = [
   },
   {
     title: "Brain Tumor MRI Classifier",
+    status: "Prototype",
     what: "ResNet18 model that labels brain MRI scans as tumor or no tumor, with a Grad-CAM map of what drove each prediction.",
     note: "No evaluation metrics recorded yet. Not a medical device.",
     tags: ["PyTorch", "Grad-CAM", "Streamlit"],
@@ -162,8 +166,8 @@ export const more: MoreProject[] = [
   },
   {
     title: "ClosetWise",
+    status: "In progress",
     what: "Private outfit planner with explainable recommendations; CLIP runs on-device to tag clothing from photos.",
-    note: "In progress.",
     tags: ["Next.js", "FastAPI", "ONNX Runtime"],
     links: [{ label: "Code", href: "https://github.com/Mansibaher/closetwise", kind: "code" }],
   },
@@ -196,7 +200,7 @@ export const educationBrief = [
     degree: "M.S., Computer Science",
     school: "California State University, Los Angeles",
     period: "2024 – 2026",
-    highlight: "Thesis: AI-enabled leak detection in simulated water networks.",
+    highlight: "GPA 3.9/4.0. Thesis: AI-enabled leak detection in simulated water networks.",
   },
   {
     degree: "B.E., Computer Engineering",
