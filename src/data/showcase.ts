@@ -74,7 +74,7 @@ export const featured: FeaturedProject[] = [
     title: "DevPilot AI",
     kind: "Backend · Code search",
     status: "In development",
-    what: "Ask a GitHub repository a question in plain English and get back the exact files and lines that answer it.",
+    what: "Search GitHub repositories in plain English and retrieve relevant code with file and line references.",
     result: {
       value: "Tested concurrent job claiming and crash recovery.",
       context: "Workers claim indexing jobs from PostgreSQL with SKIP LOCKED and renew a heartbeat lease. Integration tests run two concurrent claimers and requeue a job whose lease went stale, simulating a crashed worker.",
@@ -99,9 +99,9 @@ export const featured: FeaturedProject[] = [
     tags: ["FastAPI", "PostgreSQL", "pgvector", "Celery"],
     image: {
       base: "/media/stills/rolematch-evidence",
-      width: 1360,
-      height: 850,
-      alt: "RoleMatch job page for a synthetic Backend Software Engineer posting: each required qualification is marked Supported with the résumé lines behind it, beside the match score breakdown.",
+      width: 1280,
+      height: 800,
+      alt: "RoleMatch job page labelled “Fictional demo profile · synthetic résumé and job postings”, for a synthetic Backend Software Engineer posting whose first required qualification is marked Supported with the résumé line behind it.",
     },
     links: [
       { label: "Details", href: "/projects/rolematch", kind: "details" },
