@@ -77,8 +77,8 @@ export const projects: Project[] = [
     ],
     links: [{ label: "GitHub", url: "https://github.com/Mansibaher/devpilot" }],
     video: {
-      src: "/media/devpilot-demo.mp4",
-      poster: "/media/devpilot-demo-poster.jpg",
+      src: "/media/devpilot-demo-full.mp4",
+      poster: "/media/devpilot-demo-full-poster.jpg",
       title: "DevPilot AI demo recording",
       caption: "Real search in DevPilot's local browser workspace over the indexed BrainTumorClassifier repository. Recording from the DevPilot repository.",
     },
@@ -142,8 +142,8 @@ export const projects: Project[] = [
     ],
     links: [{ label: "AquaTrace lab (separate demo model)", url: "https://github.com/Mansibaher/aquatrace" }],
     video: {
-      src: "/media/aquatrace-demo.mp4",
-      poster: "/media/aquatrace-demo-poster.jpg",
+      src: "/media/aquatrace-demo-full.mp4",
+      poster: "/media/aquatrace-demo-full-poster.jpg",
       title: "AquaTrace water leak lab demo recording",
       caption: "The AquaTrace lab running locally: injecting a leak, replaying sensor pressures and saving the experiment. It uses a separate demonstration model on simulated EPANET data, not the thesis model.",
     },
@@ -220,8 +220,8 @@ export const projects: Project[] = [
     ],
     links: [{ label: "GitHub", url: "https://github.com/Mansibaher/ai-knowledge-copilot" }],
     video: {
-      src: "/media/copilot-demo.mp4",
-      poster: "/media/copilot-demo-poster.jpg",
+      src: "/media/copilot-demo-full.mp4",
+      poster: "/media/copilot-demo-full-poster.jpg",
       title: "AI Knowledge Copilot demo recording",
       caption: "The FastAPI backend and Streamlit UI running locally with the default local models (all-MiniLM-L6-v2 embeddings, flan-t5-base answers). The uploaded PDF is a fictional sample handbook.",
     },

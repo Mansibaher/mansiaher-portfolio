@@ -8,7 +8,8 @@ import { useCallback, useEffect, useRef, useState } from "react";
 //   page never downloads all recordings up front. Width and height are
 //   reserved from the start, so nothing shifts when it loads.
 // - Autoplays muted and looping once about half of the video is visible,
-//   pauses when it leaves or the tab is hidden. One demo plays at a time.
+//   pauses when it leaves or the tab is hidden. One demo plays at a time;
+//   two demos side by side take turns, one loop each.
 // - Reduced motion, data saver or a browser that blocks autoplay: the poster
 //   stays up and the visitor plays it with the button.
 
@@ -23,6 +24,8 @@ interface Player {
   userPaused: boolean;
   /** The visitor started it themselves (manual mode). */
   userPlaying: boolean;
+  /** Completed loops, so demos sharing a row can take turns. */
+  loops: number;
   play: () => void;
   pause: () => void;
 }
@@ -64,7 +67,12 @@ function reconcile() {
     winner = [...players.values()]
       .filter((p) => p.ratio >= 0.5 && !p.userPaused && p.el)
       // Most visible first; when two are about equally visible, the one nearer the middle.
-      .sort((a, b) => (Math.abs(b.ratio - a.ratio) > 0.1 ? b.ratio - a.ratio : center(a) - center(b)))[0];
+      // Side by side (same distance from the middle), the one that has looped fewer times.
+      .sort((a, b) => {
+        if (Math.abs(b.ratio - a.ratio) > 0.1) return b.ratio - a.ratio;
+        const d = center(a) - center(b);
+        return Math.abs(d) < 48 && a.loops !== b.loops ? a.loops - b.loops : d;
+      })[0];
   }
   players.forEach((p) => {
     if (p === winner) p.play();
@@ -125,6 +133,7 @@ export function DemoVideo({
       el: frame.current,
       userPaused: false,
       userPlaying: false,
+      loops: 0,
       play: () => {
         attach();
         if (!v.paused) return;
@@ -167,6 +176,17 @@ export function DemoVideo({
     v.addEventListener("playing", onPlaying);
     v.addEventListener("error", onError);
 
+    // A looping video never fires "ended": a jump back in time marks a finished loop.
+    let last = 0;
+    const onTime = () => {
+      if (v.currentTime + 0.5 < last) {
+        player.loops++;
+        reconcile();
+      }
+      last = v.currentTime;
+    };
+    v.addEventListener("timeupdate", onTime);
+
     // Attach the source about half a screen before the video arrives.
     const near = new IntersectionObserver(
       (entries) => {
@@ -198,6 +218,7 @@ export function DemoVideo({
       v.removeEventListener("pause", onPause);
       v.removeEventListener("playing", onPlaying);
       v.removeEventListener("error", onError);
+      v.removeEventListener("timeupdate", onTime);
       players.delete(id);
     };
   }, [id, attach]);

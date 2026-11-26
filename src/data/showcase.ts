@@ -59,7 +59,7 @@ export const featured: FeaturedProject[] = [
       context: "Every search result links to its file, line range and the indexed commit on GitHub.",
     },
     tags: ["FastAPI", "PostgreSQL", "pgvector", "Docker"],
-    video: { src: "/media/devpilot-demo.mp4", poster: "/media/devpilot-demo-poster.jpg", width: 1280, height: 888 },
+    video: { src: "/media/devpilot-demo.mp4?v=3", poster: "/media/devpilot-demo-poster.jpg?v=3", width: 1280, height: 800 },
     links: [
       { label: "Details", href: "/projects/devpilot-ai", kind: "details" },
       { label: "Code", href: "https://github.com/Mansibaher/devpilot", kind: "code" },
@@ -76,7 +76,7 @@ export const featured: FeaturedProject[] = [
     },
     note: "Demo uses the project's synthetic data.",
     tags: ["FastAPI", "PostgreSQL", "Celery", "Redis"],
-    video: { src: "/media/dataguard-demo.mp4", poster: "/media/dataguard-demo-poster.jpg", width: 1280, height: 800 },
+    video: { src: "/media/dataguard-demo.mp4?v=3", poster: "/media/dataguard-demo-poster.jpg?v=3", width: 1280, height: 800 },
     links: [{ label: "Code", href: "https://github.com/Mansibaher/dataguard", kind: "code" }],
   },
   {
@@ -91,7 +91,7 @@ export const featured: FeaturedProject[] = [
     },
     note: "Runs on a small local model; answer quality not yet measured. The demo PDF is fictional.",
     tags: ["FastAPI", "ChromaDB", "Hugging Face", "Streamlit"],
-    video: { src: "/media/copilot-demo.mp4", poster: "/media/copilot-demo-poster.jpg", width: 1280, height: 720 },
+    video: { src: "/media/copilot-demo.mp4?v=3", poster: "/media/copilot-demo-poster.jpg?v=3", width: 1280, height: 800 },
     links: [
       { label: "Details", href: "/projects/knowledge-copilot", kind: "details" },
       { label: "Code", href: "https://github.com/Mansibaher/ai-knowledge-copilot", kind: "code" },
@@ -109,7 +109,7 @@ export const featured: FeaturedProject[] = [
     },
     note: "Demo: AquaTrace, a lab built on my thesis network with a separate demonstration model, not the thesis model.",
     tags: ["Python", "scikit-learn", "EPANET", "WNTR"],
-    video: { src: "/media/aquatrace-demo.mp4", poster: "/media/aquatrace-demo-poster.jpg", width: 1280, height: 720 },
+    video: { src: "/media/aquatrace-demo.mp4?v=3", poster: "/media/aquatrace-demo-poster.jpg?v=3", width: 1280, height: 800 },
     links: [
       { label: "Details", href: "/projects/water-leak", kind: "details" },
       { label: "AquaTrace code", href: "https://github.com/Mansibaher/aquatrace", kind: "code" },
