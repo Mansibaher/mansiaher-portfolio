@@ -15,9 +15,9 @@ export const SITE_URL =
       : "http://localhost:3000");
 
 export const SITE_NAME = "Mansi Aher";
-export const SITE_TITLE = "Mansi Aher · Software Engineer, Backend & AI/ML";
+export const SITE_TITLE = "Mansi Aher · Backend Software Engineer";
 export const SITE_DESCRIPTION =
-  "Software engineer focused on backend systems, AI/ML and intelligent systems. Projects include DevPilot AI code search, DataGuard data-quality pipelines, a RAG document copilot and water-leak detection research.";
+  "Backend software engineer building Python and PostgreSQL services with background workers, authentication, crash recovery and tests. Projects: DataGuard, DevPilot AI, RoleMatch and water-leak detection research.";
 
 /** Preview and development deployments on Vercel must not be indexed by search engines. */
 export const INDEXABLE = !process.env.VERCEL_ENV || process.env.VERCEL_ENV === "production";

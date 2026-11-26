@@ -96,6 +96,8 @@ export interface Project {
   links: Link[];
   demo: DemoInfo;
   video?: ProjectVideo;
+  /** A real screenshot, shown when there is no recording. */
+  screenshot?: ScreenshotInfo;
   disclaimer?: string;
   accent: Accent;
   /** Content you still need to supply for this project. */

@@ -73,9 +73,9 @@ export default function Home() {
             Mansi Aher<span className="h-hero__caret" aria-hidden />
           </h1>
           <p className="h-hero__headline">
-            Software engineer for <em>backend</em>, <em>AI/ML</em> and <em>intelligent systems</em>.
+            Backend software engineer for <em>APIs</em>, <em>data pipelines</em> and <em>applied AI</em>.
           </p>
-          <p className="h-hero__lede">I build scalable services and AI-powered applications for real-world problems.</p>
+          <p className="h-hero__lede">I build Python and PostgreSQL services with background workers, authentication, crash recovery and tests.</p>
           <div className="h-hero__row">
             <div className="h-hero__ctas">
               <a className="h-btn h-btn--solid" href="#work">
@@ -90,9 +90,14 @@ export default function Home() {
                 Contact
               </a>
             </div>
-            <Link className="h-quiet" href="/world" prefetch={false}>
-              Explore the 3D workspace <span aria-hidden>→</span>
-            </Link>
+            <p className="h-hero__quiet">
+              <External href={profile.contact.github} className="h-quiet">
+                GitHub <span aria-hidden>↗</span>
+              </External>
+              <Link className="h-quiet" href="/world" prefetch={false}>
+                3D workspace <span aria-hidden>→</span>
+              </Link>
+            </p>
           </div>
         </section>
 
@@ -188,7 +193,7 @@ export default function Home() {
         <section id="contact" className="h-section h-contact h-wrap" aria-labelledby="contact-h">
           <SectionHead id="contact-h" index="05" label="Contact" title="Let’s talk" />
           <p className="h-contact__lede">
-            I’m looking for software engineering roles in backend, AI/ML and intelligent systems.
+            I’m looking for software engineering roles in the US: backend first, plus data engineering and applied AI.
           </p>
           <a className="h-contact__email" href={`mailto:${profile.contact.email}`}>
             {profile.contact.email}
@@ -212,7 +217,7 @@ export default function Home() {
       <footer className="h-foot">
         <div className="h-wrap h-foot__inner">
           <p>
-            <span className="h-foot__name">{profile.name}</span> <span className="h-dim">· Software engineer · Los Angeles</span>
+            <span className="h-foot__name">{profile.name}</span> <span className="h-dim">· Backend software engineer · Los Angeles</span>
           </p>
           <nav aria-label="More ways to explore" className="h-foot__nav">
             <Link href="/world" prefetch={false}>

@@ -88,6 +88,21 @@ function ensureGlobalListeners() {
   if (globalListeners) return;
   globalListeners = true;
   document.addEventListener("visibilitychange", reconcile);
+  // Visibility thresholds only fire at 5% steps; re-check once per frame while scrolling
+  // so the most visible demo always wins.
+  let queued = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (queued || players.size === 0) return;
+      queued = true;
+      requestAnimationFrame(() => {
+        queued = false;
+        reconcile();
+      });
+    },
+    { passive: true },
+  );
   window.matchMedia("(prefers-reduced-motion: reduce)").addEventListener("change", reconcile);
 }
 

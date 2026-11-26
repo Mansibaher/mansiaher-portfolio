@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mansi Aher - Resume</title>
+<!--
+  Default résumé (early-career backend / software engineering), US Letter, one page.
+  Single column, standard headings, real text: parses cleanly in applicant tracking systems.
+  Every claim traces to the project repositories or the previous résumé; see CONTENT.md.
+  To rebuild the PDF: open this file in Chrome, Print, Save as PDF (paper and margins come from @page; turn
+  headers and footers off). Save it as resume/Mansi_Aher_Default_Resume.pdf and copy it to public/Mansi-Aher-Resume.pdf.
+-->
+<style>
+  @page { size: Letter; margin: 0.4in 0.5in; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: Calibri, Carlito, "Segoe UI", Arial, sans-serif; font-size: 10.1pt; line-height: 1.22; color: #111; font-variant-ligatures: none; font-feature-settings: "liga" 0, "clig" 0; }
+  h1 { margin: 0; font-size: 19pt; letter-spacing: 0.02em; text-align: center; }
+  .contact { margin: 3px 0 0; text-align: center; font-size: 8.7pt; }
+  .contact a { color: #111; text-decoration: none; }
+  h2 { margin: 8px 0 3px; padding-bottom: 1px; font-size: 10.6pt; letter-spacing: 0.06em; text-transform: uppercase; border-bottom: 1px solid #444; }
+  .summary { margin: 0; }
+  .row { display: flex; justify-content: space-between; gap: 12px; }
+  .row b { font-weight: 700; }
+  .row b a { text-decoration: none; }
+  .when { white-space: nowrap; }
+  .entry { margin-top: 4px; }
+  .sub { font-style: italic; }
+  ul { margin: 1px 0 0; padding-left: 15px; }
+  li { margin: 1px 0; }
+  .skills p { margin: 1px 0; }
+  .tech { font-weight: 400; }
+  a { color: #111; }
+</style>
+</head>
+<body>
+<h1>Mansi Aher</h1>
+<p class="contact">Los Angeles, CA | (626) 861-9693 | <a href="mailto:mansiaher.work@gmail.com">mansiaher.work@gmail.com</a> | <a href="https://www.linkedin.com/in/mansi-aher-3ab83021b">linkedin.com/in/mansi-aher-3ab83021b</a> | <a href="https://github.com/Mansibaher">github.com/Mansibaher</a> | <a href="https://mansiaher.com">mansiaher.com</a></p>
+
+<h2>Summary</h2>
+<p class="summary">Backend-focused software engineer (M.S. Computer Science) building Python and PostgreSQL services with background workers, authentication, transactional crash recovery, and automated tests.</p>
+
+<h2>Education</h2>
+<div class="entry">
+  <div class="row"><span><b>California State University, Los Angeles</b> | Master of Science, Computer Science | GPA: 3.9/4.0</span><span class="when">Aug 2024 – May 2026</span></div>
+</div>
+<div class="entry">
+  <div class="row"><span><b>Savitribai Phule Pune University</b> | Bachelor of Engineering, Computer Engineering | GPA: 3.8/4.0</span><span class="when">Aug 2020 – May 2024</span></div>
+</div>
+
+<h2>Technical Skills</h2>
+<div class="skills">
+  <p><b>Languages:</b> Python, SQL, TypeScript, JavaScript</p>
+  <p><b>Backend:</b> FastAPI, Pydantic, SQLAlchemy, Alembic, Celery, REST APIs, JWT and session authentication</p>
+  <p><b>Data:</b> PostgreSQL (full-text search, pgvector), Redis, MySQL, SQLite, Pandas, NumPy</p>
+  <p><b>Testing &amp; DevOps:</b> pytest, Playwright, Docker, Docker Compose, GitHub Actions, Git, Google Cloud Platform</p>
+  <p><b>Machine Learning:</b> scikit-learn, XGBoost, PyTorch, Hugging Face, sentence-transformers, retrieval-augmented generation</p>
+</div>
+
+<h2>Experience</h2>
+<div class="entry">
+  <div class="row"><span><b>Research Assistant</b> | California State University, Los Angeles</span><span class="when">Aug 2025 – May 2026</span></div>
+  <ul>
+    <li>Built and maintained Python pipelines that collect and preprocess 27,000+ acoustic and pressure sensor observations from Raspberry Pi-based monitoring systems.</li>
+    <li>Designed reproducible experiments benchmarking Random Forest, SVM, XGBoost, and neural network classifiers with recall, F1-score, and confusion-matrix analysis.</li>
+    <li>Analyzed results with faculty researchers for an M.S. thesis on leak detection; a Random Forest model localized simulated leaks to the correct node with 84.5% accuracy on the 22-node Anytown benchmark network.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span><b>Web Development Intern</b> | The Sparks Foundation</span><span class="when">Feb 2022 – Mar 2022</span></div>
+  <ul>
+    <li>Designed MySQL database schemas and configured least-privilege IAM access controls on Google Cloud Platform.</li>
+  </ul>
+</div>
+
+<h2>Projects</h2>
+<div class="entry">
+  <div class="row"><span><b><a href="https://github.com/Mansibaher/dataguard">DataGuard</a></b> – Data Quality and Pipeline Recovery | <span class="tech">Python, FastAPI, PostgreSQL, Celery, Redis, Docker</span></span><span class="when">Oct 2026</span></div>
+  <ul>
+    <li>Built a data quality service that ingests CSV files and paginated HTTP sources, validates rows against versioned rules, and quarantines failures with their original values for correction and replay with an audit trail.</li>
+    <li>Made batch processing crash-safe: each batch commits records, failures, checkpoint, and lease renewal in one transaction, while fencing tokens and unique constraints block duplicate accepted writes.</li>
+    <li>Verified recovery by hard-killing a run at 250 of 2,000 rows: it resumed with 0 duplicate writes. A 100,000-row benchmark caught all 4 seeded failures with 0 duplicates after redelivery; 23 pytest tests pass on PostgreSQL.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span><b><a href="https://github.com/Mansibaher/devpilot">DevPilot</a></b> – Semantic Code Search API | <span class="tech">Python, FastAPI, PostgreSQL, pgvector, SQLAlchemy, Alembic, Docker</span></span><span class="when">Sep 2026</span></div>
+  <ul>
+    <li>Built a FastAPI service that indexes public GitHub repositories and answers natural-language questions with ranked code excerpts cited to file, line range, and commit.</li>
+    <li>Designed a durable PostgreSQL job queue (FOR UPDATE SKIP LOCKED) with heartbeat leases, bounded retries, and reclaim of crashed workers' jobs; indexing runs in a separate worker and skips unchanged commits.</li>
+    <li>Implemented Argon2id password hashing, 15-minute JWT access tokens, and identical login failures to prevent account enumeration; hardened repository cloning; 196 backend tests pass against PostgreSQL.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span><b><a href="https://github.com/Mansibaher/rolematch">RoleMatch</a></b> – Explainable Job Matching and Tracking | <span class="tech">Python, FastAPI, PostgreSQL, pgvector, Celery</span></span><span class="when">Oct 2026</span></div>
+  <ul>
+    <li>Built a matching engine that labels each job requirement as supported, partly supported, not shown, or unclear, citing the résumé line behind each match; hybrid ranking scored nDCG@10 0.96 vs. 0.84 for keywords on a synthetic, self-labeled benchmark.</li>
+    <li>Built Greenhouse and Lever job-board ingestion with per-host rate limiting, bounded retries, idempotent upserts, and outage-safe closing, tested against fixtures that follow the documented API schemas.</li>
+    <li>Implemented Argon2id authentication with server-side sessions and CSRF protection, sandboxed PDF/DOCX parsing, and an application tracker with append-only stage history; 125 backend tests and a Playwright end-to-end test pass.</li>
+  </ul>
+</div>
+<div class="entry">
+  <div class="row"><span><b><a href="https://github.com/Mansibaher/ai-knowledge-copilot">AI Knowledge Copilot</a></b> – Document Q&amp;A with Citations | <span class="tech">Python, FastAPI, ChromaDB, Hugging Face, Docker</span></span><span class="when">Jul 2026</span></div>
+  <ul>
+    <li>Built a retrieval-augmented generation API that ingests PDFs and answers questions with file and page citations, using a swappable model-provider interface over local Hugging Face models; 11 pytest tests.</li>
+  </ul>
+</div>
+</body>
+</html>

@@ -43,10 +43,37 @@ export function ProjectVideo({ project }: { project: Project }) {
   );
 }
 
+export function ProjectScreenshot({ project }: { project: Project }) {
+  const s = project.screenshot;
+  if (!s || project.video) return null;
+  return (
+    <figure className="media">
+      {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized static file */}
+      <img className="media__frame" src={s.src} alt={s.alt} width={s.width} height={s.height} loading="lazy" decoding="async" />
+      <figcaption className="media__caption">{s.caption}</figcaption>
+    </figure>
+  );
+}
+
+/** Code and demo links as buttons, for the top of a project page. */
+export function ProjectLinkButtons({ project }: { project: Project }) {
+  return (
+    <>
+      {project.links.map((l, i) => (
+        <a key={l.url} className={`btn ${i === 0 ? "btn--primary" : "btn--small"}`} href={l.url} target="_blank" rel="noreferrer">
+          {l.label === "GitHub" ? "Code on GitHub" : l.label} <span aria-hidden>↗</span>
+          <span className="sr-only"> (opens in a new tab)</span>
+        </a>
+      ))}
+    </>
+  );
+}
+
 export function ProjectOverview({ project }: { project: Project }) {
   return (
     <div className="space-y-6">
       <ProjectVideo project={project} />
+      <ProjectScreenshot project={project} />
       <section>
         <p className="text-[15px] leading-relaxed text-slate-200">{project.tagline}</p>
         <p className="mt-3 text-sm leading-relaxed text-slate-400">{project.overview}</p>

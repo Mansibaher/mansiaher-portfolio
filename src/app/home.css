@@ -119,6 +119,12 @@
 .h-quiet:hover {
   color: var(--text);
 }
+.h-hero__quiet {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin: 0;
+}
 
 .h-label {
   display: flex;
@@ -556,6 +562,29 @@
   font-size: 11px;
   letter-spacing: -1px;
   color: var(--cyan);
+}
+.h-demo__img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top left;
+}
+.h-demo__cap {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+@media (max-width: 767px) {
+  .h-demo__cap {
+    padding-inline: 20px;
+  }
 }
 .h-demo__status {
   margin-left: auto;

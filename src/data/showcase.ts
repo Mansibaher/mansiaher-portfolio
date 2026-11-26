@@ -34,7 +34,9 @@ export interface FeaturedProject {
   note?: string;
   tags: string[];
   /** A real screen recording, played inline (see DemoVideo). */
-  video: { src: string; poster: string; width: number; height: number };
+  video?: { src: string; poster: string; width: number; height: number };
+  /** A real screenshot, for projects without a recording yet. */
+  image?: ShowcaseImage;
   links: ShowcaseLink[];
 }
 
@@ -49,14 +51,31 @@ export interface MoreProject {
 
 export const featured: FeaturedProject[] = [
   {
+    id: "dataguard",
+    title: "DataGuard",
+    kind: "Backend · Data pipelines",
+    what: "Validates uploaded data against versioned rules, quarantines bad rows, and replays corrected records with an audit trail.",
+    result: {
+      value: "0 duplicate writes",
+      context: "after a run was hard-killed at 250 of 2,000 rows and resumed from its last committed checkpoint (PostgreSQL).",
+    },
+    note: "Runs locally on synthetic demo data.",
+    tags: ["FastAPI", "PostgreSQL", "Celery", "Redis"],
+    video: { src: "/media/dataguard-demo.mp4?v=3", poster: "/media/dataguard-demo-poster.jpg?v=3", width: 1280, height: 800 },
+    links: [
+      { label: "Details", href: "/projects/dataguard", kind: "details" },
+      { label: "Code", href: "https://github.com/Mansibaher/dataguard", kind: "code" },
+    ],
+  },
+  {
     id: "devpilot-ai",
     title: "DevPilot AI",
-    kind: "Code search",
+    kind: "Backend · Code search",
     status: "In development",
     what: "Ask a GitHub repository a question in plain English and get back the exact files and lines that answer it.",
     result: {
-      value: "Line-level citations",
-      context: "Every search result links to its file, line range and the indexed commit on GitHub.",
+      value: "No double-claimed jobs",
+      context: "Indexing runs on a PostgreSQL queue with worker leases; tests cover concurrent workers and reclaiming a crashed worker's job.",
     },
     tags: ["FastAPI", "PostgreSQL", "pgvector", "Docker"],
     video: { src: "/media/devpilot-demo.mp4?v=3", poster: "/media/devpilot-demo-poster.jpg?v=3", width: 1280, height: 800 },
@@ -66,41 +85,31 @@ export const featured: FeaturedProject[] = [
     ],
   },
   {
-    id: "dataguard",
-    title: "DataGuard",
-    kind: "Data pipelines",
-    what: "Validates CSV data against versioned rules, quarantines bad rows, and replays corrected records with a full audit trail.",
+    id: "rolematch",
+    title: "RoleMatch",
+    kind: "Backend · Search & ranking",
+    what: "Ranks job postings by how well a résumé documents each requirement, and cites the résumé line behind every match.",
     result: {
-      value: "0 duplicate writes",
-      context: "after a processing run was force-killed at 250 committed rows and resumed (2,000-row recovery test, PostgreSQL).",
+      value: "nDCG@10 0.96 vs 0.84",
+      context: "for keyword matching, on a held-out split of a synthetic benchmark.",
     },
-    note: "Demo uses the project's synthetic data.",
-    tags: ["FastAPI", "PostgreSQL", "Celery", "Redis"],
-    video: { src: "/media/dataguard-demo.mp4?v=3", poster: "/media/dataguard-demo-poster.jpg?v=3", width: 1280, height: 800 },
-    links: [{ label: "Code", href: "https://github.com/Mansibaher/dataguard", kind: "code" }],
-  },
-  {
-    id: "knowledge-copilot",
-    title: "AI Knowledge Copilot",
-    kind: "Retrieval-augmented generation",
-    status: "Prototype",
-    what: "Ask questions across your PDFs and get answers that cite the file and page they came from.",
-    result: {
-      value: "Cited answers",
-      context: "Each answer lists the file, page and passage it used, with a relevance score.",
+    note: "Synthetic postings and labels I wrote; live Greenhouse and Lever calls not yet verified.",
+    tags: ["FastAPI", "PostgreSQL", "pgvector", "Celery"],
+    image: {
+      base: "/media/stills/rolematch-evidence",
+      width: 1360,
+      height: 850,
+      alt: "RoleMatch job page for a synthetic Backend Software Engineer posting: each required qualification is marked Supported with the résumé lines behind it, beside the match score breakdown.",
     },
-    note: "Runs on a small local model; answer quality not yet measured. The demo PDF is fictional.",
-    tags: ["FastAPI", "ChromaDB", "Hugging Face", "Streamlit"],
-    video: { src: "/media/copilot-demo.mp4?v=3", poster: "/media/copilot-demo-poster.jpg?v=3", width: 1280, height: 800 },
     links: [
-      { label: "Details", href: "/projects/knowledge-copilot", kind: "details" },
-      { label: "Code", href: "https://github.com/Mansibaher/ai-knowledge-copilot", kind: "code" },
+      { label: "Details", href: "/projects/rolematch", kind: "details" },
+      { label: "Code", href: "https://github.com/Mansibaher/rolematch", kind: "code" },
     ],
   },
   {
     id: "water-leak",
     title: "AI-Enabled Water Leak Detection",
-    kind: "Machine learning research",
+    kind: "Applied ML research",
     status: "M.S. thesis",
     what: "Machine learning that locates which node of a simulated city water network is leaking, from pressure readings alone.",
     result: {
@@ -119,6 +128,22 @@ export const featured: FeaturedProject[] = [
 
 export const more: MoreProject[] = [
   {
+    title: "AI Knowledge Copilot",
+    what: "Retrieval-augmented Q&A over your PDFs: answers cite the file and page they came from.",
+    note: "Prototype on a small local model; answer quality not measured. Hosted model providers are planned.",
+    tags: ["FastAPI", "ChromaDB", "Hugging Face"],
+    image: {
+      base: "/media/stills/copilot",
+      width: 920,
+      height: 640,
+      alt: "AI Knowledge Copilot answering a question about a fictional leak-response handbook, with the cited page and relevance score.",
+    },
+    links: [
+      { label: "Details", href: "/projects/knowledge-copilot", kind: "details" },
+      { label: "Code", href: "https://github.com/Mansibaher/ai-knowledge-copilot", kind: "code" },
+    ],
+  },
+  {
     title: "Brain Tumor MRI Classifier",
     what: "ResNet18 model that labels brain MRI scans as tumor or no tumor, with a Grad-CAM map of what drove each prediction.",
     note: "No evaluation metrics recorded yet. Not a medical device.",
@@ -134,19 +159,6 @@ export const more: MoreProject[] = [
       { label: "Details", href: "/projects/brain-mri", kind: "details" },
       { label: "Code", href: "https://github.com/Mansibaher/BrainTumorClassifier", kind: "code" },
     ],
-  },
-  {
-    title: "RoleMatch",
-    what: "Resume-based job discovery that ranks openings and shows the resume line behind every match.",
-    note: "Evaluated on synthetic data.",
-    tags: ["FastAPI", "pgvector", "Next.js"],
-    image: {
-      base: "/media/stills/rolematch",
-      width: 1360,
-      height: 900,
-      alt: "RoleMatch job feed listing demo postings ranked by qualification match, with the resume skills behind each match.",
-    },
-    links: [{ label: "Code", href: "https://github.com/Mansibaher/rolematch", kind: "code" }],
   },
   {
     title: "ClosetWise",
@@ -196,9 +208,9 @@ export const educationBrief = [
 
 /** Condensed skill groups for the homepage; the full list lives on /about. */
 export const skillGroups: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["Python", "TypeScript", "Java", "SQL"] },
-  { group: "Backend", items: ["FastAPI", "Celery", "REST APIs", "Node.js"] },
-  { group: "Data", items: ["PostgreSQL", "pgvector", "Redis", "ChromaDB"] },
-  { group: "AI / ML", items: ["PyTorch", "scikit-learn", "XGBoost", "RAG"] },
-  { group: "Tooling", items: ["Docker", "GitHub Actions", "pytest", "GCP", "AWS"] },
+  { group: "Languages", items: ["Python", "SQL", "TypeScript", "JavaScript"] },
+  { group: "Backend", items: ["FastAPI", "SQLAlchemy", "Alembic", "Celery", "REST APIs"] },
+  { group: "Data", items: ["PostgreSQL", "pgvector", "Redis", "MySQL", "Pandas"] },
+  { group: "Testing & ops", items: ["pytest", "Playwright", "Docker", "GitHub Actions", "GCP"] },
+  { group: "ML / AI", items: ["scikit-learn", "XGBoost", "PyTorch", "Hugging Face", "RAG"] },
 ];

@@ -57,7 +57,20 @@ export function FeaturedCard({ p, index, layout }: { p: FeaturedProject; index: 
   return (
     <article id={p.id} className={`h-work h-work--${layout}`} aria-labelledby={`${p.id}-title`}>
       <div className="h-work__media">
-        <DemoVideo id={p.id} title={p.title} src={p.video.src} poster={p.video.poster} width={p.video.width} height={p.video.height} />
+        {p.video ? (
+          <DemoVideo id={p.id} title={p.title} src={p.video.src} poster={p.video.poster} width={p.video.width} height={p.video.height} />
+        ) : p.image ? (
+          <figure className="h-demo h-demo--still">
+            <div className="h-demo__frame" style={{ aspectRatio: `${p.image.width} / ${p.image.height}` }}>
+              <picture>
+                <source srcSet={`${p.image.base}.webp`} type="image/webp" />
+                {/* eslint-disable-next-line @next/next/no-img-element -- pre-sized static file */}
+                <img className="h-demo__img" src={`${p.image.base}.jpg`} alt={p.image.alt} width={p.image.width} height={p.image.height} loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <figcaption className="h-demo__cap">Screenshot · demo account with synthetic data</figcaption>
+          </figure>
+        ) : null}
       </div>
       <div className="h-work__text">
         <p className="h-label">

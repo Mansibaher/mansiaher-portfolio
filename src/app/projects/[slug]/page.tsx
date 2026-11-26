@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProject, projects } from "@/data/projects";
+import { allProjects, getAnyProject, projectIndex } from "@/data/projects";
 import { StaticShell } from "@/components/sections/StaticShell";
 import {
   ProjectArchitecture,
+  ProjectLinkButtons,
   ProjectBadges,
   ProjectEngineering,
   ProjectOverview,
@@ -12,14 +13,14 @@ import {
 } from "@/components/sections/ProjectSections";
 
 export function generateStaticParams() {
-  return projects.map((p) => ({ slug: p.id }));
+  return allProjects.map((p) => ({ slug: p.id }));
 }
 
 export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const p = getProject(slug);
+  const p = getAnyProject(slug);
   if (!p) return {};
   return {
     title: p.title,
@@ -31,10 +32,11 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const p = getProject(slug);
+  const p = getAnyProject(slug);
   if (!p) notFound();
-  const i = projects.indexOf(p);
-  const next = projects[(i + 1) % projects.length];
+  const i = allProjects.indexOf(p);
+  const next = allProjects[(i + 1) % allProjects.length];
+  const in3d = projectIndex(p.id) >= 0;
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -54,9 +56,12 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
         <ProjectBadges project={p} />
       </div>
       <div className="mt-6 flex flex-wrap gap-2">
-        <Link className="btn btn--primary" href={`/world?project=${p.id}`} prefetch={false}>
-          Explore in 3D + guided demo
-        </Link>
+        <ProjectLinkButtons project={p} />
+        {in3d && (
+          <Link className="btn btn--small" href={`/world?project=${p.id}`} prefetch={false}>
+            Explore in 3D + guided demo
+          </Link>
+        )}
       </div>
 
       <div className="mt-12 grid gap-12 md:grid-cols-2">

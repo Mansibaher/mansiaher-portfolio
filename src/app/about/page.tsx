@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { projects, statusLabel } from "@/data/projects";
+import { allProjects, statusLabel } from "@/data/projects";
 import { profile } from "@/data/profile";
 import { StaticShell } from "@/components/sections/StaticShell";
 import {
@@ -34,7 +34,7 @@ export default function AboutPage() {
         <section aria-labelledby="h-projects">
           <SectionTitle id="h-projects" eyebrow="Flagship work" title="Projects" />
           <ul className="grid gap-3 sm:grid-cols-2">
-            {projects.map((p) => (
+            {allProjects.map((p) => (
               <li key={p.id}>
                 <Link
                   href={`/projects/${p.id}`}

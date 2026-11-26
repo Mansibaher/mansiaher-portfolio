@@ -59,7 +59,7 @@ export const projects: Project[] = [
       },
     ],
     results: [
-      { label: "Automated tests", value: "144", source: "Counted in the public repository: 19 test files, 78 unit and 66 integration tests against real Postgres" },
+      { label: "Backend tests against PostgreSQL", value: "196 passed", source: "Publication check, Sept 26, 2026 (docs/portfolio.md): unit and integration suites, including concurrent job claims and reclaiming an expired lease. Ruff and mypy also passed." },
       { label: "Milestones complete", value: "4 / 9", source: "Project README roadmap" },
       { label: "Retrieval eval harness", value: "Built", source: "15 hand-labeled queries, recall@1/5/10 and MRR. Not yet run." },
     ],
@@ -297,6 +297,178 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+// Detail-page case studies that are not part of the 3D world (it has one
+// platform per entry in `projects`). Same content model and honesty rules.
+export const caseStudies: Project[] = [
+  {
+    id: "dataguard",
+    title: "DataGuard",
+    category: "Backend · Data quality pipelines",
+    tagline: "Validate incoming data against versioned rules, quarantine what fails, and recover interrupted runs without duplicate writes.",
+    status: "complete",
+    statusNote: "Runs locally with Docker Compose; not deployed publicly. The Celery worker-kill integration script and the GitHub Actions workflow haven't been run yet.",
+    role: "Sole engineer",
+    overview:
+      "DataGuard ingests CSV uploads and paginated HTTP sources, validates every row against a versioned rule set, and splits the results into accepted records and a quarantine that keeps each row's original values and the reason it failed. Users correct quarantined rows and replay them, and every step lands in an audit trail. Celery workers process runs in bounded batches; PostgreSQL holds the inputs, rule versions, checkpoints, results and evidence.",
+    problem:
+      "Batch jobs fail halfway. When a worker dies mid-run, naive retries either lose rows or write them twice, and rejected rows are often dropped with no record of why. DataGuard is built so an interrupted run resumes safely and every rejected row can be traced, corrected and replayed.",
+    stack: [
+      { group: "API", items: ["Python 3.11", "FastAPI", "Pydantic"] },
+      { group: "Data", items: ["PostgreSQL 16", "SQLAlchemy", "Alembic"] },
+      { group: "Jobs", items: ["Celery workers", "Celery beat recovery scanner", "Redis (task delivery)"] },
+      { group: "Frontend", items: ["Next.js", "TypeScript", "Tailwind"] },
+      { group: "Quality & ops", items: ["pytest", "Playwright", "Docker Compose"] },
+    ],
+    architecture: {
+      summary: "A modular monolith: the API and the workers run separately, and PostgreSQL is the source of truth for everything, so Redis can restart without losing work.",
+      layers: [
+        { name: "Next.js interface", detail: "Upload and preview, rule editing, run results, quarantine, correction, replay and audit views." },
+        { name: "FastAPI", detail: "Bearer-token auth and per-user ownership checks on every dataset, run and record." },
+        { name: "PostgreSQL", detail: "Original bytes and content hashes, immutable rule versions, checkpoints and leases, accepted business keys, quarantine evidence, audit events." },
+        { name: "Celery worker", detail: "Processes a run in batches of 250 rows using the same transactional core as the tests." },
+        { name: "Celery beat scanner", detail: "Finds runs whose lease expired and queues them again, so a crashed worker's run resumes from its last checkpoint." },
+      ],
+    },
+    decisions: [
+      { title: "One transaction per batch", why: "Records, failures, counters, the checkpoint and the lease renewal commit together, so a crash leaves a whole batch or none of it." },
+      { title: "Leases with fencing tokens", why: "A worker that lost its lease can't commit after another worker has taken over the run." },
+      { title: "Uniqueness enforced by the database", why: "Unique business keys per dataset block duplicate accepted writes even under concurrent or repeated delivery." },
+      { title: "Immutable, versioned rule sets", why: "Each run records the exact configuration it used, so results are reproducible and corrections replay against the same rules." },
+      { title: "At-least-once, stated plainly", why: "No exactly-once claim: safety comes from constraints and checkpoints, not from the queue." },
+    ],
+    challenges: [
+      {
+        challenge: "Proving recovery instead of asserting it",
+        solution:
+          "A script hard-kills a real processing process after its first committed batch, waits for the lease to expire, and resumes the run. Result: 2,000 accepted rows, 0 duplicate writes, 2 attempts.",
+      },
+      {
+        challenge: "SQLite and PostgreSQL behave differently",
+        solution:
+          "A partial-batch rollback test failed on SQLite's legacy transaction handling; explicit BEGIN and foreign keys fixed it. Concurrency tests run only on PostgreSQL, which has real row locks.",
+      },
+      {
+        challenge: "Fetching from external sources safely",
+        solution:
+          "HTTP connector destinations come from an administrator-owned allowlist. Arbitrary user URLs, redirect targets and server-provided next-page URLs are not followed.",
+      },
+    ],
+    results: [
+      { label: "Hard-kill recovery: 2,000 rows, killed after 250", value: "0 duplicates", source: "docs/recovery-results.json. Exercises the processing core on PostgreSQL; Redis/Celery transport excluded." },
+      { label: "100,000-row benchmark: accepted / quarantined", value: "99,996 / 4", source: "Exactly the 4 seeded failures; 0 extra writes after two repeated deliveries (docs/VERIFICATION.md)." },
+      { label: "Backend tests on PostgreSQL 16", value: "23 passed", source: "Concurrent delivery, partial-batch rollback, lease fencing, duplicate prevention, replay, ownership." },
+      { label: "Browser end-to-end tests", value: "2 passed", source: "Playwright against the full Docker Compose stack: correction and replay, and the paginated HTTP import." },
+    ],
+    resultsNote: "Local measurements on a shared laptop, not production capacity figures.",
+    roadmap: [
+      { label: "Ingestion", state: "done", detail: "CSV upload with preview, paginated HTTP connector" },
+      { label: "Validation", state: "done", detail: "Versioned rules, failure-rate threshold, unexpected-column policy" },
+      { label: "Quarantine", state: "done", detail: "Original evidence, correction, replay, audit trail" },
+      { label: "Recovery", state: "done", detail: "Checkpoints, leases, fencing tokens, scheduler re-queue" },
+      { label: "Celery worker-kill test", state: "planned", detail: "Script written, not yet run" },
+      { label: "Hosted deployment", state: "planned" },
+    ],
+    links: [{ label: "GitHub", url: "https://github.com/Mansibaher/dataguard" }],
+    demo: { kind: "placeholder", note: "Not hosted. Watch the recording or run it locally with Docker Compose." },
+    video: {
+      src: "/media/dataguard-demo-full.mp4",
+      poster: "/media/dataguard-demo-full-poster.jpg",
+      title: "DataGuard demo recording",
+      caption: "Recorded locally from the repository's code with its synthetic demo file: upload, 32 accepted and 8 rejected, correct a record, replay it, and check the audit trail.",
+    },
+    accent: "cyan",
+    missing: [],
+  },
+  {
+    id: "rolematch",
+    title: "RoleMatch",
+    category: "Backend · Search & ranking",
+    tagline: "Rank job postings by how well a résumé documents each requirement, with the résumé line behind every match.",
+    status: "complete",
+    statusNote: "All six planned stages are built and tested locally. Live Greenhouse and Lever calls and the Docker image build haven't been verified yet.",
+    role: "Sole engineer",
+    overview:
+      "RoleMatch turns a résumé (PDF, DOCX or pasted text) into an editable profile where every item links to its exact source span. It ingests postings from the public Greenhouse and Lever boards of companies you follow, extracts required and preferred qualifications, and ranks openings with PostgreSQL full-text search plus pgvector similarity before reranking by evidence. Each requirement is shown as supported, partly supported, not shown or unclear, with the résumé excerpt. A tracker keeps stage history, the résumé version sent and deadlines.",
+    problem:
+      "Job-matching tools usually give one opaque score. RoleMatch shows the reasoning instead: which requirements a résumé actually documents, which it doesn't, and what the posting leaves unclear. It never predicts interview or offer odds.",
+    stack: [
+      { group: "API", items: ["Python 3.13", "FastAPI"] },
+      { group: "Data", items: ["PostgreSQL 16", "Full-text search", "pgvector (HNSW)", "Alembic"] },
+      { group: "Jobs", items: ["Celery", "Celery beat", "Redis"] },
+      { group: "ML", items: ["all-MiniLM-L6-v2 embeddings"] },
+      { group: "Frontend", items: ["Next.js 16", "TypeScript", "Tailwind"] },
+      { group: "Quality & ops", items: ["pytest", "Playwright", "Docker Compose"] },
+    ],
+    architecture: {
+      summary: "A modular monolith. The frontend proxies the API so sessions stay in first-party cookies.",
+      layers: [
+        { name: "Next.js", detail: "Feed, evidence view, résumé review, tracker and sources; proxies /api to the backend." },
+        { name: "FastAPI routers", detail: "Auth, résumés, preferences, jobs, sources, applications, tailoring and account deletion." },
+        { name: "Résumé service", detail: "Sandboxed extraction with character offsets, so every profile item points back to its source." },
+        { name: "Job ingestion", detail: "Greenhouse, Lever and manual-entry adapters, normalization, deduplication and Celery tasks." },
+        { name: "Matching engine", detail: "Requirement extraction, eligibility checks, full-text + vector retrieval, evidence reranking, explanations." },
+        { name: "PostgreSQL", detail: "Profiles, postings, qualifications, embeddings (HNSW cosine), applications and history." },
+      ],
+    },
+    decisions: [
+      { title: "Hybrid retrieval, then evidence reranking", why: "Full-text search catches exact skill names, vectors catch paraphrases, and reranking by documented evidence decides the final order." },
+      { title: "Idempotent upserts keyed by source job ID", why: "Re-running ingestion never duplicates a posting." },
+      { title: "Outage-safe closing", why: "A job is closed only after two consecutive complete listings omit it, so a failed or partial fetch never closes live jobs." },
+      { title: "Server-side sessions", why: "Argon2id passwords, an httpOnly SameSite cookie plus a CSRF header, and ownership checks that return 404 for other users' records." },
+      { title: "Untrusted files parsed in a sandbox", why: "Uploads are checked by magic bytes and parsed in a resource-limited subprocess." },
+    ],
+    challenges: [
+      {
+        challenge: "Not overstating experience",
+        solution: "Projects and education never count as employment, overlapping jobs are counted once, and year-only dates become ranges.",
+      },
+      {
+        challenge: "Suggesting wording without inventing claims",
+        solution: "The tailoring assistant only rewords verified profile items, and its claim checker rejects any text that adds a skill, number or name.",
+      },
+      {
+        challenge: "Rate limits and unreliable sources",
+        solution: "Per-host rate limiting, timeouts and bounded retries with backoff that honors Retry-After.",
+      },
+    ],
+    results: [
+      { label: "Ranking quality on the held-out split (nDCG@10)", value: "0.96 vs 0.84", source: "RoleMatch vs keyword matching (0.79 for vector similarity alone). 5 synthetic personas × 36 fictional postings, labels written by me (eval/README.md)." },
+      { label: "Evidence links failing the provenance audit", value: "0 of 716" },
+      { label: "Required-qualification extraction F1 (held-out)", value: "0.952", source: "Hand-labeled extraction set in the repository." },
+      { label: "Backend tests", value: "125 passed", source: "Plus a Playwright flow: upload → review → rank → evidence → apply → assessment deadline." },
+    ],
+    resultsNote: "Synthetic sanity checks, not evidence about hiring outcomes. Live job-board calls were not exercised; the adapters are tested against fixtures that follow the documented API shapes.",
+    roadmap: [
+      { label: "Résumé profile", state: "done", detail: "Extraction with source spans, corrections log" },
+      { label: "Job ingestion", state: "done", detail: "Greenhouse, Lever, manual entry, fixtures, dedup" },
+      { label: "Matching", state: "done", detail: "Eligibility, hybrid retrieval, evidence reranking" },
+      { label: "Tracker", state: "done", detail: "Stage history, deadlines, reminders, calendar export" },
+      { label: "Tailoring", state: "done", detail: "Evidence-grounded wording with a claim checker" },
+      { label: "Live source verification", state: "planned", detail: "Run the live smoke test against real boards" },
+      { label: "Docker build verification", state: "planned" },
+    ],
+    links: [{ label: "GitHub", url: "https://github.com/Mansibaher/rolematch" }],
+    demo: { kind: "placeholder", note: "Not hosted. The screenshot shows the local demo account with synthetic postings." },
+    screenshot: {
+      src: "/media/stills/rolematch-evidence.jpg",
+      alt: "RoleMatch job page for a synthetic Backend Software Engineer posting: each required qualification is marked Supported with the résumé lines behind it, beside the match score breakdown.",
+      width: 1360,
+      height: 850,
+      caption: "Demo account with a synthetic résumé and fictional postings. Screenshot from the RoleMatch repository.",
+    },
+    accent: "violet",
+    missing: [],
+  },
+];
+
+/** Every project with a detail page, in the order the homepage presents them. */
+export const allProjects: Project[] = [caseStudies[0], projects[0], caseStudies[1], ...projects.slice(1)];
+
+/** Detail-page lookup (includes case studies that have no 3D platform). */
+export function getAnyProject(id: string | null | undefined) {
+  return allProjects.find((p) => p.id === id) ?? null;
+}
 
 export const statusLabel: Record<Project["status"], string> = {
   "in-development": "In development",
