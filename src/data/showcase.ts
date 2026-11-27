@@ -29,7 +29,7 @@ export interface FeaturedProject {
   /** One plain-language sentence, under 25 words. */
   what: string;
   /** One verified result, with the minimum context needed to read it correctly. */
-  result: { value: string; context: string };
+  result?: { value: string; context: string };
   /** A qualifier that must stay next to the claim (prototype, synthetic data, demo model). */
   note?: string;
   tags: string[];
@@ -114,10 +114,6 @@ export const featured: FeaturedProject[] = [
     kind: "Applied ML research",
     status: "M.S. thesis",
     what: "Machine learning that locates which node of a simulated city water network is leaking, from pressure readings alone.",
-    result: {
-      value: "84.5%",
-      context: "leak-node localization accuracy on the 22-node Anytown benchmark network (simulated data, Random Forest).",
-    },
     note: "Demo: AquaTrace, a lab built on my thesis network with a separate demonstration model, not the thesis model.",
     tags: ["Python", "scikit-learn", "EPANET", "WNTR"],
     video: { src: "/media/aquatrace-demo.mp4?v=3", poster: "/media/aquatrace-demo-poster.jpg?v=3", width: 1280, height: 800 },

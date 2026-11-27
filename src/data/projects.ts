@@ -128,10 +128,8 @@ export const projects: Project[] = [
         solution: "Per-node analysis showed which locations are hard to localize (nodes 14, 17, 21 and 22 on Anytown), guiding where sensors and features matter most.",
       },
     ],
-    results: [
-      { label: "Leak-node localization, Anytown (22 nodes)", value: "84.5% accuracy", source: "Random Forest, macro-F1 0.85. Printed in the thesis notebook." },
-    ],
-    resultsNote: "Only results reproduced in the thesis notebooks are shown. Leak-detection results will be added once they are reproduced.",
+    results: [],
+    resultsNote: "No figures are shown while the localization result's source and evaluation method are being re-verified against the thesis notebooks.",
     roadmap: [
       { label: "Simulation pipeline", state: "done", detail: "EPANET network with controlled leak injection" },
       { label: "LeakDB evaluation", state: "done", detail: "Leak-node localization on the Anytown network" },

@@ -123,6 +123,7 @@ export function ResearchSection({ onOpenProject }: { onOpenProject?: (id: string
           ))}
         </ul>
       </section>
+      {thesis.results.length > 0 && (
       <section>
         <Heading>Documented results</Heading>
         <ul className="space-y-2">
@@ -135,6 +136,7 @@ export function ResearchSection({ onOpenProject }: { onOpenProject?: (id: string
           ))}
         </ul>
       </section>
+      )}
       <div className="flex flex-wrap gap-2">
         {onOpenProject ? (
           <button type="button" className="btn btn--small" onClick={() => onOpenProject(thesis.id)}>

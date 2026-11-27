@@ -82,9 +82,11 @@ export function FeaturedCard({ p, index, layout }: { p: FeaturedProject; index: 
           {p.title}
         </h3>
         <p className="h-work__what">{p.what}</p>
-        <p className="h-result">
-          <strong>{p.result.value}</strong> <span>{p.result.context}</span>
-        </p>
+        {p.result && (
+          <p className="h-result">
+            <strong>{p.result.value}</strong> <span>{p.result.context}</span>
+          </p>
+        )}
         {p.note && <p className="h-note">{p.note}</p>}
         <div className="h-work__foot">
           <Tags items={p.tags} />
