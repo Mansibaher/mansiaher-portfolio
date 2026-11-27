@@ -95,7 +95,7 @@ export const education: EducationItem[] = [
     degree: "B.E., Computer Engineering",
     school: "Savitribai Phule Pune University",
     period: "Aug 2020 – May 2024",
-    details: ["Graduated with Distinction"],
+    details: ["GPA: 3.8/4.0"],
   },
 ];
 

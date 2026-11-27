@@ -206,7 +206,7 @@ export const educationBrief = [
     degree: "B.E., Computer Engineering",
     school: "Savitribai Phule Pune University",
     period: "2020 – 2024",
-    highlight: "Graduated with Distinction.",
+    highlight: "GPA 3.8/4.0.",
   },
 ];
 
