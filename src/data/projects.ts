@@ -1,8 +1,7 @@
 import type { Project } from "./types";
 
 // Flagship projects. Every claim here traces back to the project's own
-// README/source, the thesis decks/notebooks, or Mansi's resume — see
-// CONTENT.md for sources and for what still needs confirming.
+// README/source, the thesis decks/notebooks, or Mansi's resume.
 
 export const projects: Project[] = [
   {

@@ -21,7 +21,7 @@ Requires Node 20.9 or newer. On Windows PowerShell, pass a port with
 
 Production on Vercel uses `https://mansiaher.com` for canonical URLs, Open
 Graph and `sitemap.xml` (override with `NEXT_PUBLIC_SITE_URL`). Vercel previews
-use their own URL and are marked `noindex` automatically. See [DEPLOY.md](DEPLOY.md).
+use their own URL and are marked `noindex` automatically.
 
 ## What's here
 
@@ -129,5 +129,5 @@ Extend `DIAMOND` in `src/lib/layout.ts` if you add more.
   stops, camera moves are instant and CSS animations are disabled.
 - **Fallbacks:** no WebGL, or a scene error, leaves the landing and Quick View
   fully usable. Every project also has a static page.
-- **Honesty:** see `CONTENT.md` for sources, what is illustrative, and what's
-  still needed.
+- **Honesty:** claims trace back to each project's repository and verification
+  notes; guided demos with sample data are labelled as such.

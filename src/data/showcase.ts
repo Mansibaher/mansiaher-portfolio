@@ -2,7 +2,7 @@
 // explanations, architecture and verification details live on the case-study
 // pages (src/data/projects.ts) and in each repository. Every claim traces back
 // to a repository, its verification notes, the thesis notebooks or Mansi's
-// resume; see CONTENT.md.
+// resume.
 
 export interface ShowcaseImage {
   /** Path without extension; `.webp` and `.jpg` both exist in /public. */

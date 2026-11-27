@@ -1,7 +1,6 @@
 import type { EducationItem, ExperienceItem, WorkbenchItem } from "./types";
 
-// Personal content, taken from Mansi's resume (Oct and Nov 2026 versions) and project
-// sources. See CONTENT.md for what is still missing or needs confirming.
+// Personal content, taken from Mansi's resume and project sources.
 
 export const profile = {
   name: "Mansi Aher",
@@ -26,7 +25,7 @@ export const profile = {
 };
 
 // Kept in step with the résumé: only skills shown in projects, coursework-backed
-// work or experience. Removed pending confirmation: see CONTENT.md.
+// work or experience.
 export const skills: { group: string; blurb: string; items: string[] }[] = [
   {
     group: "Backend & APIs",
