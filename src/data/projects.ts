@@ -122,12 +122,7 @@ export const projects: Project[] = [
       { title: "Benchmark on LeakDB", why: "A published benchmark (Vrachimis et al., 2020) makes results comparable and reproducible." },
       { title: "Choose models by recall and F1", why: "A missed leak costs more than a false alarm, so accuracy alone is misleading." },
     ],
-    challenges: [
-      {
-        challenge: "Weak signal at some nodes",
-        solution: "Per-node analysis showed which locations are hard to localize (nodes 14, 17, 21 and 22 on Anytown), guiding where sensors and features matter most.",
-      },
-    ],
+    challenges: [],
     results: [],
     resultsNote: "No figures are shown while the localization result's source and evaluation method are being re-verified against the thesis notebooks.",
     roadmap: [

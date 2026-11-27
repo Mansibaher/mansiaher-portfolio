@@ -157,6 +157,7 @@ export function ProjectEngineering({ project }: { project: Project }) {
           <Placeholder>To be added</Placeholder>
         )}
       </section>
+      {project.challenges.length > 0 && (
       <section>
         <Heading>Challenges &amp; solutions</Heading>
         {project.challenges.length ? (
@@ -172,6 +173,7 @@ export function ProjectEngineering({ project }: { project: Project }) {
           <Placeholder>To be added</Placeholder>
         )}
       </section>
+      )}
     </div>
   );
 }
