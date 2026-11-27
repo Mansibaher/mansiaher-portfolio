@@ -207,7 +207,7 @@ export const projects: Project[] = [
     ],
     results: [
       { label: "REST endpoints", value: "6", source: "Health, document upload/list/delete, ask, chat history" },
-      { label: "Automated tests", value: "11", source: "Chunking, PDF service, repository and API health" },
+      { label: "Passing pytest tests", value: "11", source: "Chunking, PDF service, repository and API health. Re-run locally on Nov 26, 2026 (Python 3.11); the repository's GitHub Actions run of July 8, 2026 also passed." },
     ],
     resultsNote: "No answer-quality metrics have been measured yet.",
     roadmap: [

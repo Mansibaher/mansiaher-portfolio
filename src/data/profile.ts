@@ -31,7 +31,7 @@ export const skills: { group: string; blurb: string; items: string[] }[] = [
   {
     group: "Backend & APIs",
     blurb: "Layered services, auth, background jobs and REST design",
-    items: ["Python", "FastAPI", "Pydantic", "SQLAlchemy", "Alembic", "Celery", "REST APIs", "JWT & session auth (Argon2id)"],
+    items: ["Python", "FastAPI", "Pydantic", "SQLAlchemy", "Alembic", "Celery", "Kotlin / Ktor", "REST APIs", "JWT & session auth (Argon2id)"],
   },
   {
     group: "Data",
@@ -41,7 +41,7 @@ export const skills: { group: string; blurb: string; items: string[] }[] = [
   {
     group: "Testing & ops",
     blurb: "Reproducible builds and tests that catch things",
-    items: ["pytest", "Playwright", "Docker", "Docker Compose", "GitHub Actions", "Git", "Google Cloud Platform"],
+    items: ["pytest", "Playwright", "Docker", "Docker Compose", "GitHub Actions (CI)", "Git", "Google Cloud Platform"],
   },
   {
     group: "Machine learning",
@@ -56,7 +56,7 @@ export const skills: { group: string; blurb: string; items: string[] }[] = [
   {
     group: "Languages",
     blurb: "",
-    items: ["Python", "SQL", "TypeScript", "JavaScript"],
+    items: ["Python", "SQL", "TypeScript", "JavaScript", "Kotlin"],
   },
 ];
 
@@ -76,7 +76,6 @@ export const experience: ExperienceItem[] = [
     role: "Web Development Intern",
     org: "The Sparks Foundation",
     period: "Feb 2022 – Mar 2022",
-    location: "Pune, India",
     points: [
       "Designed MySQL database schemas.",
       "Configured least-privilege IAM access controls on Google Cloud Platform.",

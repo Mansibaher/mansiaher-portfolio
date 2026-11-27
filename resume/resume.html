@@ -49,10 +49,10 @@
 
 <h2>Technical Skills</h2>
 <div class="skills">
-  <p><b>Languages:</b> Python, SQL, TypeScript, JavaScript</p>
-  <p><b>Backend:</b> FastAPI, Pydantic, SQLAlchemy, Alembic, Celery, REST APIs, JWT and session authentication</p>
+  <p><b>Languages:</b> Python, SQL, TypeScript, JavaScript, Kotlin</p>
+  <p><b>Backend:</b> FastAPI, Pydantic, SQLAlchemy, Alembic, Celery, Ktor, REST APIs, JWT and session authentication</p>
   <p><b>Data:</b> PostgreSQL (full-text search, pgvector), Redis, MySQL, SQLite, Pandas, NumPy</p>
-  <p><b>Testing &amp; DevOps:</b> pytest, Playwright, Docker, Docker Compose, GitHub Actions, Git, Google Cloud Platform</p>
+  <p><b>Testing &amp; DevOps:</b> pytest, Playwright, Docker, Docker Compose, GitHub Actions (CI), Git, Google Cloud Platform</p>
   <p><b>Machine Learning:</b> scikit-learn, XGBoost, PyTorch, Hugging Face, sentence-transformers, retrieval-augmented generation</p>
 </div>
 
@@ -74,7 +74,7 @@
 
 <h2>Projects</h2>
 <div class="entry">
-  <div class="row"><span><b><a href="https://github.com/Mansibaher/dataguard">DataGuard</a></b> – Data Quality and Pipeline Recovery | <span class="tech">Python, FastAPI, PostgreSQL, Celery, Redis, Docker</span></span><span class="when">Oct 2026</span></div>
+  <div class="row"><span><b><a href="https://github.com/Mansibaher/dataguard">DataGuard</a></b> – Data Quality and Pipeline Recovery | <span class="tech">Python, FastAPI, PostgreSQL, Celery, Redis, Docker</span></span></div>
   <ul>
     <li>Built a data quality service that ingests CSV files and paginated HTTP sources, validates rows against versioned rules, and quarantines failures with their original values for correction and replay with an audit trail.</li>
     <li>Designed batch processing for crash recovery: each batch commits records, failures, checkpoint, and lease renewal in one transaction, while fencing tokens and unique constraints block duplicate accepted writes.</li>
@@ -82,7 +82,7 @@
   </ul>
 </div>
 <div class="entry">
-  <div class="row"><span><b><a href="https://github.com/Mansibaher/devpilot">DevPilot</a></b> – Semantic Code Search API | <span class="tech">Python, FastAPI, PostgreSQL, pgvector, SQLAlchemy, Alembic, Docker</span></span><span class="when">Sep 2026</span></div>
+  <div class="row"><span><b><a href="https://github.com/Mansibaher/devpilot">DevPilot</a></b> – Semantic Code Search API | <span class="tech">Python, FastAPI, PostgreSQL, pgvector, SQLAlchemy, Alembic, Docker</span></span></div>
   <ul>
     <li>Built a FastAPI service that indexes public GitHub repositories and answers natural-language questions with ranked code excerpts cited to file, line range, and commit.</li>
     <li>Designed a PostgreSQL job queue: workers claim indexing jobs with FOR UPDATE SKIP LOCKED and renew heartbeat leases, and jobs with stale leases are requeued up to a retry limit; indexing skips unchanged commits.</li>
@@ -90,7 +90,7 @@
   </ul>
 </div>
 <div class="entry">
-  <div class="row"><span><b><a href="https://github.com/Mansibaher/rolematch">RoleMatch</a></b> – Explainable Job Matching and Tracking | <span class="tech">Python, FastAPI, PostgreSQL, pgvector, Celery</span></span><span class="when">Oct 2026</span></div>
+  <div class="row"><span><b><a href="https://github.com/Mansibaher/rolematch">RoleMatch</a></b> – Explainable Job Matching and Tracking | <span class="tech">Python, FastAPI, PostgreSQL, pgvector, Celery</span></span></div>
   <ul>
     <li>Built a matching engine that labels each job requirement as supported, partly supported, not shown, or unclear, citing the résumé line behind each match; hybrid ranking scored nDCG@10 0.96 vs. 0.84 for keywords on a synthetic, self-labeled benchmark.</li>
     <li>Built Greenhouse and Lever job-board ingestion with per-host rate limiting, bounded retries, idempotent upserts, and outage-safe closing, tested against fixtures that follow the documented API schemas.</li>
@@ -98,9 +98,9 @@
   </ul>
 </div>
 <div class="entry">
-  <div class="row"><span><b><a href="https://github.com/Mansibaher/ai-knowledge-copilot">AI Knowledge Copilot</a></b> – Document Q&amp;A with Citations | <span class="tech">Python, FastAPI, ChromaDB, Hugging Face, Docker</span></span><span class="when">Jul 2026</span></div>
+  <div class="row"><span><b><a href="https://github.com/Mansibaher/ai-knowledge-copilot">AI Knowledge Copilot</a></b> – Document Q&amp;A with Citations | <span class="tech">Python, FastAPI, ChromaDB, Hugging Face, Docker</span></span></div>
   <ul>
-    <li>Built a retrieval-augmented generation API that ingests PDFs and answers questions with file and page citations, using a swappable model-provider interface over local Hugging Face models; 11 pytest tests.</li>
+    <li>Built a retrieval-augmented generation API that ingests PDFs and answers questions with file and page citations, using a swappable model-provider interface over local Hugging Face models; 11 passing pytest tests.</li>
   </ul>
 </div>
 </body>

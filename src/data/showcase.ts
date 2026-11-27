@@ -212,7 +212,7 @@ export const educationBrief = [
 
 /** Condensed skill groups for the homepage; the full list lives on /about. */
 export const skillGroups: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["Python", "SQL", "TypeScript", "JavaScript"] },
+  { group: "Languages", items: ["Python", "SQL", "TypeScript", "JavaScript", "Kotlin"] },
   { group: "Backend", items: ["FastAPI", "SQLAlchemy", "Alembic", "Celery", "REST APIs"] },
   { group: "Data", items: ["PostgreSQL", "pgvector", "Redis", "MySQL", "Pandas"] },
   { group: "Testing & ops", items: ["pytest", "Playwright", "Docker", "GitHub Actions", "GCP"] },
