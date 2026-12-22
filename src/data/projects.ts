@@ -123,8 +123,11 @@ export const projects: Project[] = [
       { title: "Choose models by recall and F1", why: "A missed leak costs more than a false alarm, so accuracy alone is misleading." },
     ],
     challenges: [],
-    results: [],
-    resultsNote: "No figures are shown while the localization result's source and evaluation method are being re-verified against the thesis notebooks.",
+    results: [
+      { label: "Leak detection recall, Random Forest", value: "96.1%", source: "M.S. thesis, on simulated LeakDB data." },
+      { label: "Leak detection F1, Random Forest", value: "95.9%", source: "M.S. thesis, on simulated LeakDB data." },
+    ],
+    resultsNote: "Detection results on simulated data, not field measurements. No localization figure is shown.",
     roadmap: [
       { label: "Simulation pipeline", state: "done", detail: "EPANET network with controlled leak injection" },
       { label: "LeakDB evaluation", state: "done", detail: "Leak-node localization on the Anytown network" },
@@ -148,7 +151,6 @@ export const projects: Project[] = [
     accent: "cyan",
     missing: [
       "Thesis PDF or link (final document not found locally)",
-      "Leak-detection results, once reproduced in a notebook",
       "Testbed (3-fold CV) results if they should appear",
       "Any figures you'd like shown (confusion matrix, network diagram)",
     ],
@@ -299,7 +301,7 @@ export const caseStudies: Project[] = [
     category: "Backend · Data quality pipelines",
     tagline: "Validate incoming data against versioned rules, quarantine what fails, and recover interrupted runs without duplicate writes.",
     status: "complete",
-    statusNote: "Runs locally with Docker Compose; not deployed publicly. The Celery worker-kill integration script and the GitHub Actions workflow haven't been run yet.",
+    statusNote: "Runs locally with Docker Compose; not deployed publicly. The Celery worker-kill integration script hasn't been run yet.",
     role: "Sole engineer",
     overview:
       "DataGuard ingests CSV uploads and paginated HTTP sources, validates every row against a versioned rule set, and splits the results into accepted records and a quarantine that keeps each row's original values and the reason it failed. Users correct quarantined rows and replay them, and every step lands in an audit trail. Celery workers process runs in bounded batches; PostgreSQL holds the inputs, rule versions, checkpoints, results and evidence.",

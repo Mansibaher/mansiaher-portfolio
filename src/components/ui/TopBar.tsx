@@ -10,13 +10,13 @@ const NAV = [
   { label: "Contact", section: "contact" },
 ] as const;
 
-export function TopBar({ onHome }: { onHome?: () => void }) {
+export function TopBar({ onHome, embedded = false }: { onHome?: () => void; embedded?: boolean }) {
   const focusedId = useWorld((s) => s.focusedId);
   return (
     <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-4 px-4 py-4 md:px-7 md:py-5">
       <button
         type="button"
-        className="pointer-events-auto font-mono text-sm tracking-wide text-slate-300 transition-colors hover:text-white"
+        className="pointer-events-auto whitespace-nowrap font-mono text-sm tracking-wide text-slate-300 transition-colors hover:text-white"
         onClick={() => (focusedId ? actions.unfocus() : onHome?.())}
         aria-label={focusedId ? "Back to overview" : "Back to the top of the 3D workspace"}
       >
@@ -29,13 +29,19 @@ export function TopBar({ onHome }: { onHome?: () => void }) {
             {n.label}
           </button>
         ))}
-        <Link href="/" className="btn btn--small btn--primary ml-2">
-          <span aria-hidden>←</span> Portfolio
-        </Link>
-        <Link href="/tour" className="btn btn--small ml-2 hidden sm:inline-flex">
+        {embedded ? (
+          <a href="#work" className="btn btn--small btn--primary ml-2">
+            Projects <span aria-hidden>↓</span>
+          </a>
+        ) : (
+          <Link href="/" className="btn btn--small btn--primary ml-2">
+            <span aria-hidden>←</span> Portfolio
+          </Link>
+        )}
+        <Link href="/tour" className="btn btn--small ml-2 hidden sm:inline-flex max-sm:hidden!">
           Take a Tour
         </Link>
-        <button type="button" className="btn btn--small ml-2" onClick={() => actions.openQuickView()}>
+        <button type="button" className="btn btn--small ml-2 whitespace-nowrap" onClick={() => actions.openQuickView()}>
           Quick View
         </button>
       </nav>

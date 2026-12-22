@@ -45,7 +45,13 @@ class SceneBoundary extends Component<{ children: ReactNode; onError: () => void
 
 const maxScroll = () => Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
 
-export default function Portfolio() {
+/**
+ * The 3D workspace. On /world it is the whole page; with `embedded` it is the
+ * first screen of the homepage, and the portfolio scrolls up over it.
+ */
+export default function Portfolio({ embedded = false }: { embedded?: boolean }) {
+  // True once the page below has fully covered the scene: stop rendering it.
+  const [covered, setCovered] = useState(false);
   const [mode, setMode] = useState<"checking" | "3d" | "fallback">("checking");
   const [engine, setEngine] = useState<Promise<unknown> | null>(null);
   const root = useRef<HTMLElement>(null);
@@ -55,6 +61,12 @@ export default function Portfolio() {
   const ready = useWorld((s) => s.sceneReady);
   const entered = useWorld((s) => s.entered);
   const overlayOpen = useWorld((s) => s.quickViewOpen || s.demoOpen);
+
+  /** Scroll position where the camera has fully arrived in the world. */
+  const worldScroll = useCallback(() => {
+    const t = track.current;
+    return t ? Math.max(0, t.offsetTop + t.offsetHeight - window.innerHeight) : maxScroll();
+  }, []);
 
   const applyProgress = useCallback((p: number) => {
     entrance.progress = p;
@@ -84,8 +96,8 @@ export default function Portfolio() {
     // Direct links skip the entrance: /?project=water-leak or /#work.
     const requested = new URLSearchParams(window.location.search).get("project");
     const deep = ok && !!getProject(requested);
-    if (deep || (ok && window.location.hash === "#work")) {
-      window.scrollTo(0, maxScroll());
+    if (deep || (ok && !embedded && window.location.hash === "#work")) {
+      window.scrollTo(0, worldScroll());
       applyProgress(1);
       if (deep) window.setTimeout(() => actions.focus(requested!), 400);
     }
@@ -111,7 +123,18 @@ export default function Portfolio() {
       window.removeEventListener("resize", applyLayout);
       window.removeEventListener("keydown", onKey);
     };
-  }, [applyProgress]);
+  }, [applyProgress, worldScroll, embedded]);
+
+  useEffect(() => {
+    if (!embedded) return;
+    const onScroll = () => {
+      const t = track.current;
+      setCovered(!!t && t.getBoundingClientRect().bottom <= 0);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, [embedded]);
 
   // The scroll entrance: one ScrollTrigger over a short runway, lightly smoothed.
   useEffect(() => {
@@ -143,10 +166,10 @@ export default function Portfolio() {
   useEffect(() => {
     if (focusedId && entrance.progress < 1) {
       flying.current?.kill();
-      window.scrollTo(0, maxScroll());
+      window.scrollTo(0, worldScroll());
       applyProgress(1);
     }
-  }, [focusedId, applyProgress]);
+  }, [focusedId, applyProgress, worldScroll]);
 
   // While a project, demo or Quick View is open, the page itself shouldn't scroll.
   useEffect(() => {
@@ -194,32 +217,40 @@ export default function Portfolio() {
       return;
     }
     // Land keyboard users on the first workspace label once inside.
-    flyTo(maxScroll(), () => {
+    flyTo(worldScroll(), () => {
       applyProgress(1);
       window.setTimeout(() => document.querySelector<HTMLElement>(".platform-label")?.focus({ preventScroll: true }), 60);
     });
-  }, [mode, flyTo, applyProgress]);
+  }, [mode, flyTo, applyProgress, worldScroll]);
 
   const toLanding = useCallback(() => flyTo(0), [flyTo]);
 
+  const Root = embedded ? "div" : "main";
+
   return (
-    <main ref={root} className="home" data-entered={entered || undefined} data-mode={mode}>
-      <a href="#quick-view-entry" className="skip-link" onClick={(e) => (e.preventDefault(), actions.openQuickView())}>
-        Skip the 3D world: open Quick View
-      </a>
+    <Root ref={root as React.Ref<never>} className="home" data-entered={entered || undefined} data-mode={mode}>
+      {embedded ? (
+        <a href="#work" className="skip-link">
+          Skip to projects
+        </a>
+      ) : (
+        <a href="#quick-view-entry" className="skip-link" onClick={(e) => (e.preventDefault(), actions.openQuickView())}>
+          Skip the 3D world: open Quick View
+        </a>
+      )}
 
       <div className="home__stage" style={{ pointerEvents: entered ? "auto" : "none" }} data-ready={ready || undefined}>
         {mode === "3d" && (
           <SceneBoundary onError={() => setMode("fallback")}>
-            <Experience />
+            <Experience paused={covered} />
           </SceneBoundary>
         )}
       </div>
 
-      <Landing onExplore={explore} worldAvailable={mode !== "fallback"} />
+      <Landing onExplore={explore} worldAvailable={mode !== "fallback"} embedded={embedded} />
 
       {mode === "3d" && <PlatformLabels />}
-      <TopBar onHome={toLanding} />
+      <TopBar onHome={toLanding} embedded={embedded} />
 
       {mode === "3d" && (
         <p className="home__hint" style={{ opacity: focusedId || !ready || !entered ? 0 : 1 }} aria-hidden>
@@ -229,7 +260,7 @@ export default function Portfolio() {
 
       {/* Scroll runway: landing screen + the camera's approach. */}
       <div ref={track} className="home__track" data-active={mode !== "fallback" || undefined} aria-hidden>
-        <span id="work" className="home__work-anchor" />
+        {!embedded && <span id="work" className="home__work-anchor" />}
       </div>
 
       <span id="quick-view-entry" className="sr-only" />
@@ -237,6 +268,6 @@ export default function Portfolio() {
       <ProjectPanel />
       <DemoOverlay />
       <QuickView />
-    </main>
+    </Root>
   );
 }

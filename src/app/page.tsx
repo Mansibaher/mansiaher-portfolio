@@ -3,8 +3,23 @@ import Link from "next/link";
 import { education, profile } from "@/data/profile";
 import { educationBrief, experienceBrief, featured, more, skillGroups } from "@/data/showcase";
 import { FeaturedCard, MoreRow, SectionHead } from "@/components/home/HomeParts";
+import { CursorGlow, HelloLoader } from "@/components/home/Ambient";
+import { WorkRail } from "@/components/home/WorkRail";
+import { WalkingGuide } from "@/components/home/WalkingGuide";
+import { Chat } from "@/components/home/Chat";
+import { AskNote } from "@/components/home/AskNote";
+import Portfolio from "@/components/Portfolio";
 import { SITE_TITLE, SITE_URL } from "@/lib/site";
 import "./home.css";
+
+const STOPS = [
+  { id: "landing-title", say: "hi! click me to ask" },
+  { id: "work", say: "my projects" },
+  { id: "more", say: "more builds" },
+  { id: "experience", say: "where I've been" },
+  { id: "skills", say: "my toolkit" },
+  { id: "contact", say: "say hello!" },
+];
 
 export const metadata: Metadata = {
   title: { absolute: SITE_TITLE },
@@ -24,7 +39,6 @@ const jsonLd = {
 };
 
 const resume = profile.resumeUrl;
-const [first, second, third, fourth] = featured;
 
 function External({ href, children, className }: { href: string; children: React.ReactNode; className: string }) {
   return (
@@ -37,12 +51,12 @@ function External({ href, children, className }: { href: string; children: React
 
 export default function Home() {
   return (
-    <div className="h-root">
+    <>
+    <Portfolio embedded />
+    <div className="h-root h-root--below">
+      <HelloLoader />
+      <CursorGlow />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-      <a className="h-skip" href="#work">
-        Skip to projects
-      </a>
-
       <header className="h-bar">
         <div className="h-wrap h-bar__inner">
           <Link href="/" className="h-mark" aria-label="Mansi Aher, home">
@@ -67,72 +81,13 @@ export default function Home() {
       </header>
 
       <main>
-        <section className="h-hero h-wrap" aria-labelledby="hero-name">
-          <div className="h-hero__main">
-          <p className="h-hero__kicker">Los Angeles · M.S. Computer Science</p>
-          <h1 id="hero-name" className="h-hero__name">
-            Mansi Aher<span className="h-hero__caret" aria-hidden />
-          </h1>
-          <p className="h-hero__headline">
-            Backend software engineer building <em>APIs</em>, <em>data pipelines</em>, and <em className="h-nowrap">AI applications</em>.
-          </p>
-          <p className="h-hero__lede">I build Python and PostgreSQL services with background workers, authentication, crash recovery and tests.</p>
-          <div className="h-hero__row">
-            <div className="h-hero__ctas">
-              <a className="h-btn h-btn--solid" href="#work">
-                Projects <span aria-hidden>↓</span>
-              </a>
-              {resume && (
-                <a className="h-btn" href={resume} download>
-                  Résumé <span className="h-dim">PDF</span>
-                </a>
-              )}
-              <a className="h-btn" href="#contact">
-                Contact
-              </a>
-            </div>
-            <p className="h-hero__quiet">
-              <External href={profile.contact.github} className="h-quiet">
-                GitHub <span aria-hidden>↗</span>
-              </External>
-              <Link className="h-quiet" href="/world" prefetch={false}>
-                3D workspace <span aria-hidden>→</span>
-              </Link>
-            </p>
-          </div>
-          </div>
-          {/* Wide screens: a short index of the featured projects fills the right side and links straight to them. */}
-          <nav className="h-hero__index" aria-label="Featured projects">
-            <p className="h-hero__index-h">Featured projects</p>
-            <ol>
-              {featured.map((p, i) => (
-                <li key={p.id}>
-                  <a href={`#${p.id}`}>
-                    <span className="h-hero__index-n">{String(i + 1).padStart(2, "0")}</span>
-                    <span className="h-hero__index-t">{p.title.replace("AI-Enabled ", "")}</span>
-                    <span className="h-hero__index-k">{p.kind.replace("Backend · ", "")}</span>
-                  </a>
-                </li>
-              ))}
-            </ol>
-          </nav>
-        </section>
+        <WorkRail head={<SectionHead id="work-h" index="01" label="Projects" title="Selected work" />} ids={featured.map((p) => p.id)}>
+          {featured.map((p, i) => (
+            <FeaturedCard key={p.id} p={p} index={i} layout="wide" />
+          ))}
+        </WorkRail>
 
-        <section id="work" className="h-section h-section--work" aria-labelledby="work-h">
-          <div className="h-wrap">
-            <SectionHead id="work-h" index="01" label="Projects" title="Selected work" />
-            <div className="h-works">
-              <FeaturedCard p={first} index={0} layout="wide" />
-              <div className="h-pair">
-                <FeaturedCard p={second} index={1} layout="stack" />
-                <FeaturedCard p={third} index={2} layout="stack" />
-              </div>
-              <FeaturedCard p={fourth} index={3} layout="wide-flip" />
-            </div>
-          </div>
-        </section>
-
-        <section className="h-section h-wrap" aria-labelledby="more-h">
+        <section id="more" className="h-section h-wrap" aria-labelledby="more-h">
           <SectionHead id="more-h" index="02" label="Workbench" title="More projects" />
           <div className="h-more-list">
             {more.map((p) => (
@@ -189,7 +144,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section className="h-section h-wrap" aria-labelledby="skills-h">
+        <section id="skills" className="h-section h-wrap" aria-labelledby="skills-h">
           <SectionHead id="skills-h" index="04" label="Toolkit" title="Skills" />
           <dl className="h-skills">
             {skillGroups.map((g) => (
@@ -228,6 +183,7 @@ export default function Home() {
               </a>
             )}
           </div>
+          <AskNote />
         </section>
       </main>
 
@@ -247,6 +203,9 @@ export default function Home() {
           </nav>
         </div>
       </footer>
+      <WalkingGuide stops={STOPS} />
+      <Chat />
     </div>
+    </>
   );
 }

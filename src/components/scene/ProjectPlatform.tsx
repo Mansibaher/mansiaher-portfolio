@@ -59,7 +59,7 @@ export function ProjectPlatform({ project, position, size = [7, 5], children }: 
 
   useEffect(() => {
     if (!hovered) return;
-    document.body.style.cursor = focused ? "" : "pointer";
+    document.body.style.cursor = focused ? "" : "var(--pointer)";
     return () => {
       document.body.style.cursor = "";
     };

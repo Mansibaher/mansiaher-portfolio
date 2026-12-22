@@ -10,7 +10,7 @@ export function StaticShell({ children }: { children: ReactNode }) {
           <span className="text-cyan-300">~/</span>mansi-aher
         </Link>
         <nav aria-label="Pages" className="flex gap-4 text-sm text-slate-400">
-          <Link className="hover:text-white" href="/#projects">Projects</Link>
+          <Link className="hover:text-white" href="/#work">Projects</Link>
           <Link className="hover:text-white" href="/about">About</Link>
           <Link className="hidden hover:text-white sm:inline" href="/world" prefetch={false}>3D workspace</Link>
         </nav>

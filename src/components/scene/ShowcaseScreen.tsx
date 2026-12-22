@@ -50,7 +50,7 @@ export function ShowcaseScreen({
 
   useEffect(() => {
     if (!(hovered && focused)) return;
-    document.body.style.cursor = "pointer";
+    document.body.style.cursor = "var(--pointer)";
     return () => {
       document.body.style.cursor = "";
     };

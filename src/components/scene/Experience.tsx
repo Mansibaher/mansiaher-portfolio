@@ -26,12 +26,13 @@ const PLATFORMS: Record<string, PlatformComponent> = {
   "brain-mri": MriPlatform,
 };
 
-export default function Experience() {
+export default function Experience({ paused = false }: { paused?: boolean }) {
   const layout = useWorld((s) => s.layout);
   const [quality, setQuality] = useState<"high" | "low">("high");
 
   return (
     <Canvas
+      frameloop={paused ? "never" : "always"}
       shadows="percentage"
       dpr={[1, 1.75]}
       gl={{ antialias: true, powerPreference: "high-performance" }}

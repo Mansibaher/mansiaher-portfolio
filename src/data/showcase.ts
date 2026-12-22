@@ -181,13 +181,13 @@ export const experienceBrief = [
     role: "Research Assistant",
     org: "California State University, Los Angeles",
     period: "Aug 2025 – May 2026",
-    highlight: "Built sensor-data pipelines (27,000+ observations) and benchmarked ML models for leak detection, the core of my M.S. thesis.",
+    highlight: "Built a 5-stage Python ML pipeline on 21,000+ LeakDB samples; the Random Forest leak detector reached 96.1% recall and 95.9% F1.",
   },
   {
-    role: "Web Development Intern",
+    role: "Software Developer Intern",
     org: "The Sparks Foundation",
     period: "Feb – Mar 2022",
-    highlight: "Designed MySQL schemas and least-privilege IAM access on Google Cloud.",
+    highlight: "Built a PHP/MySQL money-transfer web app and configured least-privilege IAM access on Google Cloud.",
   },
 ];
 
@@ -202,15 +202,16 @@ export const educationBrief = [
     degree: "B.E., Computer Engineering",
     school: "Savitribai Phule Pune University",
     period: "2020 – 2024",
-    highlight: "GPA 3.8/4.0.",
+    highlight: "GPA 3.8/4.0, Distinction.",
   },
 ];
 
 /** Condensed skill groups for the homepage; the full list lives on /about. */
 export const skillGroups: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["Python", "SQL", "TypeScript", "JavaScript", "Kotlin"] },
-  { group: "Backend", items: ["FastAPI", "SQLAlchemy", "Alembic", "Celery", "REST APIs"] },
-  { group: "Data", items: ["PostgreSQL", "pgvector", "Redis", "MySQL", "Pandas"] },
-  { group: "Testing & ops", items: ["pytest", "Playwright", "Docker", "GitHub Actions", "GCP"] },
-  { group: "ML / AI", items: ["scikit-learn", "XGBoost", "PyTorch", "Hugging Face", "RAG"] },
+  { group: "Languages", items: ["Python", "SQL", "TypeScript", "JavaScript", "Java", "C++", "Kotlin"] },
+  { group: "Frontend", items: ["React", "Next.js", "HTML/CSS", "Streamlit"] },
+  { group: "Backend", items: ["FastAPI", "SQLAlchemy", "Alembic", "Celery", "REST APIs", "JWT", "Firebase"] },
+  { group: "Data", items: ["PostgreSQL", "pgvector", "Redis", "MySQL", "MongoDB", "Pandas", "Tableau"] },
+  { group: "Testing & ops", items: ["pytest", "Playwright", "Docker", "GitHub Actions (CI/CD)", "GCP", "Azure ML"] },
+  { group: "ML / AI", items: ["scikit-learn", "XGBoost", "PyTorch", "TensorFlow", "Hugging Face", "RAG"] },
 ];

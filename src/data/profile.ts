@@ -15,7 +15,7 @@ export const profile = {
   ],
   /** True while the About text is a draft awaiting review. */
   aboutDraft: false,
-  /** The resume in /public (November 2026 version). */
+  /** The resume in /public (December 2026 version). */
   resumeUrl: "/Mansi-Aher-Resume.pdf" as string | null,
   contact: {
     email: "mansiaher.work@gmail.com",
@@ -30,32 +30,32 @@ export const skills: { group: string; blurb: string; items: string[] }[] = [
   {
     group: "Backend & APIs",
     blurb: "Layered services, auth, background jobs and REST design",
-    items: ["Python", "FastAPI", "Pydantic", "SQLAlchemy", "Alembic", "Celery", "Kotlin / Ktor", "REST APIs", "JWT & session auth (Argon2id)"],
+    items: ["Python", "FastAPI", "Pydantic", "SQLAlchemy", "Alembic", "Celery", "Kotlin / Ktor", "REST APIs", "Firebase", "JWT & session auth (Argon2id)"],
   },
   {
     group: "Data",
     blurb: "Storage, search and pipelines",
-    items: ["PostgreSQL (full-text, pgvector)", "Redis", "MySQL", "SQLite", "ChromaDB", "Pandas", "NumPy"],
+    items: ["PostgreSQL (full-text, pgvector)", "Redis", "MySQL", "MongoDB", "SQLite", "ChromaDB", "Pandas", "NumPy", "Jupyter", "Tableau"],
   },
   {
     group: "Testing & ops",
     blurb: "Reproducible builds and tests that catch things",
-    items: ["pytest", "Playwright", "Docker", "Docker Compose", "GitHub Actions (CI)", "Git", "Google Cloud Platform"],
+    items: ["pytest", "Playwright", "Docker", "Docker Compose", "GitHub Actions (CI/CD)", "Git", "Google Cloud Platform", "Azure ML", "Postman"],
   },
   {
     group: "Machine learning",
     blurb: "From classical models to retrieval",
-    items: ["scikit-learn", "XGBoost", "PyTorch", "Hugging Face", "sentence-transformers", "RAG", "Grad-CAM"],
+    items: ["scikit-learn", "XGBoost", "PyTorch", "TensorFlow", "CNNs", "Hugging Face", "sentence-transformers", "RAG", "Grad-CAM"],
   },
   {
     group: "Frontend",
     blurb: "Enough to ship the whole product",
-    items: ["TypeScript", "JavaScript", "Next.js", "Streamlit"],
+    items: ["TypeScript", "JavaScript", "React", "Next.js", "HTML/CSS", "Streamlit"],
   },
   {
     group: "Languages",
     blurb: "",
-    items: ["Python", "SQL", "TypeScript", "JavaScript", "Kotlin"],
+    items: ["Python", "SQL", "TypeScript", "JavaScript", "Java", "C++", "Kotlin"],
   },
 ];
 
@@ -66,17 +66,18 @@ export const experience: ExperienceItem[] = [
     period: "Aug 2025 – May 2026",
     location: "Los Angeles, CA",
     points: [
-      "Built and maintained Python pipelines that ingest and preprocess 27,000+ acoustic and pressure sensor observations from Raspberry Pi-based water-leak monitoring systems, including denoising and time-series segmentation.",
-      "Ran reproducible experiments benchmarking Random Forest, SVM, XGBoost and neural networks for leak detection and localization, choosing the final model by recall and F1.",
+      "Built a 5-stage Python ML pipeline for Raspberry Pi leak-monitoring hardware using 21,000+ LeakDB samples, including denoising, normalization, segmentation and feature extraction.",
+      "Reached 96.1% recall and 95.9% F1 with a Random Forest leak detector, ahead of XGBoost (59% F1) and SVM (58%).",
       "Analyzed detection reliability across leak sizes and pipe locations with faculty, which formed the core contributions of my master's thesis.",
     ],
   },
   {
-    role: "Web Development Intern",
+    role: "Software Developer Intern",
     org: "The Sparks Foundation",
     period: "Feb 2022 – Mar 2022",
     points: [
-      "Designed MySQL database schemas.",
+      "Built a PHP/MySQL money-transfer web app with 3 workflows on a 2-table schema of accounts and transactions.",
+      "Implemented fund transfers that log a timestamped ledger record and update both balances.",
       "Configured least-privilege IAM access controls on Google Cloud Platform.",
     ],
   },
@@ -93,7 +94,7 @@ export const education: EducationItem[] = [
     degree: "B.E., Computer Engineering",
     school: "Savitribai Phule Pune University",
     period: "Aug 2020 – May 2024",
-    details: ["GPA: 3.8/4.0"],
+    details: ["GPA: 3.8/4.0", "Distinction"],
   },
 ];
 

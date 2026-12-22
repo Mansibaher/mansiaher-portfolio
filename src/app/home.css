@@ -966,3 +966,575 @@
     gap: 22px 20px;
   }
 }
+
+/* =========================================================
+   Greeting loader (HelloLoader) and pointer light (CursorGlow)
+   ========================================================= */
+.a-hello {
+  display: none;
+}
+html[data-hello] {
+  overflow: hidden;
+}
+html[data-hello] .a-hello {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background:
+    radial-gradient(60% 50% at 50% 45%, rgba(94, 231, 255, 0.07), transparent 70%),
+    var(--bg);
+  color: #fff;
+  transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), border-radius 0.85s cubic-bezier(0.76, 0, 0.24, 1);
+}
+html[data-hello] .a-hello.is-leaving {
+  transform: translateY(-100%);
+  border-bottom-left-radius: 50% 12vh;
+  border-bottom-right-radius: 50% 12vh;
+}
+/* The dot, large and centred, with what it is saying above it. */
+.a-buddy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 26px;
+}
+.a-buddy .g-dot__body {
+  width: 96px;
+  height: 96px;
+}
+.a-buddy .g-dot__eyes {
+  gap: 18px;
+}
+.a-buddy .g-dot__eyes i {
+  width: 13px;
+  height: 22px;
+  border-radius: 8px;
+}
+.a-buddy__say {
+  margin: 0;
+  max-width: 88vw;
+  padding: 10px 18px;
+  border: 1px solid var(--line-2);
+  border-radius: 18px 18px 18px 4px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: clamp(0.9rem, 2.4vw, 1.1rem);
+  color: #fff;
+  animation: a-say 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+}
+.a-hello__bar,
+.a-buddy {
+  transition: opacity 0.35s ease, transform 0.5s ease;
+}
+.a-hello.is-leaving .a-hello__bar,
+.a-hello.is-leaving .a-buddy {
+  opacity: 0;
+  transform: translateY(-24px);
+}
+.a-hello__bar {
+  position: absolute;
+  left: calc(50% - min(80px, 20vw));
+  bottom: 12vh;
+  width: min(160px, 40vw);
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.a-hello__bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cyan);
+  box-shadow: 0 0 10px var(--cyan);
+  transform-origin: left;
+  animation: a-bar 3s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+@keyframes a-say {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.85);
+  }
+}
+@keyframes a-bar {
+  from {
+    transform: scaleX(0);
+  }
+}
+.a-glow {
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .a-glow {
+    --glow-a: 0.18;
+    --glow-r: 560px;
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0;
+    mix-blend-mode: screen;
+    background:
+      radial-gradient(calc(var(--glow-r) * 0.3) circle at var(--mx, 50%) var(--my, 30%), rgba(94, 231, 255, calc(var(--glow-a) * 1.1)), transparent 70%),
+      radial-gradient(var(--glow-r) circle at var(--mx, 50%) var(--my, 30%), rgba(94, 231, 255, calc(var(--glow-a) * 0.55)), transparent 65%);
+    transition: opacity 0.5s ease, --glow-a 0.35s ease, --glow-r 0.35s ease;
+  }
+  .a-glow[data-on] {
+    opacity: 1;
+  }
+  .a-glow[data-hot] {
+    --glow-a: 0.28;
+    --glow-r: 660px;
+  }
+  html[data-hello] .a-glow {
+    opacity: 0;
+  }
+}
+@property --glow-a {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0.18;
+}
+@property --glow-r {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 560px;
+}
+
+/* =========================================================
+   Selected work as a horizontal rail (WorkRail)
+   ========================================================= */
+.w-rail__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-bottom: clamp(20px, 3vw, 36px);
+}
+.w-rail__top .h-head {
+  margin-bottom: 0;
+}
+.w-rail__nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.w-rail__count {
+  margin-right: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+.w-rail__now {
+  color: var(--cyan);
+}
+.w-rail__btn {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--line-2);
+  color: var(--text);
+  font-size: 1.05rem;
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease, opacity 0.2s ease;
+}
+.w-rail__btn:hover:not(:disabled) {
+  border-color: var(--cyan);
+  color: var(--cyan);
+  background: rgba(94, 231, 255, 0.06);
+}
+.w-rail__btn:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+/* Native scroller (phones, tablets, reduced motion, and before JavaScript). */
+.w-rail__track {
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.w-rail__track::-webkit-scrollbar {
+  display: none;
+}
+.w-rail__slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+@media (max-width: 767px) {
+  /* A sliver of the next project shows, so it reads as swipeable. */
+  .w-rail__slide {
+    flex-basis: 88%;
+  }
+  .w-rail__slide .h-wrap {
+    padding-right: 0;
+  }
+}
+.w-rail__foot {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: clamp(20px, 3vw, 32px);
+}
+.w-rail__bar {
+  position: relative;
+  flex: 1;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+.w-rail__bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--cyan);
+  box-shadow: 0 0 10px rgba(94, 231, 255, 0.6);
+  transform-origin: left;
+  transform: scaleX(calc(1 / var(--n, 4) + (1 - 1 / var(--n, 4)) * var(--p, 0)));
+}
+.w-rail__hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.w-rail .h-work {
+  scroll-margin-top: 0;
+}
+
+/* Desktop: the section pins and vertical scrolling drives the rail. */
+.w-rail[data-pinned] {
+  height: calc(var(--n, 4) * 85svh);
+  padding: 0;
+}
+.w-rail[data-pinned] .w-rail__stage {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  padding-top: 60px; /* the sticky top bar */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow: clip;
+}
+.w-rail[data-pinned] .w-rail__track {
+  overflow: visible;
+  scroll-snap-type: none;
+  will-change: transform;
+}
+.w-rail[data-pinned] .w-rail__slide {
+  opacity: 0.35;
+  transition: opacity 0.4s ease;
+}
+.w-rail[data-pinned] .w-rail__slide.is-active {
+  opacity: 1;
+}
+/* Keep each slide inside one screen on shorter windows. */
+.w-rail[data-pinned] .h-work__media {
+  max-width: calc((100svh - 330px) * 1.6);
+  justify-self: end;
+  width: 100%;
+}
+@media (max-height: 820px) {
+  .w-rail[data-pinned] .w-rail__top {
+    margin-bottom: 16px;
+  }
+  .w-rail[data-pinned] .h-head__title {
+    font-size: clamp(2rem, 6svh, 3rem);
+  }
+  .w-rail[data-pinned] .w-rail__foot {
+    margin-top: 14px;
+  }
+  .w-rail[data-pinned] .h-work__text {
+    font-size: 0.94rem;
+  }
+}
+/* Very short windows: the counter beside the heading is enough. */
+@media (max-height: 760px) {
+  .w-rail[data-pinned] .w-rail__foot {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .w-rail__track {
+    scroll-behavior: auto;
+  }
+}
+
+/* =========================================================
+   The 3D workspace is the first screen; the portfolio scrolls up over it.
+   ========================================================= */
+.h-root--below {
+  position: relative;
+  z-index: 35; /* above the workspace's fixed layers, below its dialogs */
+}
+
+/* ---------- The dot that travels with you (WalkingGuide) ---------- */
+.g-dot {
+  position: fixed;
+  left: -17px;
+  top: -17px;
+  z-index: 45;
+  width: 34px;
+  height: 34px;
+  transform: translate3d(-60px, 50vh, 0);
+}
+.g-dot__body {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 28%, #fff, var(--cyan-2) 28%, var(--cyan) 62%, #1d8fb0);
+  box-shadow:
+    0 0 14px rgba(94, 231, 255, 0.7),
+    0 0 40px rgba(94, 231, 255, 0.3);
+  scale: calc(1 - var(--squash, 0) * 0.1) calc(1 + var(--squash, 0) * 0.14);
+  transition: transform 0.2s ease;
+}
+.g-dot:hover .g-dot__body {
+  transform: scale(1.18);
+}
+.g-dot__eyes {
+  display: flex;
+  gap: 6px;
+  translate: var(--lx, 0) var(--ly, 0);
+  transition: translate 0.12s ease-out;
+}
+.g-dot__eyes i {
+  width: 5px;
+  height: 8px;
+  border-radius: 3px;
+  background: var(--on-cyan);
+}
+.g-dot__say {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 10px);
+  padding: 4px 10px;
+  border: 1px solid var(--line-2);
+  border-radius: 3px 12px 12px 12px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  color: var(--text);
+  opacity: 0;
+  translate: 0 -6px;
+  transition: opacity 0.25s ease, translate 0.25s ease;
+  pointer-events: none;
+}
+.g-dot__say[data-show] {
+  opacity: 1;
+  translate: 0 0;
+}
+.g-dot[data-side="right"] .g-dot__say {
+  left: auto;
+  right: 0;
+  border-radius: 12px 3px 12px 12px;
+}
+/* On phones the dot sits above the title, so the words go above it. */
+@media (max-width: 767px) {
+  .g-dot__say {
+    top: auto;
+    bottom: calc(100% + 8px);
+  }
+}
+html[data-hello] .g-dot {
+  visibility: hidden;
+}
+@media (max-width: 767px) {
+  .g-dot {
+    left: -13px;
+    top: -13px;
+    width: 26px;
+    height: 26px;
+  }
+  .g-dot__eyes {
+    gap: 4px;
+  }
+  .g-dot__eyes i {
+    width: 4px;
+    height: 6px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .g-dot__body {
+    animation: g-breathe 2.6s ease-in-out infinite;
+  }
+  .g-dot__eyes i {
+    animation: g-blink 4.2s infinite;
+  }
+}
+@keyframes g-breathe {
+  50% {
+    filter: brightness(1.14);
+  }
+}
+@keyframes g-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+
+/* ---------- Chat (Chat) ---------- */
+.c-chat {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 55;
+  display: flex;
+  flex-direction: column;
+  width: min(380px, calc(100vw - 24px));
+  height: min(520px, calc(100svh - 90px));
+  border: 1px solid var(--line-2);
+  border-radius: 18px;
+  background: var(--surface);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 0 30px rgba(94, 231, 255, 0.12);
+  overflow: hidden;
+}
+.c-chat__head {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--line);
+}
+.c-chat__head strong {
+  display: block;
+  color: #fff;
+}
+.c-chat__head span {
+  display: block;
+  font-size: 0.72rem;
+  line-height: 1.4;
+  color: var(--dim);
+}
+.c-chat__head button {
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--muted);
+  padding: 2px 6px;
+}
+.c-chat__log {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+.c-chat__start {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  color: var(--muted);
+}
+.c-chat__start button {
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  padding: 6px 12px;
+  text-align: left;
+  color: var(--text);
+}
+.c-chat__start button:hover {
+  border-color: var(--cyan);
+  color: var(--cyan);
+}
+.c-chat__msg {
+  max-width: 88%;
+  padding: 8px 12px;
+  border-radius: 14px;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.c-chat__msg.is-user {
+  align-self: flex-end;
+  background: var(--cyan);
+  color: var(--on-cyan);
+}
+.c-chat__msg.is-assistant {
+  align-self: flex-start;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+.c-chat__form {
+  display: flex;
+  gap: 8px;
+  padding: 10px;
+  border-top: 1px solid var(--line);
+}
+.c-chat__form input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid var(--line-2);
+  border-radius: 10px;
+  background: var(--bg);
+  color: var(--text);
+  padding: 9px 12px;
+  font-size: 16px; /* smaller text makes iOS zoom on focus */
+}
+.c-chat__form button {
+  border-radius: 10px;
+  padding: 0 14px;
+  background: var(--cyan);
+  color: var(--on-cyan);
+  font-weight: 600;
+}
+.c-chat__form button:disabled {
+  opacity: 0.4;
+}
+@media (max-width: 767px) {
+  .c-chat {
+    right: 12px;
+    bottom: 12px;
+  }
+}
+
+/* End-of-page note: the character opens the chat. */
+.h-ask {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+  padding: 8px 16px 8px 10px;
+  border: 1px solid rgba(94, 231, 255, 0.35);
+  border-radius: 999px;
+  font-size: 14px;
+  color: var(--text);
+}
+.h-ask:hover {
+  border-color: var(--cyan);
+}
+.h-ask__dot {
+  width: 24px;
+  height: 24px;
+}
+.h-ask .g-dot__eyes {
+  gap: 4px;
+}
+.h-ask .g-dot__eyes i {
+  width: 4px;
+  height: 6px;
+}

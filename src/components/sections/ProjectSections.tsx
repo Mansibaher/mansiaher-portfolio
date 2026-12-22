@@ -1,4 +1,5 @@
 import type { Project } from "@/data/types";
+import { CoverVideo } from "@/components/media/CoverVideo";
 import { statusLabel } from "@/data/projects";
 
 // Pure presentational pieces (no hooks) shared by the 3D project panel,
@@ -26,18 +27,7 @@ export function ProjectVideo({ project }: { project: Project }) {
   if (!v) return null;
   return (
     <figure className="media">
-      <video
-        className="media__frame"
-        src={v.src}
-        poster={v.poster}
-        controls
-        muted
-        playsInline
-        preload="none"
-        width={1280}
-        height={720}
-        aria-label={v.title}
-      />
+      <CoverVideo src={v.src} poster={v.poster} title={v.title} />
       <figcaption className="media__caption">{v.caption}</figcaption>
     </figure>
   );

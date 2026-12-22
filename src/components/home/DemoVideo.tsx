@@ -1,14 +1,16 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { COVER_MS } from "../media/CoverVideo";
+import { DemoCover } from "../media/DemoCover";
 
 // Inline demo recordings for the featured projects.
 //
 // - Attaches the video source only when the card is near the viewport, so the
 //   page never downloads all recordings up front. Width and height are
 //   reserved from the start, so nothing shifts when it loads.
-// - Autoplays muted and looping once about half of the video is visible,
-//   pauses when it leaves or the tab is hidden. One demo plays at a time;
+// - Shows a themed thumbnail, then autoplays muted and looping after a short
+//   wait once about half of the video is visible, pauses when it leaves or the tab is hidden. One demo plays at a time;
 //   two demos side by side take turns, one loop each.
 // - Reduced motion, data saver or a browser that blocks autoplay: the poster
 //   stays up and the visitor plays it with the button.
@@ -50,11 +52,14 @@ function reconcile() {
   }
   // Measure live: observer ratios only update at thresholds.
   const vh = window.innerHeight;
+  const vw = window.innerWidth;
   players.forEach((p) => {
     if (!p.el || p.ratio === 0) return;
     const r = p.el.getBoundingClientRect();
-    const visible = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
-    p.ratio = r.height ? visible / r.height : 0;
+    // Both directions: the projects rail moves demos in from the side.
+    const visibleY = Math.max(0, Math.min(r.bottom, vh) - Math.max(r.top, 0));
+    const visibleX = Math.max(0, Math.min(r.right, vw) - Math.max(r.left, 0));
+    p.ratio = r.height && r.width ? (visibleY / r.height) * (visibleX / r.width) : 0;
   });
   const center = (p: Player) => {
     const r = p.el!.getBoundingClientRect();
@@ -142,6 +147,16 @@ export function DemoVideo({
   useEffect(() => {
     ensureGlobalListeners();
     const v = ref.current!;
+    let wait = 0;
+    const start = () => {
+      wait = 0;
+      v.play().catch((err: unknown) => {
+        if (err instanceof DOMException && err.name === "NotAllowedError") {
+          blocked = true;
+          blockedListeners.forEach((fn) => fn());
+        }
+      });
+    };
     const player: Player = {
       id,
       ratio: 0,
@@ -152,14 +167,13 @@ export function DemoVideo({
       play: () => {
         attach();
         if (!v.paused) return;
-        v.play().catch((err: unknown) => {
-          if (err instanceof DOMException && err.name === "NotAllowedError") {
-            blocked = true;
-            blockedListeners.forEach((fn) => fn());
-          }
-        });
+        // The thumbnail gets a moment before the first start; after that, no wait.
+        if (player.userPlaying || v.currentTime > 0) start();
+        else if (!wait) wait = window.setTimeout(start, COVER_MS);
       },
       pause: () => {
+        clearTimeout(wait);
+        wait = 0;
         if (!v.paused) v.pause();
       },
     };
@@ -225,6 +239,7 @@ export function DemoVideo({
     seen.observe(frame.current!);
 
     return () => {
+      clearTimeout(wait);
       near.disconnect();
       seen.disconnect();
       mq.removeEventListener("change", update);
@@ -284,7 +299,8 @@ export function DemoVideo({
           data-loaded={loaded ? "1" : "0"}
           onClick={toggle}
         />
-        {(!ready || failed) && (
+        {!ready && !failed && <DemoCover poster={poster} onPlay={toggle} />}
+        {failed && (
           // eslint-disable-next-line @next/next/no-img-element -- the video's own poster frame
           <img className="h-demo__poster" src={poster} alt="" aria-hidden width={width} height={height} decoding="async" />
         )}
@@ -293,7 +309,7 @@ export function DemoVideo({
             The recording couldn’t load, so this is a still from it.
           </p>
         ) : (
-          !playing && (
+          ready && !playing && (
             <button type="button" className="h-demo__big" onClick={toggle} tabIndex={-1} aria-hidden>
               <span>▶</span>
             </button>
