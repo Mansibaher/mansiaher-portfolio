@@ -188,7 +188,7 @@ export function ProjectResults({ project }: { project: Project }) {
               </li>
             ))}
           </ul>
-        ) : (
+        ) : project.resultsNote ? null : (
           <Placeholder>Verified results to be added</Placeholder>
         )}
       </section>
