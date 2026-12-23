@@ -181,7 +181,7 @@ export const experienceBrief = [
     role: "Research Assistant",
     org: "California State University, Los Angeles",
     period: "Aug 2025 – May 2026",
-    highlight: "Built a 5-stage Python ML pipeline on 21,000+ LeakDB samples; the Random Forest leak detector reached 96.1% recall and 95.9% F1.",
+    highlight: "Built a 5-stage Python ML pipeline processing 27,000+ acoustic and pressure sensor observations; on simulated LeakDB data, the Random Forest leak detector reached 96.1% recall and 95.9% F1.",
   },
   {
     role: "Software Developer Intern",

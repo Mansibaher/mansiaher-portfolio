@@ -71,8 +71,8 @@ export const experience: ExperienceItem[] = [
     period: "Aug 2025 – May 2026",
     location: "Los Angeles, CA",
     points: [
-      "Built a 5-stage Python ML pipeline for Raspberry Pi leak-monitoring hardware using 21,000+ LeakDB samples, including denoising, normalization, segmentation and feature extraction.",
-      "Reached 96.1% recall and 95.9% F1 with a Random Forest leak detector, ahead of XGBoost (59% F1) and SVM (58%).",
+      "Built a 5-stage Python ML pipeline for Raspberry Pi leak-monitoring hardware processing 27,000+ acoustic and pressure sensor observations, including denoising, normalization, segmentation and feature extraction.",
+      "Reached 96.1% recall and 95.9% F1 with a Random Forest leak detector on simulated LeakDB data, ahead of XGBoost (59% F1) and SVM (58%).",
       "Analyzed detection reliability across leak sizes and pipe locations with faculty, which formed the core contributions of my master's thesis.",
     ],
   },
