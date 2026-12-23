@@ -214,4 +214,5 @@ export const skillGroups: { group: string; items: string[] }[] = [
   { group: "Data", items: ["PostgreSQL", "pgvector", "Redis", "MySQL", "MongoDB", "Pandas", "Tableau"] },
   { group: "Testing & ops", items: ["pytest", "Playwright", "Docker", "GitHub Actions (CI/CD)", "GCP", "Azure ML"] },
   { group: "ML / AI", items: ["scikit-learn", "XGBoost", "PyTorch", "TensorFlow", "Hugging Face", "RAG"] },
+  { group: "CS fundamentals", items: ["Data Structures & Algorithms", "Object-Oriented Programming", "Database Design"] },
 ];
