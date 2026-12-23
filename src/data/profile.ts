@@ -53,6 +53,11 @@ export const skills: { group: string; blurb: string; items: string[] }[] = [
     items: ["TypeScript", "JavaScript", "React", "Next.js", "HTML/CSS", "Streamlit"],
   },
   {
+    group: "CS fundamentals",
+    blurb: "",
+    items: ["Data Structures & Algorithms", "Object-Oriented Programming", "Database Design"],
+  },
+  {
     group: "Languages",
     blurb: "",
     items: ["Python", "SQL", "TypeScript", "JavaScript", "Java", "C++", "Kotlin"],
