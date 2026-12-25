@@ -1283,11 +1283,11 @@ html[data-hello] .a-hello.is-leaving {
 /* ---------- The dot that travels with you (WalkingGuide) ---------- */
 .g-dot {
   position: fixed;
-  left: -17px;
-  top: -17px;
+  left: -26px;
+  top: -26px;
   z-index: 45;
-  width: 34px;
-  height: 34px;
+  width: 52px;
+  height: 52px;
   transform: translate3d(-60px, 50vh, 0);
 }
 .g-dot__body {
@@ -1298,8 +1298,8 @@ html[data-hello] .a-hello.is-leaving {
   border-radius: 50%;
   background: radial-gradient(circle at 34% 28%, #fff, var(--cyan-2) 28%, var(--cyan) 62%, #1d8fb0);
   box-shadow:
-    0 0 14px rgba(94, 231, 255, 0.7),
-    0 0 40px rgba(94, 231, 255, 0.3);
+    0 0 18px rgba(94, 231, 255, 0.8),
+    0 0 56px rgba(94, 231, 255, 0.4);
   scale: calc(1 - var(--squash, 0) * 0.1) calc(1 + var(--squash, 0) * 0.14);
   transition: transform 0.2s ease;
 }
@@ -1308,14 +1308,14 @@ html[data-hello] .a-hello.is-leaving {
 }
 .g-dot__eyes {
   display: flex;
-  gap: 6px;
+  gap: 9px;
   translate: var(--lx, 0) var(--ly, 0);
   transition: translate 0.12s ease-out;
 }
 .g-dot__eyes i {
-  width: 5px;
-  height: 8px;
-  border-radius: 3px;
+  width: 7px;
+  height: 11px;
+  border-radius: 4px;
   background: var(--on-cyan);
 }
 .g-dot__say {
@@ -1327,7 +1327,7 @@ html[data-hello] .a-hello.is-leaving {
   border-radius: 3px 12px 12px 12px;
   background: var(--surface);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.8rem;
   white-space: nowrap;
   color: var(--text);
   opacity: 0;
@@ -1356,22 +1356,22 @@ html[data-hello] .g-dot {
 }
 @media (max-width: 767px) {
   .g-dot {
-    left: -13px;
-    top: -13px;
-    width: 26px;
-    height: 26px;
+    left: -20px;
+    top: -20px;
+    width: 40px;
+    height: 40px;
   }
   .g-dot__eyes {
-    gap: 4px;
+    gap: 6px;
   }
   .g-dot__eyes i {
-    width: 4px;
-    height: 6px;
+    width: 5px;
+    height: 8px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   .g-dot__body {
-    animation: g-breathe 2.6s ease-in-out infinite;
+    animation: g-breathe 2.6s ease-in-out infinite, g-ring 2.6s ease-out infinite;
   }
   .g-dot__eyes i {
     animation: g-blink 4.2s infinite;
@@ -1380,6 +1380,17 @@ html[data-hello] .g-dot {
 @keyframes g-breathe {
   50% {
     filter: brightness(1.14);
+  }
+}
+/* A soft ring that spreads out and fades, so the dot catches the eye. */
+@keyframes g-ring {
+  from {
+    outline: 2px solid rgba(94, 231, 255, 0.55);
+    outline-offset: 0;
+  }
+  to {
+    outline: 2px solid rgba(94, 231, 255, 0);
+    outline-offset: 16px;
   }
 }
 @keyframes g-blink {

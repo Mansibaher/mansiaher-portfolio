@@ -45,7 +45,7 @@ export function WalkingGuide({ stops }: { stops: Stop[] }) {
       const mid = r ? (phone ? r.top - 20 : r.top + r.height / 2) : 0;
       // The opening title fades as the camera moves in, so leave it early.
       const perched = !!r && mid > 80 && mid < vh - 50 && !(i === 0 && window.scrollY > 60);
-      const tx = phone ? vw - 30 : Math.max(26, (r?.left ?? 80) - 40);
+      const tx = phone ? vw - 34 : Math.max(38, (r?.left ?? 80) - 54);
       const ty = perched ? mid : vh * 0.55;
 
       pos.x += (tx - pos.x) * k;
