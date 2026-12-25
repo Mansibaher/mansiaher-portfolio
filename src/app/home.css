@@ -398,6 +398,36 @@
   padding-top: clamp(52px, 6.5vw, 88px);
   scroll-margin-top: 60px;
 }
+/* About me: title on the left, the story on the right. */
+.h-about {
+  display: grid;
+  gap: 8px;
+}
+.h-about .h-head {
+  margin-bottom: 0;
+}
+.h-about__text {
+  display: grid;
+  gap: 16px;
+  max-width: 58ch;
+  font-size: clamp(1rem, 1.6vw, 1.1rem);
+  line-height: 1.65;
+  color: var(--text);
+}
+@media (min-width: 900px) {
+  .h-about {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 40px;
+    align-items: start;
+  }
+  .h-about .h-head {
+    position: sticky;
+    top: 90px;
+  }
+  .h-about__text {
+    padding-top: 6px;
+  }
+}
 .h-section--work {
   padding-top: clamp(28px, 4vw, 48px);
   padding-bottom: clamp(20px, 3vw, 40px);

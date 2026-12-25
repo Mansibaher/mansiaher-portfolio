@@ -16,6 +16,7 @@ const STOPS = [
   { id: "landing-title", say: "hi! click me to ask" },
   { id: "work", say: "my projects" },
   { id: "more", say: "more builds" },
+  { id: "about", say: "a bit about me" },
   { id: "experience", say: "where I've been" },
   { id: "skills", say: "my toolkit" },
   { id: "contact", say: "say hello!" },
@@ -67,6 +68,9 @@ export default function Home() {
           </Link>
           <nav aria-label="Main" className="h-nav">
             <a href="#work">Projects</a>
+            <a href="#about" className="h-nav__wide">
+              About
+            </a>
             <a href="#experience" className="h-nav__wide">
               Experience
             </a>
@@ -96,10 +100,21 @@ export default function Home() {
           </div>
         </section>
 
+        <section id="about" className="h-section h-wrap" aria-labelledby="about-h">
+          <div className="h-about">
+            <SectionHead id="about-h" index="03" label="About" title="About me" />
+            <div className="h-about__text">
+              {profile.about.map((p) => (
+                <p key={p}>{p}</p>
+              ))}
+            </div>
+          </div>
+        </section>
+
         <section id="experience" className="h-section h-wrap" aria-labelledby="experience-h">
           <SectionHead
             id="experience-h"
-            index="03"
+            index="04"
             label="Background"
             title="Experience & education"
             aside={
@@ -145,7 +160,7 @@ export default function Home() {
         </section>
 
         <section id="skills" className="h-section h-wrap" aria-labelledby="skills-h">
-          <SectionHead id="skills-h" index="04" label="Toolkit" title="Skills" />
+          <SectionHead id="skills-h" index="05" label="Toolkit" title="Skills" />
           <dl className="h-skills">
             {skillGroups.map((g) => (
               <div key={g.group}>
@@ -163,7 +178,7 @@ export default function Home() {
         </section>
 
         <section id="contact" className="h-section h-contact h-wrap" aria-labelledby="contact-h">
-          <SectionHead id="contact-h" index="05" label="Contact" title="Let’s talk" />
+          <SectionHead id="contact-h" index="06" label="Contact" title="Let’s talk" />
           <p className="h-contact__lede">
             I’m looking for software engineering roles in the US: backend first, plus data engineering and applied AI.
           </p>
