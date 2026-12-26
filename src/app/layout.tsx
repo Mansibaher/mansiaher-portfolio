@@ -24,7 +24,7 @@ export const metadata: Metadata = {
 // (/world) only, shows the boot sequence for
 // first-time desktop visitors (or ?boot to replay it), never for direct links,
 // phones or reduced-motion users. Sets an attribute, so it needs no hydration.
-const BOOT_SCRIPT = `try{if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&(!sessionStorage.getItem("hello-seen")||/[?&]hello/.test(location.search)))document.documentElement.dataset.hello="1"}catch(e){}try{var l=location,q=new URLSearchParams(l.search);if(l.pathname==="/world"&&!q.has("project")&&l.hash!=="#work"&&(q.has("boot")||(!localStorage.getItem("localhost-boot-seen")&&!matchMedia("(max-width: 767px), (pointer: coarse), (prefers-reduced-motion: reduce)").matches))){document.documentElement.dataset.boot="1"}}catch(e){}`;
+const BOOT_SCRIPT = `try{if(location.pathname==="/"&&!matchMedia("(prefers-reduced-motion: reduce)").matches&&(!sessionStorage.getItem("hello-seen")||/[?&]hello/.test(location.search)))document.documentElement.dataset.hello="1"}catch(e){}try{var d=document.documentElement,k=localStorage.getItem("look"),g=localStorage.getItem("guide");if(/^(violet|amber|mint)$/.test(k))d.dataset.look=k;if(/^(bot|cat|ghost)$/.test(g))d.dataset.guide=g}catch(e){}try{var l=location,q=new URLSearchParams(l.search);if(l.pathname==="/world"&&!q.has("project")&&l.hash!=="#work"&&(q.has("boot")||(!localStorage.getItem("localhost-boot-seen")&&!matchMedia("(max-width: 767px), (pointer: coarse), (prefers-reduced-motion: reduce)").matches))){document.documentElement.dataset.boot="1"}}catch(e){}`;
 
 export const viewport: Viewport = {
   themeColor: "#05070a",

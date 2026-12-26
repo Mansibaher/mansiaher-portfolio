@@ -16,6 +16,7 @@
   --dim: #8794a3;
   --cyan: #5ee7ff;
   --cyan-2: #a5f3fc;
+  --cyan-rgb: 94, 231, 255;
   --on-cyan: #031318;
   background: var(--bg);
   color: var(--text);
@@ -25,7 +26,7 @@
   overflow-x: clip;
 }
 .h-root ::selection {
-  background: rgba(94, 231, 255, 0.28);
+  background: rgba(var(--cyan-rgb), 0.28);
 }
 
 .h-wrap {
@@ -141,7 +142,7 @@
   color: var(--cyan);
 }
 .h-status {
-  border: 1px solid rgba(94, 231, 255, 0.35);
+  border: 1px solid rgba(var(--cyan-rgb), 0.35);
   color: var(--cyan);
   border-radius: 999px;
   padding: 1px 8px;
@@ -254,8 +255,8 @@
   inset: 0 -20vw;
   z-index: -1;
   background-image:
-    linear-gradient(rgba(94, 231, 255, 0.08) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(94, 231, 255, 0.08) 1px, transparent 1px);
+    linear-gradient(rgba(var(--cyan-rgb), 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(var(--cyan-rgb), 0.08) 1px, transparent 1px);
   background-size: 48px 48px;
   mask-image: radial-gradient(ellipse 60% 80% at 25% 40%, #000 5%, transparent 70%);
   -webkit-mask-image: radial-gradient(ellipse 60% 80% at 25% 40%, #000 5%, transparent 70%);
@@ -567,10 +568,10 @@
   border-radius: 14px;
   overflow: hidden;
   background: #000;
-  border: 1px solid rgba(94, 231, 255, 0.2);
+  border: 1px solid rgba(var(--cyan-rgb), 0.2);
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, 0.6),
-    0 30px 70px -36px rgba(94, 231, 255, 0.28),
+    0 30px 70px -36px rgba(var(--cyan-rgb), 0.28),
     0 24px 50px -26px rgba(0, 0, 0, 0.9);
 }
 .h-demo__video {
@@ -889,7 +890,7 @@
   color: #fff;
   overflow-wrap: anywhere;
   text-decoration: underline;
-  text-decoration-color: rgba(94, 231, 255, 0.6);
+  text-decoration-color: rgba(var(--cyan-rgb), 0.6);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.18em;
 }
@@ -1013,7 +1014,7 @@ html[data-hello] .a-hello {
   display: grid;
   place-items: center;
   background:
-    radial-gradient(60% 50% at 50% 45%, rgba(94, 231, 255, 0.07), transparent 70%),
+    radial-gradient(60% 50% at 50% 45%, rgba(var(--cyan-rgb), 0.07), transparent 70%),
     var(--bg);
   color: #fff;
   transition: transform 0.85s cubic-bezier(0.76, 0, 0.24, 1), border-radius 0.85s cubic-bezier(0.76, 0, 0.24, 1);
@@ -1108,8 +1109,8 @@ html[data-hello] .a-hello.is-leaving {
     opacity: 0;
     mix-blend-mode: screen;
     background:
-      radial-gradient(calc(var(--glow-r) * 0.3) circle at var(--mx, 50%) var(--my, 30%), rgba(94, 231, 255, calc(var(--glow-a) * 1.1)), transparent 70%),
-      radial-gradient(var(--glow-r) circle at var(--mx, 50%) var(--my, 30%), rgba(94, 231, 255, calc(var(--glow-a) * 0.55)), transparent 65%);
+      radial-gradient(calc(var(--glow-r) * 0.3) circle at var(--mx, 50%) var(--my, 30%), rgba(var(--cyan-rgb), calc(var(--glow-a) * 1.1)), transparent 70%),
+      radial-gradient(var(--glow-r) circle at var(--mx, 50%) var(--my, 30%), rgba(var(--cyan-rgb), calc(var(--glow-a) * 0.55)), transparent 65%);
     transition: opacity 0.5s ease, --glow-a 0.35s ease, --glow-r 0.35s ease;
   }
   .a-glow[data-on] {
@@ -1177,7 +1178,7 @@ html[data-hello] .a-hello.is-leaving {
 .w-rail__btn:hover:not(:disabled) {
   border-color: var(--cyan);
   color: var(--cyan);
-  background: rgba(94, 231, 255, 0.06);
+  background: rgba(var(--cyan-rgb), 0.06);
 }
 .w-rail__btn:disabled {
   opacity: 0.3;
@@ -1228,7 +1229,7 @@ html[data-hello] .a-hello.is-leaving {
   position: absolute;
   inset: 0;
   background: var(--cyan);
-  box-shadow: 0 0 10px rgba(94, 231, 255, 0.6);
+  box-shadow: 0 0 10px rgba(var(--cyan-rgb), 0.6);
   transform-origin: left;
   transform: scaleX(calc(1 / var(--n, 4) + (1 - 1 / var(--n, 4)) * var(--p, 0)));
 }
@@ -1328,8 +1329,8 @@ html[data-hello] .a-hello.is-leaving {
   border-radius: 50%;
   background: radial-gradient(circle at 34% 28%, #fff, var(--cyan-2) 28%, var(--cyan) 62%, #1d8fb0);
   box-shadow:
-    0 0 18px rgba(94, 231, 255, 0.8),
-    0 0 56px rgba(94, 231, 255, 0.4);
+    0 0 18px rgba(var(--cyan-rgb), 0.8),
+    0 0 56px rgba(var(--cyan-rgb), 0.4);
   scale: calc(1 - var(--squash, 0) * 0.1) calc(1 + var(--squash, 0) * 0.14);
   transition: transform 0.2s ease;
 }
@@ -1415,11 +1416,11 @@ html[data-hello] .g-dot {
 /* A soft ring that spreads out and fades, so the dot catches the eye. */
 @keyframes g-ring {
   from {
-    outline: 2px solid rgba(94, 231, 255, 0.55);
+    outline: 2px solid rgba(var(--cyan-rgb), 0.55);
     outline-offset: 0;
   }
   to {
-    outline: 2px solid rgba(94, 231, 255, 0);
+    outline: 2px solid rgba(var(--cyan-rgb), 0);
     outline-offset: 16px;
   }
 }
@@ -1447,7 +1448,7 @@ html[data-hello] .g-dot {
   border: 1px solid var(--line-2);
   border-radius: 18px;
   background: var(--surface);
-  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 0 30px rgba(94, 231, 255, 0.12);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8), 0 0 30px rgba(var(--cyan-rgb), 0.12);
   overflow: hidden;
 }
 .c-chat__head {
@@ -1560,7 +1561,7 @@ html[data-hello] .g-dot {
   gap: 10px;
   margin-top: 28px;
   padding: 8px 16px 8px 10px;
-  border: 1px solid rgba(94, 231, 255, 0.35);
+  border: 1px solid rgba(var(--cyan-rgb), 0.35);
   border-radius: 999px;
   font-size: 14px;
   color: var(--text);
@@ -1578,4 +1579,185 @@ html[data-hello] .g-dot {
 .h-ask .g-dot__eyes i {
   width: 4px;
   height: 6px;
+}
+
+/* =========================================================
+   Looks: the visitor picks an accent colour and a guide character.
+   Set on <html> by Looks (and by the pre-paint script in layout.tsx).
+   ========================================================= */
+html[data-look="violet"] .h-root { --cyan: #a78bfa; --cyan-2: #ddd6fe; --cyan-rgb: 167, 139, 250; --on-cyan: #120a2a; }
+html[data-look="amber"] .h-root { --cyan: #fbbf24; --cyan-2: #fde68a; --cyan-rgb: 251, 191, 36; --on-cyan: #231704; }
+html[data-look="mint"] .h-root { --cyan: #4ade80; --cyan-2: #bbf7d0; --cyan-rgb: 74, 222, 128; --on-cyan: #04170b; }
+
+/* Guide characters. Ears and antenna hang off the body, so it must not clip. */
+.g-dot .g-dot__body { position: relative; }
+html[data-guide="bot"] .g-dot .g-dot__body { border-radius: 30%; }
+html[data-guide="bot"] .g-dot .g-dot__body::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -9px;
+  width: 3px;
+  height: 10px;
+  translate: -50% 0;
+  border-radius: 2px;
+  background: var(--cyan);
+  box-shadow: 0 -4px 0 2px var(--cyan-2);
+}
+html[data-guide="cat"] .g-dot .g-dot__body::before,
+html[data-guide="cat"] .g-dot .g-dot__body::after {
+  content: "";
+  position: absolute;
+  top: -7px;
+  width: 38%;
+  height: 38%;
+  background: var(--cyan);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+}
+html[data-guide="cat"] .g-dot .g-dot__body::before { left: 6%; rotate: -12deg; }
+html[data-guide="cat"] .g-dot .g-dot__body::after { right: 6%; rotate: 12deg; }
+html[data-guide="ghost"] .g-dot .g-dot__body { border-radius: 50% 50% 14% 14%; }
+html[data-guide="ghost"] .g-dot .g-dot__body::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 8px;
+  background: radial-gradient(circle at 50% 0, transparent 5px, var(--cyan) 5.5px) 0 0 / 33.4% 100% repeat-x;
+}
+
+/* The Looks control (bottom left). */
+.l-looks {
+  position: fixed;
+  left: 14px;
+  bottom: 14px;
+  z-index: 44;
+}
+.l-looks__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(8px);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+.l-looks__btn:hover { border-color: var(--cyan); }
+.l-looks__swatch {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 10px rgba(var(--cyan-rgb), 0.7);
+}
+.l-looks__panel {
+  position: absolute;
+  left: 0;
+  bottom: 50px;
+  width: min(280px, calc(100vw - 28px));
+  padding: 16px;
+  border: 1px solid var(--line-2);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 24px 60px -20px rgba(0, 0, 0, 0.8);
+}
+.l-looks__h {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.l-looks__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+.l-looks__row:last-child { margin-bottom: 0; }
+.l-looks__opt {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--line-2);
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.l-looks__opt:hover { color: var(--text); border-color: var(--dim); }
+.l-looks__opt[aria-pressed="true"] {
+  border-color: var(--cyan);
+  color: var(--text);
+  background: rgba(var(--cyan-rgb), 0.1);
+}
+.l-looks__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+/* ---------- 3D models (ModelShowcase) ---------- */
+.m-show {
+  display: grid;
+  gap: 20px;
+}
+@media (min-width: 900px) {
+  .m-show { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 40px; align-items: stretch; }
+}
+.m-show__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-content: flex-start;
+}
+@media (min-width: 900px) {
+  .m-show__tabs { flex-direction: column; flex-wrap: nowrap; }
+}
+.m-show__tab {
+  display: block;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  text-align: left;
+  color: var(--muted);
+}
+.m-show__tab strong { display: block; font-size: 15px; color: var(--text); }
+.m-show__tab span { display: none; font-size: 13px; }
+@media (min-width: 900px) { .m-show__tab span { display: block; } }
+.m-show__tab:hover { border-color: var(--line-2); }
+.m-show__tab[aria-pressed="true"] {
+  border-color: var(--cyan);
+  background: rgba(var(--cyan-rgb), 0.07);
+}
+.m-show__stage {
+  position: relative;
+  min-height: 300px;
+  height: clamp(300px, 46vw, 480px);
+  border: 1px solid rgba(var(--cyan-rgb), 0.2);
+  border-radius: 16px;
+  background: radial-gradient(70% 60% at 50% 45%, rgba(var(--cyan-rgb), 0.08), transparent 75%), var(--band);
+  overflow: hidden;
+  touch-action: pan-y;
+}
+.m-show__stage canvas { display: block; }
+.m-show__note {
+  position: absolute;
+  left: 14px;
+  bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  color: var(--dim);
+  pointer-events: none;
 }
