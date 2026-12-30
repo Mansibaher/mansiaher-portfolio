@@ -29,10 +29,10 @@ export function PlatformLabels() {
           onMouseLeave={() => actions.hover(null)}
           onFocus={() => actions.hover(p.id)}
           onBlur={() => actions.hover(null)}
-          aria-label={`Explore ${p.title}`}
           data-active={hoveredId === p.id || undefined}
         >
           <span className="platform-label__dot" style={{ background: accentColor[p.accent] }} />
+          <span className="sr-only">Explore </span>
           <span className="platform-label__title">{p.shortTitle ?? p.title}</span>
           <span className="platform-label__status">{statusLabel[p.status]}</span>
         </button>

@@ -17,9 +17,7 @@ export function Landing({ onExplore, worldAvailable, embedded = false }: { onExp
         </h1>
         <p className="landing__role">{profile.headline}</p>
         <p className="landing__lede">
-          {embedded
-            ? "I build Python and PostgreSQL services with background workers, authentication, crash recovery and tests."
-            : "I build intelligent software, from scalable backend systems and AI-powered applications to machine learning solutions for real-world problems."}
+          I build Python and PostgreSQL services with background workers, authentication, crash recovery and tests.
         </p>
         <p className="landing__meta">M.S. Computer Science · {profile.location}</p>
 

@@ -12,16 +12,18 @@ const NAV = [
 
 export function TopBar({ onHome, embedded = false }: { onHome?: () => void; embedded?: boolean }) {
   const focusedId = useWorld((s) => s.focusedId);
+  // The homepage has its own <header>; a second banner landmark would be ambiguous.
+  const Bar = embedded ? "div" : "header";
   return (
-    <header className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-4 px-4 py-4 md:px-7 md:py-5">
+    <Bar className="pointer-events-none fixed inset-x-0 top-0 z-30 flex items-center justify-between gap-4 px-4 py-4 md:px-7 md:py-5">
       <button
         type="button"
         className="pointer-events-auto whitespace-nowrap font-mono text-sm tracking-wide text-slate-300 transition-colors hover:text-white"
         onClick={() => (focusedId ? actions.unfocus() : onHome?.())}
-        aria-label={focusedId ? "Back to overview" : "Back to the top of the 3D workspace"}
       >
         <span className="text-cyan-300">~/</span>mansi-aher
         <span className="ml-3 hidden text-slate-500 sm:inline">Mansi Aher</span>
+        <span className="sr-only">{focusedId ? ", back to overview" : ", back to the top of the 3D workspace"}</span>
       </button>
       <nav aria-label="Sections" className="pointer-events-auto flex items-center gap-1">
         {NAV.map((n) => (
@@ -45,6 +47,6 @@ export function TopBar({ onHome, embedded = false }: { onHome?: () => void; embe
           Quick View
         </button>
       </nav>
-    </header>
+    </Bar>
   );
 }

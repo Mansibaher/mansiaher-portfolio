@@ -234,11 +234,11 @@ export const projects: Project[] = [
     shortTitle: "Brain MRI Classifier",
     category: "Deep learning · Explainable AI",
     tagline: "A ResNet18 transfer-learning classifier that labels brain MRI scans as tumor or no tumor, and explains each prediction with Grad-CAM.",
-    status: "complete",
+    status: "prototype",
     statusNote: "Research and educational prototype. Not clinically validated.",
     role: "Sole engineer",
     overview:
-      "This project fine-tunes an ImageNet-pretrained ResNet18 on a public Kaggle brain-MRI dataset of 253 images (tumor / no tumor). A Streamlit app runs the model on an uploaded scan and adds a Grad-CAM heatmap, so every prediction shows which regions of the scan influenced it.",
+      "This project fine-tunes an ImageNet-pretrained ResNet18 on 143 scans from a public Kaggle brain-MRI dataset of 253 (tumor / no tumor). The loader skipped files ending in uppercase .JPG, so 179 scans were usable, and 36 of those were set aside. A Streamlit app runs the model on an uploaded scan and adds a Grad-CAM heatmap, so every prediction shows which regions of the scan influenced it.",
     problem:
       "Image classifiers are hard to trust when they are black boxes. Grad-CAM makes the model's evidence visible, which matters for any medical-imaging research.",
     stack: [
@@ -263,7 +263,7 @@ export const projects: Project[] = [
     challenges: [
       {
         challenge: "Limited data",
-        solution: "Starting from ImageNet-pretrained weights, the network only has to adapt to MRI scans rather than learn vision from 253 images.",
+        solution: "Starting from ImageNet-pretrained weights, the network only has to adapt to MRI scans rather than learn vision from 143 images.",
       },
     ],
     results: [],
@@ -301,7 +301,7 @@ export const caseStudies: Project[] = [
     category: "Backend · Data quality pipelines",
     tagline: "Validate incoming data against versioned rules, quarantine what fails, and recover interrupted runs without duplicate writes.",
     status: "complete",
-    statusNote: "Runs locally with Docker Compose; not deployed publicly. The Celery worker-kill integration script hasn't been run yet.",
+    statusNote: "Runs locally with Docker Compose; not deployed publicly. The hard-kill test covers the processing core; the end-to-end version, which kills the Celery worker, is written but not yet run.",
     role: "Sole engineer",
     overview:
       "DataGuard ingests CSV uploads and paginated HTTP sources, validates every row against a versioned rule set, and splits the results into accepted records and a quarantine that keeps each row's original values and the reason it failed. Users correct quarantined rows and replay them, and every step lands in an audit trail. Celery workers process runs in bounded batches; PostgreSQL holds the inputs, rule versions, checkpoints, results and evidence.",
@@ -360,7 +360,7 @@ export const caseStudies: Project[] = [
       { label: "Validation", state: "done", detail: "Versioned rules, failure-rate threshold, unexpected-column policy" },
       { label: "Quarantine", state: "done", detail: "Original evidence, correction, replay, audit trail" },
       { label: "Recovery", state: "done", detail: "Checkpoints, leases, fencing tokens, scheduler re-queue" },
-      { label: "Celery worker-kill test", state: "planned", detail: "Script written, not yet run" },
+      { label: "End-to-end Celery worker-kill test", state: "planned", detail: "Script written, not yet run" },
       { label: "Hosted deployment", state: "planned" },
     ],
     links: [{ label: "GitHub", url: "https://github.com/Mansibaher/dataguard" }],

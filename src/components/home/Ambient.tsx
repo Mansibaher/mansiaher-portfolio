@@ -6,8 +6,10 @@ import { useEffect, useRef, useState } from "react";
 // while the page loads, and a soft light that follows the pointer. Both are
 // skipped for reduced-motion visitors, and the page reads the same without JavaScript.
 
-const SAYS = ["hi there!", "getting Mansi's work ready…", "all set, come on in!"];
-const SAY_MS = 1000;
+// About 1.5 s in total: two lines, then the lift (matches the .is-leaving transition in home.css).
+const SAYS = ["hi there!", "come on in!"];
+const SAY_MS = 500;
+const LEAVE_MS = 350;
 
 /**
  * A full-screen greeting from the dot, which then lifts away. Shown once per
@@ -43,7 +45,7 @@ export function HelloLoader() {
         else if (step < SAYS.length - 1) setStep(step + 1);
         else setLeaving(true);
       },
-      leaving ? 900 : SAY_MS,
+      leaving ? LEAVE_MS : SAY_MS,
     );
     return () => clearTimeout(timer);
   }, [step, leaving]);

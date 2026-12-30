@@ -3,6 +3,8 @@
 @theme {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  /* Small secondary text: the homepage's --dim (6.5:1 on --bg). Tailwind's own slate-500 is 4.2:1. */
+  --color-slate-500: #8794a3;
 }
 
 :root {
@@ -67,7 +69,7 @@ body {
   font-size: 10.5px;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgb(100 116 139);
+  color: var(--color-slate-500);
 }
 
 .chip {
@@ -92,7 +94,7 @@ body {
 
 .placeholder {
   font-size: 13px;
-  color: rgb(100 116 139);
+  color: var(--color-slate-500);
   font-style: italic;
   border: 1px dashed rgba(148, 163, 184, 0.2);
   border-radius: 8px;
@@ -224,7 +226,7 @@ body {
 .platform-label__status {
   font-family: var(--font-mono);
   font-size: 10px;
-  color: rgb(100 116 139);
+  color: var(--color-slate-500);
   text-transform: uppercase;
   letter-spacing: 0.1em;
 }
@@ -251,7 +253,7 @@ video.media__frame {
   margin-top: 6px;
   font-size: 11px;
   line-height: 1.45;
-  color: rgb(100 116 139);
+  color: var(--color-slate-500);
 }
 
 .notice {
@@ -606,7 +608,7 @@ video.media__frame {
   font-family: var(--font-mono);
   font-size: 11px;
   letter-spacing: 0.08em;
-  color: rgb(100 116 139);
+  color: var(--color-slate-500);
   pointer-events: none;
   transition: opacity 0.5s;
 }
@@ -671,7 +673,7 @@ video.media__frame {
   margin-top: 12px;
   font-family: var(--font-mono);
   font-size: 12px;
-  color: rgb(100 116 139);
+  color: var(--color-slate-500);
 }
 .landing__actions {
   margin-top: 34px;
@@ -713,7 +715,7 @@ video.media__frame {
   font-size: 11px;
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgb(100 116 139);
+  color: var(--color-slate-500);
 }
 .landing__hint::after {
   content: "";
@@ -806,7 +808,7 @@ html[data-boot="1"] .boot {
 .boot__state {
   min-width: 96px;
   text-align: right;
-  color: rgb(100 116 139);
+  color: var(--color-slate-500);
 }
 .boot__step[data-done] .boot__label {
   color: rgb(226 232 240);
@@ -832,7 +834,7 @@ html[data-boot="1"] .boot {
   align-items: center;
   justify-content: space-between;
   font-size: 11px;
-  color: rgb(100 116 139);
+  color: var(--color-slate-500);
 }
 .boot__skip {
   min-height: 36px;

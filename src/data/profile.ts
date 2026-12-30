@@ -10,8 +10,6 @@ export const profile = {
     "I'm a backend-focused software engineer with a Master's in Computer Science from California State University, Los Angeles. I'm looking for a software engineering role in the US, primarily in backend engineering, with data engineering and applied AI as close second interests.",
     "I like the parts of a system that have to keep working when something goes wrong: database design, background jobs, authentication, failure recovery and the tests that prove it.",
     "My master's thesis focused on AI-enabled leak detection in urban water distribution networks, combining machine learning with simulation-based experimentation.",
-    "I care about building software that goes beyond a working prototype: systems that are reliable, maintainable, thoughtfully designed, and grounded in real-world impact.",
-    "I'm always exploring new technologies, experimenting with ideas, and finding better ways to build things.",
   ],
   /** True while the About text is a draft awaiting review. */
   aboutDraft: false,

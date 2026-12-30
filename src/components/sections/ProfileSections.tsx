@@ -223,9 +223,9 @@ export function ContactSection() {
         {rows.map((r) => (
           <li key={r.label}>
             <a className="contact-row" href={r.href} target={r.href.startsWith("mailto") ? undefined : "_blank"} rel="noreferrer">
-              <span className="w-20 text-xs text-slate-500">{r.label}</span>
-              <span className="text-sm text-slate-200">{r.value}</span>
-              <span className="ml-auto text-slate-600" aria-hidden>↗</span>
+              <span className="w-20 shrink-0 text-xs text-slate-500 max-[359px]:w-14">{r.label}</span>
+              <span className="min-w-0 text-sm text-slate-200 wrap-anywhere">{r.value}</span>
+              <span className="ml-auto text-slate-500" aria-hidden>↗</span>
             </a>
           </li>
         ))}

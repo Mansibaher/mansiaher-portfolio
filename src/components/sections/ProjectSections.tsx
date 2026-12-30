@@ -198,7 +198,7 @@ export function ProjectResults({ project }: { project: Project }) {
           <ol className="space-y-1.5">
             {project.roadmap.map((m) => (
               <li key={m.label} className="flex items-start gap-3 text-[13px]">
-                <span className={`milestone milestone--${m.state}`} aria-label={stateLabel[m.state]} />
+                <span className={`milestone milestone--${m.state}`} aria-hidden />
                 <span className="text-slate-300">
                   {m.label}
                   {m.detail && <span className="text-slate-500"> · {m.detail}</span>}

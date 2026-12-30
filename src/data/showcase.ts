@@ -59,7 +59,7 @@ export const featured: FeaturedProject[] = [
     what: "Validates uploaded data against versioned rules, quarantines bad rows, and replays corrected records with an audit trail.",
     result: {
       value: "0 duplicate records in a crash-recovery test.",
-      context: "2,000-row run on PostgreSQL: the processing process was hard-killed after 250 rows had committed, then the run resumed from its checkpoint once the worker lease expired.",
+      context: "2,000-row PostgreSQL run: the processing core (not Celery) was hard-killed after 250 committed rows, then resumed from its checkpoint once the lease expired.",
     },
     note: "Runs locally on synthetic demo data.",
     tags: ["FastAPI", "PostgreSQL", "Celery", "Redis"],

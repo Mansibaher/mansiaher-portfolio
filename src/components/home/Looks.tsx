@@ -32,11 +32,31 @@ export function Looks() {
   const [open, setOpen] = useState(false);
   const [look, setLook] = useState("cyan");
   const [guide, setGuide] = useState("dot");
+  const [away, setAway] = useState(false);
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     setLook(document.documentElement.dataset.look ?? "cyan");
     setGuide(document.documentElement.dataset.guide ?? "dot");
+  }, []);
+
+  // Where there is no empty margin for it (see .l-looks[data-away] in home.css), the
+  // control shows only over the opening screen and in its own space below the footer.
+  useEffect(() => {
+    const page = box.current?.closest(".h-root");
+    if (!page) return;
+    const update = () => {
+      const opening = page.getBoundingClientRect().top > window.innerHeight - 16;
+      const end = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 16;
+      setAway(!opening && !end);
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+    return () => {
+      window.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   useEffect(() => {
@@ -53,10 +73,10 @@ export function Looks() {
   }, [open]);
 
   return (
-    <div className="l-looks" ref={box}>
+    <div className="l-looks" ref={box} data-away={away && !open ? "" : undefined}>
       {open && (
         <div className="l-looks__panel" role="group" aria-label="Customize the site">
-          <p className="l-looks__h">Colour</p>
+          <p className="l-looks__h">Color</p>
           <div className="l-looks__row">
             {LOOKS.map((l) => (
               <button
@@ -95,7 +115,7 @@ export function Looks() {
       )}
       <button type="button" className="l-looks__btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
         <span className="l-looks__swatch" aria-hidden />
-        Looks
+        <span className="l-looks__label">Looks</span>
       </button>
     </div>
   );

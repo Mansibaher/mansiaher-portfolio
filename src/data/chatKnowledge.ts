@@ -8,7 +8,7 @@ export const FALLBACK = `I don't have that detail. You can email ${EMAIL}.`;
 const PRIVATE = "visa sponsor sponsorship authorization authorized citizen citizenship opt cpt h1b salary pay compensation relocate relocation start notice age married religion open looking";
 
 const ENTRIES: [keywords: string, answer: string][] = [
-  ["best strongest proud recommend", "A good one to start with is DataGuard: in a 2,000-row crash-recovery test, the worker was killed mid-run and the job resumed with 0 duplicate records."],
+  ["best strongest proud recommend", "A good one to start with is DataGuard: in a 2,000-row crash-recovery test, the processing subprocess was hard-killed mid-run and the run resumed with 0 duplicate records."],
   ["dataguard data validation quality csv pipeline", "DataGuard validates uploaded data against versioned rules, quarantines bad rows and replays corrected records with an audit trail. Built with FastAPI, PostgreSQL, Celery and Redis. It runs locally on synthetic demo data. Code: https://github.com/Mansibaher/dataguard"],
   ["devpilot code search repository", "DevPilot AI searches GitHub repositories in plain English and returns code with file and line references. It's still in development. Code: https://github.com/Mansibaher/devpilot"],
   ["rolematch job matching ranking posting", "RoleMatch ranks job postings by how well a résumé documents each requirement, and cites the résumé line behind every match. It has been tested on synthetic data only. Code: https://github.com/Mansibaher/rolematch"],

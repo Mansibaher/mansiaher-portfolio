@@ -72,7 +72,7 @@ export function QuickView() {
         {/* Side navigation (desktop) */}
         <nav aria-label="Quick View sections" className="hidden w-52 shrink-0 flex-col border-r border-white/5 p-5 md:flex">
           <p className="eyebrow">Quick View</p>
-          <p id="qv-title" className="mt-1 font-semibold text-white">{profile.name}</p>
+          <h2 id="qv-title" className="mt-1 font-semibold text-white">{profile.name}</h2>
           <p className="mt-0.5 text-xs text-slate-500">{profile.headline}</p>
           <ul className="mt-6 space-y-0.5">
             {QUICK_NAV.map((n) => (
@@ -110,7 +110,7 @@ export function QuickView() {
               <CloseIcon />
             </button>
           </header>
-          <button type="button" className="icon-btn absolute right-4 top-4 hidden md:grid" onClick={() => actions.closeQuickView()} aria-label="Close Quick View">
+          <button type="button" className="icon-btn absolute right-4 top-4 max-md:hidden!" onClick={() => actions.closeQuickView()} aria-label="Close Quick View">
             <CloseIcon />
           </button>
 

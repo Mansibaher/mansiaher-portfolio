@@ -60,7 +60,7 @@ export function DemoOverlay() {
             {project.title} · {demo.kind === "live" ? "live demo" : demo.kind === "guided" ? "guided demo" : "demo"}
           </h2>
           <button type="button" className="btn btn--small ml-auto" onClick={() => actions.closeDemo()}>
-            <CloseIcon size={14} /> <span className="hidden sm:inline">Back to the workspace</span>
+            <CloseIcon size={14} /> <span className="max-sm:sr-only">Back to the workspace</span>
           </button>
         </header>
 

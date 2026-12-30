@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { useEffect, useRef, useState } from "react";
+import { Component, type ReactNode, useEffect, useRef, useState } from "react";
 import type { ModelId } from "./ModelCanvas";
 
 const ModelCanvas = dynamic(() => import("./ModelCanvas"), { ssr: false });
@@ -13,6 +13,21 @@ const MODELS: { id: ModelId; title: string; blurb: string }[] = [
   { id: "brain", title: "Brain scan", blurb: "Brain MRI classifier: a scan plane through the lobes." },
   { id: "ranking", title: "Ranked matches", blurb: "RoleMatch: best fit first, with evidence." },
 ];
+
+/** Without WebGL the canvas throws; keep that inside this box instead of losing the page. */
+class ModelBoundary extends Component<{ children: ReactNode }, { failed: boolean }> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? (
+      <p className="m-show__none">This browser can&apos;t show 3D models.</p>
+    ) : (
+      this.props.children
+    );
+  }
+}
 
 /**
  * Small 3D models, one per project. The canvas loads only when the section is
@@ -50,8 +65,14 @@ export function ModelShowcase() {
           </button>
         ))}
       </div>
-      <div className="m-show__stage" ref={stage} role="img" aria-label={`${current.title}: ${current.blurb} A slowly turning 3D model.`}>
-        {near && <ModelCanvas model={model} active={visible} bloom={bloom} />}
+      <div className="m-show__stage" ref={stage}>
+        {near && (
+          <ModelBoundary>
+            <div className="h-full" role="img" aria-label={`${current.title}: ${current.blurb} A slowly turning 3D model.`}>
+              <ModelCanvas model={model} active={visible} bloom={bloom} />
+            </div>
+          </ModelBoundary>
+        )}
         <p className="m-show__note">Illustrative model, not project data</p>
       </div>
     </div>
