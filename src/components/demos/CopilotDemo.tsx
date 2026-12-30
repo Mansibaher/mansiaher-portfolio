@@ -74,7 +74,7 @@ export default function CopilotDemo() {
   return (
     <div>
       <p className="mb-4 max-w-2xl text-sm leading-relaxed text-slate-400">
-        Knowledge Copilot works on <strong className="text-slate-200">any PDF collection</strong>, not one fixed dataset. Here it runs on three short
+        Knowledge Copilot works on <strong className="text-slate-200">the PDFs you give it</strong>, not one fixed dataset. Here it runs on three short
         fictional documents so you can see each stage of the pipeline.
       </p>
       <Steps steps={STEPS} current={step} onSelect={setStep} />

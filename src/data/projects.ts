@@ -332,7 +332,7 @@ export const projects: Project[] = [
     demo: {
       kind: "guided",
       scenario: "mri",
-      dataNote: "Every scan, score and heatmap here is a synthetic illustration drawn in your browser.",
+      dataNote: "Every scan and heatmap here is a synthetic illustration drawn in your browser.",
     },
     video: {
       src: "/media/mri-demo.mp4",

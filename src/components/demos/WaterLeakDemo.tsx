@@ -152,7 +152,7 @@ export default function WaterLeakDemo() {
           <ol className="list-decimal space-y-1.5 pl-4 text-[13px] leading-relaxed text-slate-400 marker:text-slate-600">
             <li>Simulate many leak scenarios on benchmark networks (EPANET/WNTR, LeakDB).</li>
             <li>Build the residual vector X = (ΔP₁ … ΔPₙ) across all sensors.</li>
-            <li>Train classifiers (Random Forest, XGBoost, SVM) to detect leaks and predict the leaking node.</li>
+            <li>Train classifiers (Random Forest, XGBoost, SVM) to detect leaks.</li>
           </ol>
         </Card>
       </div>

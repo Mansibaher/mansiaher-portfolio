@@ -99,10 +99,9 @@ export default function MriDemo() {
               ))}
             </ol>
           </Card>
-          <Card title="Prediction" tag="Awaiting verified samples">
+          <Card title="Prediction">
             <p className="text-[13px] leading-relaxed text-slate-400">
-              Real predictions and Grad-CAM maps will appear here once verified sample outputs from the trained model are added. To avoid implying model
-              output, no class scores are shown for these synthetic images.
+              These drawings don&apos;t go through the model, so there is no score to show. The recording on the project page shows the real app.
             </p>
           </Card>
           <Card title="Reading a Grad-CAM map">
