@@ -32,7 +32,7 @@ export const accentColor: Record<Accent, string> = {
 };
 
 /**
- * HDR colour for emissive details. Values above 1 are what the bloom pass
+ * HDR color for emissive details. Values above 1 are what the bloom pass
  * picks up, so only things built with `glow()` actually glow.
  */
 export function glow(hex: string, strength = 2.2) {

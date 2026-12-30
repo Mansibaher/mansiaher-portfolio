@@ -1,31 +1,37 @@
-// Where platforms sit on the grid. Landscape screens get a balanced diamond;
-// portrait screens get a column along the isometric "down" diagonal, which
-// reads as a vertical stack on screen.
+// Where platforms sit on the grid. Landscape screens get a ring; portrait
+// screens get two columns. On screen, +x runs down-right and +z down-left.
 
-export type LayoutMode = "diamond" | "column";
+export type LayoutMode = "ring" | "columns";
 
-const DIAMOND: [number, number][] = [
-  [-5.5, -5.5], // top
-  [5.5, -5.5], // right
-  [-5.5, 5.5], // left
-  [5.5, 5.5], // bottom
+// Clockwise from top left, in the order of `projects`.
+const RING: [number, number][] = [
+  [-11, -1.7],
+  [-1.7, -9.3],
+  [9.4, -7.6],
+  [11, 1.7],
+  [1.7, 9.3],
+  [-9.4, 7.6],
 ];
 
-const COLUMN_STEP = 9.4;
+// Left, right, then the next row down.
+const COLUMNS: [number, number][] = [
+  [-13.8, -5.8],
+  [-5.8, -13.8],
+  [-4, 4],
+  [4, -4],
+  [5.8, 13.8],
+  [13.8, 5.8],
+];
 
-export function platformPosition(index: number, count: number, mode: LayoutMode): [number, number] {
-  if (mode === "diamond" && count <= DIAMOND.length) return DIAMOND[index];
-  const k = (index - (count - 1) / 2) * COLUMN_STEP;
-  return [k, k];
+export function platformPosition(index: number, mode: LayoutMode): [number, number] {
+  return (mode === "ring" ? RING : COLUMNS)[index];
 }
 
 export function layoutFor(width: number, height: number): LayoutMode {
-  return width / height < 0.9 ? "column" : "diamond";
+  return width / height < 0.9 ? "columns" : "ring";
 }
 
-/** Overview zoom that fits the whole composition with breathing room. */
+/** Overview zoom that fits every platform with breathing room. */
 export function overviewZoom(width: number, height: number, mode: LayoutMode) {
-  return mode === "diamond"
-    ? Math.min(width / 27, height / 17.5)
-    : Math.min(width / 10.5, height / 31);
+  return mode === "ring" ? Math.min(width / 33.5, height / 20) : Math.min(width / 22, height / 30);
 }

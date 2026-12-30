@@ -10,7 +10,7 @@ import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 
 /**
  * Selective-looking bloom using three's built-in passes (no extra dependency).
- * The threshold sits above 1, so only HDR colours made with `glow()` bloom;
+ * The threshold sits above 1, so only HDR colors made with `glow()` bloom;
  * lit surfaces and screen contents stay crisp.
  */
 export function Bloom({ strength = 0.55, radius = 0.5, threshold = 1.0 }) {

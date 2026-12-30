@@ -11,6 +11,8 @@ import { platformPosition } from "@/lib/layout";
 import { CameraRig } from "./CameraRig";
 import { IsoGrid } from "./IsoGrid";
 import { Bloom } from "./Bloom";
+import { DataGuardPlatform } from "./platforms/DataGuardPlatform";
+import { RoleMatchPlatform } from "./platforms/RoleMatchPlatform";
 import { DevPilotPlatform } from "./platforms/DevPilotPlatform";
 import { WaterLeakPlatform } from "./platforms/WaterLeakPlatform";
 import { CopilotPlatform } from "./platforms/CopilotPlatform";
@@ -20,7 +22,9 @@ type PlatformComponent = ComponentType<{ project: Project; position: [number, nu
 
 // Map project ids to their miniature interiors. Add new platforms here.
 const PLATFORMS: Record<string, PlatformComponent> = {
+  dataguard: DataGuardPlatform,
   "devpilot-ai": DevPilotPlatform,
+  rolematch: RoleMatchPlatform,
   "water-leak": WaterLeakPlatform,
   "knowledge-copilot": CopilotPlatform,
   "brain-mri": MriPlatform,
@@ -54,10 +58,10 @@ export default function Experience({ paused = false }: { paused?: boolean }) {
         color={palette.white}
         castShadow
         shadow-mapSize={[2048, 2048]}
-        shadow-camera-left={-20}
-        shadow-camera-right={20}
-        shadow-camera-top={20}
-        shadow-camera-bottom={-20}
+        shadow-camera-left={-24}
+        shadow-camera-right={24}
+        shadow-camera-top={24}
+        shadow-camera-bottom={-24}
         shadow-camera-near={1}
         shadow-camera-far={60}
         shadow-bias={-0.0004}
@@ -70,7 +74,7 @@ export default function Experience({ paused = false }: { paused?: boolean }) {
 
       {projects.map((p, i) => {
         const Platform = PLATFORMS[p.id];
-        return Platform ? <Platform key={p.id} project={p} position={platformPosition(i, projects.length, layout)} /> : null;
+        return Platform ? <Platform key={p.id} project={p} position={platformPosition(i, layout)} /> : null;
       })}
 
       {quality === "high" && <Bloom strength={0.6} radius={0.55} threshold={1} />}

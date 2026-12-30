@@ -27,6 +27,24 @@ export function Plant({ position, scale = 1 }: { position: [number, number, numb
   );
 }
 
+/** Database drum with glowing rings. */
+export function Database({ position, color }: { position: [number, number, number]; color: string }) {
+  return (
+    <group position={position}>
+      <mesh position-y={0.32} castShadow>
+        <cylinderGeometry args={[0.22, 0.22, 0.64, 24]} />
+        <meshStandardMaterial color="#111a24" roughness={0.45} metalness={0.3} />
+      </mesh>
+      {[0.16, 0.34, 0.52].map((y) => (
+        <mesh key={y} position-y={y} rotation-x={Math.PI / 2}>
+          <torusGeometry args={[0.222, 0.008, 6, 32]} />
+          <meshBasicMaterial color={glow(color, 2)} toneMapped={false} />
+        </mesh>
+      ))}
+    </group>
+  );
+}
+
 /** Low cabinet / counter. */
 export function Counter({
   position,

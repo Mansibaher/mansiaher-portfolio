@@ -5,7 +5,7 @@ import { useFrame, useThree } from "@react-three/fiber";
 import { OrthographicCamera as OrthoCam, Vector3 } from "three";
 import { OrthographicCamera } from "@react-three/drei";
 import gsap from "gsap";
-import { projectIndex, projects } from "@/data/projects";
+import { projectIndex } from "@/data/projects";
 import { getWorld, useWorld } from "@/lib/store";
 import { entrance } from "@/lib/entrance";
 import { overviewZoom, platformPosition } from "@/lib/layout";
@@ -57,7 +57,7 @@ export function CameraRig() {
     const target = new Vector3(0, 0.2, 0);
 
     if (index >= 0) {
-      const [px, pz] = platformPosition(index, projects.length, layout);
+      const [px, pz] = platformPosition(index, layout);
       target.set(px, 0.35, pz);
       if (mobile) {
         // Bottom sheet covers ~50% of the screen: push the platform upward.

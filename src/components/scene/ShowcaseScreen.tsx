@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useFrame, type ThreeEvent } from "@react-three/fiber";
-import type { Group, MeshBasicMaterial } from "three";
+import { type Group, type MeshBasicMaterial, SRGBColorSpace, TextureLoader } from "three";
 import type { Project } from "@/data/types";
 import { accentColor, glow, palette } from "@/lib/theme";
 import { actions, useWorld } from "@/lib/store";
@@ -16,25 +16,31 @@ import { makePreviewTexture, type PreviewKind } from "./primitives/textures";
 export function ShowcaseScreen({
   project,
   preview,
-  label,
+  label = "",
+  image,
   position,
   rotationY = 0,
   width = 2.2,
 }: {
   project: Project;
-  preview: PreviewKind;
-  /** Honest caption burned into the preview, e.g. "Illustrative preview". */
-  label: string;
+  /** A drawn preview, with a caption saying it is one. */
+  preview?: PreviewKind;
+  label?: string;
+  /** Or a real capture of the project (16:10). */
+  image?: string;
   position: [number, number, number];
   rotationY?: number;
   width?: number;
 }) {
   const accent = accentColor[project.accent];
-  const height = width * (9 / 16);
-  const texture = useMemo(
-    () => makePreviewTexture(preview, project.title, accent, label),
-    [preview, project.title, accent, label],
-  );
+  const height = width * (image ? 10 / 16 : 9 / 16);
+  const texture = useMemo(() => {
+    if (preview) return makePreviewTexture(preview, project.title, accent, label);
+    const t = new TextureLoader().load(image!);
+    t.colorSpace = SRGBColorSpace;
+    t.anisotropy = 4;
+    return t;
+  }, [preview, image, project.title, accent, label]);
   useEffect(() => () => texture.dispose(), [texture]);
 
   const focused = useWorld((s) => s.focusedId === project.id);
@@ -59,7 +65,7 @@ export function ShowcaseScreen({
   useFrame(({ clock }) => {
     const m = motionScale();
     if (screen.current) screen.current.position.y = Math.sin(clock.elapsedTime * 0.8 + position[0]) * 0.03 * m;
-    // Frame colour is owned here, but the platform dims materials by
+    // Frame color is owned here, but the platform dims materials by
     // multiplying `color`; only override while this platform is focused.
     if (frame.current && focused) frame.current.color.copy(hovered ? frameHover : frameIdle);
   });
@@ -92,7 +98,7 @@ export function ShowcaseScreen({
           onPointerOut={() => setHovered(false)}
         >
           <planeGeometry args={[width, height]} />
-          <meshBasicMaterial map={texture} toneMapped={false} />
+          <meshBasicMaterial map={texture} color={image ? "#b8c2cc" : "#ffffff"} toneMapped={false} />
         </mesh>
         <mesh position={[0, 0, -0.01]}>
           <planeGeometry args={[width + 0.06, height + 0.06]} />

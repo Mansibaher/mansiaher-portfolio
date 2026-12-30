@@ -66,7 +66,7 @@ export function ProjectPlatform({ project, position, size = [7, 5], children }: 
   }, [hovered, focused]);
 
   // --- Dimming -------------------------------------------------------------
-  // Multiplies every material colour (and light intensity) toward black.
+  // Multiplies every material color (and light intensity) toward black.
   // Cheap: no shader recompiles, no transparency sorting.
   const dim = useRef({ value: 0, applied: 0 });
   const tinted = useRef<{ mats: Tinted[]; lights: { l: Light; base: number }[] } | null>(null);

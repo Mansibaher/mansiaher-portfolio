@@ -2,7 +2,7 @@
 
 import { Sparkles } from "@react-three/drei";
 import type { Project } from "@/data/types";
-import { accentColor, glow, palette } from "@/lib/theme";
+import { accentColor, palette } from "@/lib/theme";
 import { useWorld } from "@/lib/store";
 import { noRaycast } from "@/lib/motion";
 import { ProjectPlatform } from "../ProjectPlatform";
@@ -12,7 +12,7 @@ import { ServerRack } from "../primitives/ServerRack";
 import { CarrierBot } from "../primitives/CarrierBot";
 import { Character } from "../primitives/Character";
 import { Walker } from "../primitives/Walker";
-import { Plant } from "../primitives/Props";
+import { Database, Plant } from "../primitives/Props";
 import { cast } from "./cast";
 
 // Robot route: server rack → behind the desks → right side → front → back.
@@ -47,19 +47,7 @@ export function DevPilotPlatform({ project, position }: { project: Project; posi
       {/* Server corner: API, worker and Postgres */}
       <ServerRack position={[-2.85, 0, -1.95]} seed={4} />
       <ServerRack position={[-2.2, 0, -1.95]} seed={8} />
-      <group position={[-1.5, 0, -1.98]}>
-        {/* Postgres "drum" with a pgvector glow ring */}
-        <mesh position-y={0.32} castShadow>
-          <cylinderGeometry args={[0.22, 0.22, 0.64, 24]} />
-          <meshStandardMaterial color="#111a24" roughness={0.45} metalness={0.3} />
-        </mesh>
-        {[0.16, 0.34, 0.52].map((y) => (
-          <mesh key={y} position-y={y} rotation-x={Math.PI / 2}>
-            <torusGeometry args={[0.222, 0.008, 6, 32]} />
-            <meshBasicMaterial color={glow(accent, 2)} toneMapped={false} />
-          </mesh>
-        ))}
-      </group>
+      <Database position={[-1.5, 0, -1.98]} color={accent} />
 
       <ShowcaseScreen
         project={project}
