@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { Project } from "@/data/types";
 import { seeded } from "@/lib/motion";
 import { Card } from "./shared";
 
@@ -48,7 +47,7 @@ function shortestDistances(fromPipe: number) {
   return dist;
 }
 
-export default function WaterLeakDemo({ project }: { project: Project }) {
+export default function WaterLeakDemo() {
   const [leak, setLeak] = useState<number | null>(null);
   const [noise, setNoise] = useState(0.1);
   const [seed, setSeed] = useState(1);
@@ -64,7 +63,6 @@ export default function WaterLeakDemo({ project }: { project: Project }) {
 
   const predicted = readings ? readings.indexOf(Math.max(...readings)) : null;
   const correct = leak !== null && predicted !== null && PIPES[leak].includes(predicted);
-  const localization = project.results[0];
 
   return (
     <div className="grid gap-5 lg:grid-cols-[1.25fr_1fr]">
@@ -156,11 +154,6 @@ export default function WaterLeakDemo({ project }: { project: Project }) {
             <li>Build the residual vector X = (ΔP₁ … ΔPₙ) across all sensors.</li>
             <li>Train classifiers (Random Forest, XGBoost, SVM) to detect leaks and predict the leaking node.</li>
           </ol>
-          {localization && (
-            <p className="mt-3 text-xs text-slate-500">
-              Real result: {localization.label}: <span className="font-mono text-cyan-300">{localization.value}</span> ({localization.source})
-            </p>
-          )}
         </Card>
       </div>
     </div>

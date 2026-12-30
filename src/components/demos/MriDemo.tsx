@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Project } from "@/data/types";
 import { brainSlice } from "../scene/primitives/textures";
 import { Card } from "./shared";
 
@@ -22,7 +21,7 @@ const PIPELINE = [
   { name: "Grad-CAM", detail: "Gradients of the predicted class to find influential regions" },
 ];
 
-export default function MriDemo({ project }: { project: Project }) {
+export default function MriDemo() {
   const [sample, setSample] = useState(SAMPLES[0]);
   const [overlay, setOverlay] = useState(true);
   const [opacity, setOpacity] = useState(0.8);
@@ -54,7 +53,7 @@ export default function MriDemo({ project }: { project: Project }) {
 
   return (
     <div>
-      <p className="notice mb-5">{project.disclaimer}</p>
+      <p className="notice mb-5">Learning project only. Not a medical device, and not for diagnosis.</p>
       <div className="grid gap-5 md:grid-cols-[1fr_1.1fr]">
         <div>
           <div className="relative mx-auto aspect-square w-full max-w-[380px] overflow-hidden rounded-xl border border-white/5">

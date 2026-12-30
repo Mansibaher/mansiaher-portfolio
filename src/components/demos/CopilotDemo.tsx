@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import type { Project } from "@/data/types";
 import { Card, StepNav, Steps } from "./shared";
 
 // The RAG pipeline in miniature, entirely in the browser. The corpus is a
@@ -51,7 +50,7 @@ const stem = (w: string) => w.replace(/(ing|es|s)$/, "");
 
 const STEPS = ["Ingest", "Chunk + embed", "Retrieve", "Answer"];
 
-export default function CopilotDemo({ project }: { project: Project }) {
+export default function CopilotDemo() {
   const [step, setStep] = useState(0);
   const [question, setQuestion] = useState(QUESTIONS[0]);
 
@@ -174,10 +173,6 @@ export default function CopilotDemo({ project }: { project: Project }) {
         )}
       </div>
       <StepNav step={step} count={STEPS.length} onStep={setStep} />
-      <p className="mt-6 text-xs text-slate-500">
-        {project.title} has {project.results.find((r) => r.label === "REST endpoints")?.value} REST endpoints: upload, list and delete documents, ask, and
-        chat history.
-      </p>
     </div>
   );
 }

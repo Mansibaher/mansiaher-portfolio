@@ -1,49 +1,24 @@
 import type { Accent } from "@/lib/theme";
 
-// Content model. Everything here is plain data so it can be rendered by the
-// 3D world, the Quick View overlay and the static SEO pages alike.
-//
-// Honesty rules baked into the model:
-//  - `planned` items are never shown as implemented.
-//  - Empty arrays / undefined fields render as visible "To be added" notes.
-//  - Demos are either `live` (real URL) or `guided` (clearly labeled sample
-//    data walkthrough) or `placeholder`.
+// Plain data shared by the homepage, the project pages and the 3D workspace.
 
-export type ProjectStatus = "in-development" | "research" | "prototype" | "complete" | "live";
+export type ProjectStatus = "in-development" | "research" | "prototype" | "complete";
 
-export interface StackGroup {
-  group: string;
-  items: string[];
-}
-
-export interface ArchitectureLayer {
-  name: string;
+export interface Item {
+  term: string;
   detail: string;
 }
 
-export interface Decision {
+/** One piece of a case-study section. `steps` is for things that happen in order. */
+export type Block =
+  | { kind: "text"; text: string }
+  | { kind: "list"; items: Item[] }
+  | { kind: "steps"; items: Item[] }
+  | { kind: "table"; caption: string; head: string[]; rows: string[][] };
+
+export interface Section {
   title: string;
-  why: string;
-}
-
-export interface Challenge {
-  challenge: string;
-  solution: string;
-}
-
-export interface Result {
-  label: string;
-  value?: string;
-  /** Where the number comes from, e.g. "thesis notebook, LeakDB scenario". */
-  source?: string;
-}
-
-export type MilestoneState = "done" | "in-progress" | "planned";
-
-export interface Milestone {
-  label: string;
-  state: MilestoneState;
-  detail?: string;
+  blocks: Block[];
 }
 
 export interface Link {
@@ -52,20 +27,18 @@ export interface Link {
 }
 
 export type DemoInfo =
-  | { kind: "live"; url: string }
   | { kind: "guided"; scenario: "devpilot" | "water-leak" | "copilot" | "mri"; dataNote: string }
-  | { kind: "placeholder"; note: string };
+  /** The project's own recording or screenshot. */
+  | { kind: "capture" };
 
-/** A screen recording of the real project running. `caption` says how it was recorded. */
+/** A screen recording of the project running. `caption` says how it was recorded. */
 export interface ProjectVideo {
   src: string;
   poster: string;
-  /** Accessible name, e.g. "DevPilot AI demo recording". */
   title: string;
   caption: string;
 }
 
-/** A screenshot taken from the project's own repository. */
 export interface ScreenshotInfo {
   src: string;
   alt: string;
@@ -79,29 +52,19 @@ export interface Project {
   title: string;
   shortTitle?: string;
   category: string;
-  tagline: string;
   status: ProjectStatus;
-  statusNote?: string;
-  role?: string;
-  overview: string;
-  problem?: string;
-  stack: StackGroup[];
-  architecture: { summary?: string; layers: ArchitectureLayer[] };
-  decisions: Decision[];
-  challenges: Challenge[];
-  results: Result[];
-  /** Shown above results when results are pending or partial. */
-  resultsNote?: string;
-  roadmap: Milestone[];
+  /** One sentence: what it does. */
+  summary: string;
+  sections: Section[];
+  stack: string[];
+  /** What it doesn't do yet, or what hasn't been measured. */
+  limits: string[];
   links: Link[];
   demo: DemoInfo;
   video?: ProjectVideo;
-  /** A real screenshot, shown when there is no recording. */
+  /** Used when there is no recording. */
   screenshot?: ScreenshotInfo;
-  disclaimer?: string;
   accent: Accent;
-  /** Content you still need to supply for this project. */
-  missing: string[];
 }
 
 export interface ExperienceItem {
@@ -117,13 +80,4 @@ export interface EducationItem {
   school: string;
   period: string;
   details?: string[];
-}
-
-export interface WorkbenchItem {
-  title: string;
-  summary: string;
-  stack: string[];
-  links: Link[];
-  note?: string;
-  image?: ScreenshotInfo;
 }

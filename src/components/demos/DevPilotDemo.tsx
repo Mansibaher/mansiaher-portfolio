@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import type { Project } from "@/data/types";
 import { Card, Code, StepNav, Steps } from "./shared";
 
 // Walkthrough of DevPilot's real API sequence (from its README), with
@@ -35,7 +34,7 @@ const SAMPLE_QUERIES = [
   },
 ];
 
-export default function DevPilotDemo({ project }: { project: Project }) {
+export default function DevPilotDemo() {
   const [step, setStep] = useState(0);
   return (
     <div>
@@ -52,7 +51,7 @@ export default function DevPilotDemo({ project }: { project: Project }) {
       </div>
       <StepNav step={step} count={STEPS.length} onStep={setStep} />
       <p className="mt-6 text-xs text-slate-500">
-        Not built yet ({project.roadmap.filter((m) => m.state === "planned").map((m) => m.label).join(", ")}): hybrid retrieval and LLM-written answers.
+        Not built yet: hybrid retrieval and LLM-written answers.
         DevPilot&apos;s own browser workspace runs locally and isn&apos;t hosted publicly, so this walkthrough uses sample responses instead.
       </p>
     </div>

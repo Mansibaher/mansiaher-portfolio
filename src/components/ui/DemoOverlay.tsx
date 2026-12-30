@@ -4,6 +4,7 @@ import dynamic from "next/dynamic";
 import { useEffect, useRef } from "react";
 import { getProject } from "@/data/projects";
 import { actions, useWorld } from "@/lib/store";
+import { ProjectMedia } from "../sections/CaseStudy";
 import { CloseIcon } from "./icons";
 import { usePresence } from "./usePresence";
 import { useFocusTrap } from "./useFocusTrap";
@@ -47,7 +48,7 @@ export function DemoOverlay() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="demo-title"
-        className={`panel flex max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-2xl ${demo.kind === "live" ? "h-full" : ""}`}
+        className="panel flex max-h-full w-full max-w-5xl flex-col overflow-hidden rounded-2xl"
         style={{ visibility: "hidden" }}
       >
         <header className="flex shrink-0 items-center gap-3 border-b border-white/5 px-4 py-3 md:px-5">
@@ -57,27 +58,25 @@ export function DemoOverlay() {
             <i className="h-2.5 w-2.5 rounded-full bg-slate-700" />
           </span>
           <h2 id="demo-title" className="truncate font-mono text-sm text-slate-300">
-            {project.title} · {demo.kind === "live" ? "live demo" : demo.kind === "guided" ? "guided demo" : "demo"}
+            {project.title} · {demo.kind === "guided" ? "guided demo" : project.video ? "recording" : "screenshot"}
           </h2>
           <button type="button" className="btn btn--small ml-auto" onClick={() => actions.closeDemo()}>
             <CloseIcon size={14} /> <span className="max-sm:sr-only">Back to the workspace</span>
           </button>
         </header>
 
-        {demo.kind === "live" && <iframe title={`${project.title} demo`} src={demo.url} className="w-full flex-1 bg-black" />}
-        {demo.kind !== "live" && (
-          <div className="min-h-0 flex-1 overflow-y-auto p-4 md:p-7">
-            <div className="placeholder-banner" role="note">
-              <strong className="font-semibold">{demo.kind === "guided" ? "Sample data" : "Placeholder"}</strong> ·{" "}
-              {demo.kind === "guided" ? demo.dataNote : demo.note}
-            </div>
-            {Guided && (
-              <div className="mt-6">
-                <Guided project={project} />
+        <div className="min-h-0 flex-1 overflow-y-auto p-4 md:p-7">
+          {demo.kind === "guided" ? (
+            <>
+              <div className="placeholder-banner" role="note">
+                <strong className="font-semibold">Sample data</strong> · {demo.dataNote}
               </div>
-            )}
-          </div>
-        )}
+              <div className="mt-6">{Guided && <Guided />}</div>
+            </>
+          ) : (
+            <ProjectMedia project={project} />
+          )}
+        </div>
       </div>
     </div>
   );

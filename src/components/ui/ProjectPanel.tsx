@@ -1,26 +1,13 @@
 "use client";
 
 import Link from "next/link";
-import { useRef, useState } from "react";
+import { useRef } from "react";
 import { getProject, projectIndex, projects } from "@/data/projects";
 import type { Project } from "@/data/types";
 import { actions, useWorld } from "@/lib/store";
-import {
-  ProjectArchitecture,
-  ProjectBadges,
-  ProjectEngineering,
-  ProjectOverview,
-  ProjectResults,
-} from "../sections/ProjectSections";
+import { CaseStudy, ProjectBadges, ProjectMedia } from "../sections/CaseStudy";
 import { CloseIcon } from "./icons";
 import { usePresence } from "./usePresence";
-
-const TABS = [
-  { id: "overview", label: "Overview", Body: ProjectOverview },
-  { id: "architecture", label: "Architecture", Body: ProjectArchitecture },
-  { id: "engineering", label: "Engineering", Body: ProjectEngineering },
-  { id: "results", label: "Results", Body: ProjectResults },
-] as const;
 
 export function ProjectPanel() {
   const focusedId = useWorld((s) => s.focusedId);
@@ -43,25 +30,13 @@ export function ProjectPanel() {
 }
 
 function PanelBody({ project }: { project: Project }) {
-  const [tab, setTab] = useState<(typeof TABS)[number]["id"]>("overview");
   const index = projectIndex(project.id);
   const prev = projects[(index - 1 + projects.length) % projects.length];
   const next = projects[(index + 1) % projects.length];
-  const Active = TABS.find((t) => t.id === tab)!.Body;
-
-  const onTabKey = (e: React.KeyboardEvent) => {
-    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-    e.preventDefault();
-    e.stopPropagation();
-    const i = TABS.findIndex((t) => t.id === tab);
-    const n = TABS[(i + (e.key === "ArrowRight" ? 1 : TABS.length - 1)) % TABS.length];
-    setTab(n.id);
-    document.getElementById(`tab-${n.id}`)?.focus();
-  };
 
   return (
     <>
-      <header className="shrink-0 px-5 pt-5 md:px-6 md:pt-6">
+      <header className="shrink-0 border-b border-white/5 px-5 pb-4 pt-5 md:px-6 md:pt-6">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <p className="eyebrow">
@@ -76,39 +51,18 @@ function PanelBody({ project }: { project: Project }) {
         <div className="mt-3">
           <ProjectBadges project={project} />
         </div>
-        <div role="tablist" aria-label="Project sections" className="tabs mt-4" onKeyDown={onTabKey}>
-          {TABS.map((t) => (
-            <button
-              key={t.id}
-              id={`tab-${t.id}`}
-              role="tab"
-              type="button"
-              aria-selected={tab === t.id}
-              aria-controls="project-tabpanel"
-              tabIndex={tab === t.id ? 0 : -1}
-              className="tab"
-              onClick={() => setTab(t.id)}
-            >
-              {t.label}
-            </button>
-          ))}
-        </div>
       </header>
 
-      <div
-        id="project-tabpanel"
-        role="tabpanel"
-        aria-labelledby={`tab-${tab}`}
-        tabIndex={0}
-        className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-5 py-5 md:px-6"
-      >
-        <Active project={project} />
+      <div tabIndex={0} role="region" aria-label={`About ${project.title}`} className="min-h-0 flex-1 overflow-y-auto overflow-x-hidden px-5 py-5 md:px-6">
+        <p className="mb-5 text-[15px] leading-relaxed text-slate-200">{project.summary}</p>
+        <ProjectMedia project={project} />
+        <CaseStudy project={project} heading="h3" />
       </div>
 
       <footer className="shrink-0 border-t border-white/5 px-5 py-3.5 md:px-6">
         <div className="flex items-center gap-2">
           <button type="button" className="btn btn--primary flex-1" onClick={() => actions.openDemo()}>
-            {project.demo.kind === "live" ? "Open live demo" : "Open guided demo"}
+            {project.demo.kind === "guided" ? "Open guided demo" : project.video ? "Watch the recording" : "View the screenshot"}
           </button>
           <button type="button" className="icon-btn !border-white/10" onClick={() => actions.focus(prev.id)} aria-label={`Previous project: ${prev.title}`}>
             ←
