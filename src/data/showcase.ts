@@ -53,7 +53,7 @@ export const featured: FeaturedProject[] = [
     kind: "Backend · Data pipelines",
     what: "Validates uploaded data against versioned rules, quarantines bad rows, and replays corrected records with an audit trail.",
     result: {
-      value: "Killed mid-run, resumed with 0 duplicates.",
+      value: "0 duplicate records after a forced stop.",
       context: "A 2,000-row PostgreSQL run, stopped after 250 committed rows. This tests the processing code, not Celery delivery.",
     },
     tags: ["FastAPI", "PostgreSQL", "Celery", "Redis"],
