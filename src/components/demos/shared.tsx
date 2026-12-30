@@ -35,7 +35,7 @@ export function Steps({
 
 export function Card({ title, children, tag }: { title?: string; children: ReactNode; tag?: string }) {
   return (
-    <section className="rounded-xl border border-white/5 bg-white/[0.02] p-4">
+    <section className="min-w-0 rounded-xl border border-white/5 bg-white/[0.02] p-4">
       {(title || tag) && (
         <div className="mb-3 flex items-center justify-between gap-2">
           {title && <h3 className="text-sm font-medium text-white">{title}</h3>}

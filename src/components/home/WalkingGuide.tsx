@@ -32,11 +32,12 @@ export function WalkingGuide({ stops }: { stops: Stop[] }) {
       last = now;
       const vw = window.innerWidth;
       const vh = window.innerHeight;
-      const phone = vw < 768;
       const titles = stops.map((s) => {
         const n = document.getElementById(s.id);
         return n ? (n.matches("h1,h2") ? n : n.querySelector("h2")) : null;
       });
+      // Without a side margin to stand in, it sits at the right edge, above the title.
+      const phone = vw < 768 || (titles[1]?.getBoundingClientRect().left ?? 80) < 72;
       let i = 0;
       titles.forEach((t, k) => {
         if (t && t.getBoundingClientRect().top < vh * 0.7) i = k;

@@ -909,3 +909,10 @@ html[data-boot="1"] .boot {
 @media (max-width: 767px) {
   .platform-label__status { display: none; }
 }
+@media (max-width: 379px) {
+  .platform-label { padding: 6px 8px; font-size: 11px; }
+}
+/* Landscape phones: the labels reach the bottom edge. */
+@media (max-height: 480px) {
+  .home__hint, .platform-label__status { display: none; }
+}
