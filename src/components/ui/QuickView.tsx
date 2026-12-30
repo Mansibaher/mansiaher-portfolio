@@ -9,11 +9,9 @@ import {
   AboutSection,
   ContactSection,
   ExperienceSection,
-  ResearchSection,
   ResumeSection,
   SectionTitle,
   SkillsSection,
-  WorkbenchSection,
 } from "../sections/ProfileSections";
 import { CloseIcon } from "./icons";
 import { usePresence } from "./usePresence";
@@ -24,12 +22,10 @@ export const QUICK_NAV: { id: QuickSection; label: string }[] = [
   { id: "about", label: "About" },
   { id: "skills", label: "Skills" },
   { id: "experience", label: "Experience" },
-  { id: "research", label: "Research" },
-  { id: "workbench", label: "Workbench" },
-  { id: "contact", label: "Resume & contact" },
+  { id: "contact", label: "Résumé and contact" },
 ];
 
-/** Recruiter-friendly flat view: everything important, no 3D required. */
+/** Everything in the workspace as a plain, scrollable page. */
 export function QuickView() {
   const open = useWorld((s) => s.quickViewOpen);
   const section = useWorld((s) => s.quickSection);
@@ -84,8 +80,6 @@ export function QuickView() {
             ))}
           </ul>
           <div className="mt-auto space-y-2 text-xs">
-            <Link className="link block" href="/tour">Take a Tour →</Link>
-            <Link className="link block" href="/about">Open as a page ↗</Link>
             <button type="button" className="link" onClick={() => actions.closeQuickView()}>
               ← Back to the 3D world
             </button>
@@ -116,7 +110,7 @@ export function QuickView() {
 
           <div ref={scroller} className="relative min-h-0 flex-1 space-y-14 overflow-y-auto px-5 py-6 md:px-10 md:py-9">
             <section id="qv-projects" aria-labelledby="qv-h-projects">
-              <SectionTitle id="qv-h-projects" eyebrow="Flagship work" title="Projects" />
+              <SectionTitle id="qv-h-projects" title="Projects" />
               <ul className="grid gap-3 sm:grid-cols-2">
                 {projects.map((p) => (
                   <li key={p.id} className="flex flex-col rounded-xl border border-white/5 bg-white/[0.015] p-4">
@@ -125,7 +119,7 @@ export function QuickView() {
                       <span className="chip chip--status shrink-0">{statusLabel[p.status]}</span>
                     </div>
                     <p className="mt-0.5 text-xs text-slate-500">{p.category}</p>
-                    <p className="mt-2 text-[13px] leading-relaxed text-slate-400">{p.tagline}</p>
+                    <p className="mt-2 text-[13px] leading-relaxed text-slate-400">{p.summary}</p>
                     <div className="mt-auto flex flex-wrap gap-2 pt-4">
                       <button type="button" className="btn btn--small" onClick={() => actions.focus(p.id)}>
                         Explore in 3D
@@ -138,37 +132,27 @@ export function QuickView() {
             </section>
 
             <section id="qv-about" aria-labelledby="qv-h-about">
-              <SectionTitle id="qv-h-about" eyebrow="Hello" title="About me" />
+              <SectionTitle id="qv-h-about" title="About" />
               <AboutSection />
             </section>
 
             <section id="qv-skills" aria-labelledby="qv-h-skills">
-              <SectionTitle id="qv-h-skills" eyebrow="Toolbox" title="Skills" />
+              <SectionTitle id="qv-h-skills" title="Skills" />
               <SkillsSection />
             </section>
 
             <section id="qv-experience" aria-labelledby="qv-h-exp">
-              <SectionTitle id="qv-h-exp" eyebrow="Background" title="Experience & education" />
+              <SectionTitle id="qv-h-exp" title="Experience & education" />
               <ExperienceSection />
-            </section>
-
-            <section id="qv-research" aria-labelledby="qv-h-research">
-              <SectionTitle id="qv-h-research" eyebrow="Master's thesis" title="Research" />
-              <ResearchSection onOpenProject={(id) => actions.focus(id)} />
-            </section>
-
-            <section id="qv-workbench" aria-labelledby="qv-h-work">
-              <SectionTitle id="qv-h-work" eyebrow="Other projects" title="Workbench" />
-              <WorkbenchSection />
             </section>
 
             <section id="qv-contact" aria-labelledby="qv-h-contact" className="grid gap-10 pb-6 md:grid-cols-2">
               <div>
-                <SectionTitle id="qv-h-contact" eyebrow="Resume" title="Resume" />
+                <SectionTitle id="qv-h-contact" title="Résumé" />
                 <ResumeSection />
               </div>
               <div>
-                <SectionTitle eyebrow="Say hello" title="Contact" />
+                <SectionTitle title="Contact" />
                 <ContactSection />
               </div>
             </section>

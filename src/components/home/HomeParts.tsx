@@ -2,9 +2,6 @@ import Link from "next/link";
 import { DemoVideo } from "./DemoVideo";
 import type { FeaturedProject, MoreProject, ShowcaseImage, ShowcaseLink } from "@/data/showcase";
 
-// Server-rendered building blocks for the homepage. The only client code is
-// the demo player; everything else is static and readable without interaction.
-
 export function Shot({ image, className = "" }: { image: ShowcaseImage; className?: string }) {
   return (
     <picture className={`h-thumb ${image.fit === "contain" ? "h-thumb--contain" : ""} ${className}`}>
@@ -51,11 +48,9 @@ export function Tags({ items }: { items: string[] }) {
   );
 }
 
-/** layout: "wide" puts the demo beside the text, "stack" puts the text under it. */
-export function FeaturedCard({ p, index, layout }: { p: FeaturedProject; index: number; layout: "wide" | "wide-flip" | "stack" }) {
-  const n = String(index + 1).padStart(2, "0");
+export function FeaturedCard({ p }: { p: FeaturedProject }) {
   return (
-    <article id={p.id} className={`h-work h-work--${layout}`} aria-labelledby={`${p.id}-title`}>
+    <article id={p.id} className="h-work h-work--wide" aria-labelledby={`${p.id}-title`}>
       <div className="h-work__media">
         {p.video ? (
           <DemoVideo id={p.id} title={p.title} src={p.video.src} poster={p.video.poster} width={p.video.width} height={p.video.height} />
@@ -74,7 +69,6 @@ export function FeaturedCard({ p, index, layout }: { p: FeaturedProject; index: 
       </div>
       <div className="h-work__text">
         <p className="h-label">
-          <span className="h-label__num">{n}</span>
           <span>{p.kind}</span>
           {p.status && <span className="h-status">{p.status}</span>}
         </p>
@@ -117,14 +111,13 @@ export function MoreRow({ p }: { p: MoreProject }) {
   );
 }
 
-export function SectionHead({ id, index, label, title, aside }: { id: string; index: string; label: string; title: string; aside?: React.ReactNode }) {
+export function SectionHead({ id, index, title, aside }: { id: string; index: string; title: string; aside?: React.ReactNode }) {
   return (
     <header className="h-head">
       <div>
-        <p className="h-head__label">
+        <p className="h-head__label" aria-hidden>
           <span className="h-head__index">{index}</span>
-          <span className="h-head__rule" aria-hidden />
-          {label}
+          <span className="h-head__rule" />
         </p>
         <h2 id={id} className="h-head__title">{title}</h2>
       </div>

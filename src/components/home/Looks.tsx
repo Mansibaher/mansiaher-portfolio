@@ -9,39 +9,17 @@ const LOOKS = [
   { id: "mint", label: "Mint", color: "#4ade80" },
 ] as const;
 
-const GUIDES = [
-  { id: "dot", label: "Dot" },
-  { id: "bot", label: "Bot" },
-  { id: "cat", label: "Cat" },
-  { id: "ghost", label: "Ghost" },
-] as const;
-
-/** Sets html[data-look] / html[data-guide] (the pre-paint script in layout.tsx restores them on load). */
-function apply(key: "look" | "guide", id: string, fallback: string) {
-  const d = document.documentElement;
-  if (id === fallback) delete d.dataset[key];
-  else d.dataset[key] = id;
-  try {
-    if (id === fallback) localStorage.removeItem(key);
-    else localStorage.setItem(key, id);
-  } catch {}
-}
-
-/** A small control, bottom left: pick the site's accent colour and the guide character. */
+/** Four swatches, bottom left, that change the page's accent color. */
 export function Looks() {
-  const [open, setOpen] = useState(false);
   const [look, setLook] = useState("cyan");
-  const [guide, setGuide] = useState("dot");
   const [away, setAway] = useState(false);
   const box = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    setLook(document.documentElement.dataset.look ?? "cyan");
-    setGuide(document.documentElement.dataset.guide ?? "dot");
-  }, []);
+  // The script in layout.tsx restores the saved color before first paint.
+  useEffect(() => setLook(document.documentElement.dataset.look ?? "cyan"), []);
 
-  // Where there is no empty margin for it (see .l-looks[data-away] in home.css), the
-  // control shows only over the opening screen and in its own space below the footer.
+  // Below 1280px there is no margin for the swatches (see .l-looks[data-away]), so
+  // they show only over the opening screen and in their own space below the footer.
   useEffect(() => {
     const page = box.current?.closest(".h-root");
     if (!page) return;
@@ -59,64 +37,23 @@ export function Looks() {
     };
   }, []);
 
-  useEffect(() => {
-    if (!open) return;
-    const close = (e: Event) => {
-      if (e instanceof KeyboardEvent ? e.key === "Escape" : !box.current?.contains(e.target as Node)) setOpen(false);
-    };
-    window.addEventListener("pointerdown", close);
-    window.addEventListener("keydown", close);
-    return () => {
-      window.removeEventListener("pointerdown", close);
-      window.removeEventListener("keydown", close);
-    };
-  }, [open]);
+  const pick = (id: string) => {
+    setLook(id);
+    const { dataset } = document.documentElement;
+    if (id === "cyan") delete dataset.look;
+    else dataset.look = id;
+    try {
+      localStorage.setItem("look", id);
+    } catch {}
+  };
 
   return (
-    <div className="l-looks" ref={box} data-away={away && !open ? "" : undefined}>
-      {open && (
-        <div className="l-looks__panel" role="group" aria-label="Customize the site">
-          <p className="l-looks__h">Color</p>
-          <div className="l-looks__row">
-            {LOOKS.map((l) => (
-              <button
-                key={l.id}
-                type="button"
-                className="l-looks__opt"
-                aria-pressed={look === l.id}
-                onClick={() => {
-                  setLook(l.id);
-                  apply("look", l.id, "cyan");
-                }}
-              >
-                <span className="l-looks__dot" style={{ background: l.color }} aria-hidden />
-                {l.label}
-              </button>
-            ))}
-          </div>
-          <p className="l-looks__h">Guide character</p>
-          <div className="l-looks__row">
-            {GUIDES.map((g) => (
-              <button
-                key={g.id}
-                type="button"
-                className="l-looks__opt"
-                aria-pressed={guide === g.id}
-                onClick={() => {
-                  setGuide(g.id);
-                  apply("guide", g.id, "dot");
-                }}
-              >
-                {g.label}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
-      <button type="button" className="l-looks__btn" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-        <span className="l-looks__swatch" aria-hidden />
-        <span className="l-looks__label">Looks</span>
-      </button>
+    <div className="l-looks" ref={box} role="group" aria-label="Accent color" data-away={away || undefined}>
+      {LOOKS.map((l) => (
+        <button key={l.id} type="button" className="l-looks__btn" aria-label={l.label} aria-pressed={look === l.id} onClick={() => pick(l.id)}>
+          <span style={{ background: l.color }} />
+        </button>
+      ))}
     </div>
   );
 }

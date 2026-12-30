@@ -12,8 +12,6 @@ export type QuickSection =
   | "about"
   | "skills"
   | "experience"
-  | "research"
-  | "workbench"
   | "contact";
 
 export interface WorldState {
@@ -36,7 +34,7 @@ let state: WorldState = {
   quickViewOpen: false,
   quickSection: null,
   reducedMotion: false,
-  layout: "diamond",
+  layout: "ring",
   sceneReady: false,
   entered: false,
 };

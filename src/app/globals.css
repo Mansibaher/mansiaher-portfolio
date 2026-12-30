@@ -111,27 +111,6 @@ body {
   font-size: 14px;
 }
 
-.skeleton-col {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.04);
-  background: rgba(255, 255, 255, 0.015);
-  border-radius: 12px;
-  padding: 16px;
-}
-.skeleton {
-  display: block;
-  height: 10px;
-  border-radius: 4px;
-  background: rgba(94, 231, 255, 0.1);
-}
-.skeleton--card {
-  height: 56px;
-  border-radius: 8px;
-  background: rgba(167, 139, 250, 0.08);
-}
-
 .link {
   color: var(--cyan);
   text-underline-offset: 3px;
@@ -272,30 +251,6 @@ video.media__frame {
   flex-direction: column;
   gap: 6px;
 }
-.arch__layer {
-  display: grid;
-  grid-template-columns: 28px 1fr;
-  gap: 10px;
-  padding: 10px 12px;
-  border-radius: 10px;
-  border: 1px solid rgba(94, 231, 255, 0.1);
-  background: linear-gradient(90deg, rgba(94, 231, 255, 0.05), transparent 70%);
-  position: relative;
-}
-.arch__layer + .arch__layer::before {
-  content: "";
-  position: absolute;
-  left: 25px;
-  top: -7px;
-  height: 7px;
-  border-left: 1px dashed rgba(94, 231, 255, 0.35);
-}
-.arch__index {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  color: var(--cyan);
-  padding-top: 2px;
-}
 
 /* ---------- Roadmap ---------- */
 .milestone {
@@ -306,23 +261,8 @@ video.media__frame {
   flex-shrink: 0;
   border: 1px solid rgba(148, 163, 184, 0.5);
 }
-.milestone--done {
-  background: var(--cyan);
-  border-color: var(--cyan);
-}
-.milestone--in-progress {
-  background: var(--amber);
-  border-color: var(--amber);
-}
 
 /* ---------- Tabs ---------- */
-.tabs {
-  display: flex;
-  gap: 2px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
-  overflow-x: auto;
-  scrollbar-width: none;
-}
 .tab {
   padding: 8px 10px;
   font-size: 13px;
@@ -506,17 +446,6 @@ video.media__frame {
   color: white;
   background: rgba(255, 255, 255, 0.04);
 }
-.nav-link {
-  padding: 6px 10px;
-  font-size: 13px;
-  color: rgb(148 163 184);
-  border-radius: 8px;
-  cursor: pointer;
-  transition: color 0.2s;
-}
-.nav-link:hover {
-  color: white;
-}
 .btn:disabled {
   opacity: 0.2;
   cursor: not-allowed;
@@ -527,12 +456,6 @@ video.media__frame {
   background:
     radial-gradient(ellipse 80% 40% at 50% -10%, rgba(94, 231, 255, 0.08), transparent),
     var(--bg);
-}
-.page-h2 {
-  font-size: 18px;
-  font-weight: 600;
-  color: white;
-  margin-bottom: 16px;
 }
 
 /* ---------- Misc ---------- */
@@ -585,6 +508,10 @@ video.media__frame {
 }
 .home__track[data-active] {
   height: calc(100svh + 110svh);
+}
+/* On the homepage the camera move is short, so the projects come up sooner. */
+.home__track[data-active][data-short] {
+  height: calc(100svh + 40svh);
 }
 .home[data-mode="fallback"] .home__track {
   height: 100svh;
@@ -689,6 +616,8 @@ video.media__frame {
   font-size: 15px;
 }
 .landing__link {
+  display: inline-flex;
+  align-items: center;
   min-height: 44px;
   padding: 0 8px;
   font-size: 14px;
@@ -733,6 +662,9 @@ video.media__frame {
 @media (max-width: 767px) {
   .home__track[data-active] {
     height: calc(100svh + 55svh);
+  }
+  .home__track[data-active][data-short] {
+    height: calc(100svh + 25svh);
   }
   .landing {
     align-items: flex-end;
@@ -932,4 +864,48 @@ html[data-boot="1"] .boot {
   font-family: var(--font-mono);
   font-size: 12px;
   color: #e2e8f0;
+}
+
+/* ---------- Case studies (project pages and workspace panel) ---------- */
+.study > section { margin-top: 44px; }
+.study__h { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; color: white; }
+.study__text { margin-top: 12px; max-width: 44rem; font-size: 15.5px; line-height: 1.7; color: rgb(203 213 225); }
+.study__list { margin-top: 14px; max-width: 44rem; }
+.study__list > div { padding: 12px 0; border-top: 1px solid rgba(148, 163, 184, 0.14); }
+.study__list dt { font-weight: 500; color: white; }
+.study__list dd { margin-top: 2px; font-size: 15px; line-height: 1.65; color: rgb(170 182 195); }
+.study__steps { margin-top: 18px; max-width: 44rem; counter-reset: step; }
+.study__steps li { counter-increment: step; position: relative; padding: 0 0 20px 44px; }
+.study__steps li::before {
+  content: counter(step);
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 26px;
+  height: 26px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(94, 231, 255, 0.4);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--cyan);
+}
+.study__steps li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 30px; bottom: 4px; border-left: 1px solid rgba(94, 231, 255, 0.2); }
+.study__steps strong { display: block; font-weight: 500; color: white; }
+.study__steps span { font-size: 15px; line-height: 1.65; color: rgb(170 182 195); }
+.study__table { margin-top: 16px; max-width: 44rem; }
+.study__table table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.study__table :is(th, td) { padding: 10px 14px 10px 0; text-align: left; vertical-align: top; font-weight: 400; border-top: 1px solid rgba(148, 163, 184, 0.14); }
+.study__table thead th { border-top: 0; font-size: 13px; color: var(--color-slate-500); }
+.study__table tbody th { color: rgb(203 213 225); }
+.study__table td { color: white; font-variant-numeric: tabular-nums; }
+.study__table figcaption { margin-top: 8px; font-size: 13px; color: var(--color-slate-500); }
+.study__limits { margin-top: 12px; max-width: 44rem; list-style: disc; padding-left: 18px; font-size: 15px; line-height: 1.65; color: rgb(170 182 195); }
+.study__limits li + li { margin-top: 6px; }
+.panel .study > section { margin-top: 28px; }
+.panel .study__h { font-size: 16px; }
+.panel :is(.study__text, .study__list dd, .study__steps span, .study__limits) { font-size: 14px; }
+@media (max-width: 767px) {
+  .platform-label__status { display: none; }
 }

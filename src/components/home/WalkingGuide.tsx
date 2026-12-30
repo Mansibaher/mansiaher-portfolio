@@ -1,17 +1,18 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { CHAT_TOGGLE } from "./Chat";
 
 export type Stop = { id: string; say: string };
 
 /**
  * A small glowing dot with a face that travels down the page with the visitor.
  * It perches beside the current section title and says a few words, hops down
- * the margin between titles, and watches the mouse. Clicking it opens the chat.
+ * the margin between titles, and watches the mouse. Clicking it moves on to
+ * the next section, or back to the top from the last one.
  */
 export function WalkingGuide({ stops }: { stops: Stop[] }) {
   const root = useRef<HTMLButtonElement>(null);
+  const at = useRef(0);
   const [say, setSay] = useState("");
 
   useEffect(() => {
@@ -41,6 +42,7 @@ export function WalkingGuide({ stops }: { stops: Stop[] }) {
         if (t && t.getBoundingClientRect().top < vh * 0.7) i = k;
       });
 
+      at.current = i;
       const r = titles[i]?.getBoundingClientRect();
       const mid = r ? (phone ? r.top - 20 : r.top + r.height / 2) : 0;
       // The opening title fades as the camera moves in, so leave it early.
@@ -96,8 +98,15 @@ export function WalkingGuide({ stops }: { stops: Stop[] }) {
     };
   }, [stops]);
 
+  const next = () => {
+    const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth";
+    const to = at.current + 1 < stops.length ? document.getElementById(stops[at.current + 1].id) : null;
+    if (to) to.scrollIntoView({ block: "start", behavior });
+    else window.scrollTo({ top: 0, behavior });
+  };
+
   return (
-    <button ref={root} type="button" className="g-dot" onClick={() => window.dispatchEvent(new Event(CHAT_TOGGLE))} aria-label="Ask a question about Mansi">
+    <button ref={root} type="button" className="g-dot" onClick={next} aria-label="Go to the next section">
       <span className="g-dot__body" aria-hidden>
         <span className="g-dot__eyes">
           <i />

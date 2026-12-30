@@ -1,8 +1,4 @@
-// Content for the scrolling homepage. Kept deliberately short: the longer
-// explanations, architecture and verification details live on the case-study
-// pages (src/data/projects.ts) and in each repository. Every claim traces back
-// to a repository, its verification notes, the thesis notebooks or Mansi's
-// resume.
+// Short homepage copy. The full write-ups are in projects.ts.
 
 export interface ShowcaseImage {
   /** Path without extension; `.webp` and `.jpg` both exist in /public. */
@@ -26,11 +22,10 @@ export interface FeaturedProject {
   /** Short category shown above the name. */
   kind: string;
   status?: string;
-  /** One plain-language sentence, under 25 words. */
   what: string;
-  /** One verified result, with the minimum context needed to read it correctly. */
+  /** One result, and what it was measured on. */
   result?: { value: string; context: string };
-  /** A qualifier that must stay next to the claim (prototype, synthetic data, demo model). */
+  /** A limit the reader should know before clicking through. */
   note?: string;
   tags: string[];
   /** A real screen recording, played inline (see DemoVideo). */
@@ -58,10 +53,9 @@ export const featured: FeaturedProject[] = [
     kind: "Backend · Data pipelines",
     what: "Validates uploaded data against versioned rules, quarantines bad rows, and replays corrected records with an audit trail.",
     result: {
-      value: "0 duplicate records in a crash-recovery test.",
-      context: "2,000-row PostgreSQL run: the processing core (not Celery) was hard-killed after 250 committed rows, then resumed from its checkpoint once the lease expired.",
+      value: "Killed mid-run, resumed with 0 duplicates.",
+      context: "A 2,000-row PostgreSQL run, stopped after 250 committed rows. This tests the processing code, not Celery delivery.",
     },
-    note: "Runs locally on synthetic demo data.",
     tags: ["FastAPI", "PostgreSQL", "Celery", "Redis"],
     video: { src: "/media/dataguard-demo.mp4?v=3", poster: "/media/dataguard-demo-poster.jpg?v=3", width: 1280, height: 800 },
     links: [
@@ -74,10 +68,10 @@ export const featured: FeaturedProject[] = [
     title: "DevPilot AI",
     kind: "Backend · Code search",
     status: "In development",
-    what: "Search GitHub repositories in plain English and retrieve relevant code with file and line references.",
+    what: "Search a GitHub repository in plain English and get the matching code with its file and line numbers.",
     result: {
-      value: "Tested concurrent job claiming and crash recovery.",
-      context: "Workers claim indexing jobs from PostgreSQL with SKIP LOCKED and renew a heartbeat lease. Integration tests run two concurrent claimers and requeue a job whose lease went stale, simulating a crashed worker.",
+      value: "Tested with two workers claiming jobs at once.",
+      context: "The indexing queue is a PostgreSQL table with SKIP LOCKED and leases. Another test hands a stalled worker's job to a new one.",
     },
     tags: ["FastAPI", "PostgreSQL", "pgvector", "Docker"],
     video: { src: "/media/devpilot-demo.mp4?v=3", poster: "/media/devpilot-demo-poster.jpg?v=3", width: 1280, height: 800 },
@@ -92,10 +86,9 @@ export const featured: FeaturedProject[] = [
     kind: "Backend · Search & ranking",
     what: "Ranks job postings by how well a résumé documents each requirement, and cites the résumé line behind every match.",
     result: {
-      value: "Improved ranking on a synthetic benchmark.",
-      context: "Evidence-based ranking scored above keyword-only and vector-only baselines on a held-out split. Method and numbers are on the project page.",
+      value: "Ranked better than keywords or embeddings alone.",
+      context: "nDCG@10 of 0.96 against 0.84 and 0.79, on 36 synthetic postings that I wrote and labeled.",
     },
-    note: "Synthetic postings and labels I wrote; not evidence about hiring outcomes. Live Greenhouse and Lever calls not yet verified.",
     tags: ["FastAPI", "PostgreSQL", "pgvector", "Celery"],
     image: {
       base: "/media/stills/rolematch-evidence",
@@ -113,8 +106,12 @@ export const featured: FeaturedProject[] = [
     title: "AI-Enabled Water Leak Detection",
     kind: "Applied ML research",
     status: "M.S. thesis",
-    what: "Machine learning that locates which node of a simulated city water network is leaking, from pressure readings alone.",
-    note: "Demo: AquaTrace, a lab built on my thesis network with a separate demonstration model, not the thesis model.",
+    what: "Detects leaks in simulated city water networks from pressure readings.",
+    result: {
+      value: "96.1% recall, 95.9% F1 with a Random Forest.",
+      context: "Leak detection on the simulated LeakDB benchmark.",
+    },
+    note: "The recording is AquaTrace, a later demo with its own model.",
     tags: ["Python", "scikit-learn", "EPANET", "WNTR"],
     video: { src: "/media/aquatrace-demo.mp4?v=3", poster: "/media/aquatrace-demo-poster.jpg?v=3", width: 1280, height: 800 },
     links: [
@@ -129,7 +126,7 @@ export const more: MoreProject[] = [
     title: "AI Knowledge Copilot",
     status: "Prototype",
     what: "Retrieval-augmented Q&A over your PDFs: answers cite the file and page they came from.",
-    note: "Runs on a small local model; answer quality not measured.",
+    note: "Answer quality not measured yet.",
     tags: ["FastAPI", "ChromaDB", "Hugging Face"],
     image: {
       base: "/media/stills/copilot",
@@ -146,7 +143,7 @@ export const more: MoreProject[] = [
     title: "Brain Tumor MRI Classifier",
     status: "Prototype",
     what: "ResNet18 model that labels brain MRI scans as tumor or no tumor, with a Grad-CAM map of what drove each prediction.",
-    note: "No evaluation metrics recorded yet. Not a medical device.",
+    note: "Accuracy not measured yet.",
     tags: ["PyTorch", "Grad-CAM", "Streamlit"],
     image: {
       base: "/media/stills/mri",
@@ -163,7 +160,7 @@ export const more: MoreProject[] = [
   {
     title: "ClosetWise",
     status: "In progress",
-    what: "Private outfit planner with explainable recommendations; CLIP runs on-device to tag clothing from photos.",
+    what: "Outfit planner that explains its suggestions. CLIP runs locally to tag clothing from photos.",
     tags: ["Next.js", "FastAPI", "ONNX Runtime"],
     links: [{ label: "Code", href: "https://github.com/Mansibaher/closetwise", kind: "code" }],
   },
@@ -175,13 +172,12 @@ export const more: MoreProject[] = [
   },
 ];
 
-/** One line per role; the résumé has the full detail. */
 export const experienceBrief = [
   {
     role: "Research Assistant",
     org: "California State University, Los Angeles",
     period: "Aug 2025 – May 2026",
-    highlight: "Built a 5-stage Python ML pipeline processing 27,000+ acoustic and pressure sensor observations; on simulated LeakDB data, the Random Forest leak detector reached 96.1% recall and 95.9% F1.",
+    highlight: "Built a 5-stage Python pipeline for 27,000+ acoustic and pressure readings from Raspberry Pi sensors. Compared leak-detection models on a separate simulated benchmark for my thesis.",
   },
   {
     role: "Software Developer Intern",
@@ -204,15 +200,4 @@ export const educationBrief = [
     period: "2020 – 2024",
     highlight: "GPA 3.8/4.0, Distinction.",
   },
-];
-
-/** Condensed skill groups for the homepage; the full list lives on /about. */
-export const skillGroups: { group: string; items: string[] }[] = [
-  { group: "Languages", items: ["Python", "SQL", "TypeScript", "JavaScript", "Java", "C++", "Kotlin"] },
-  { group: "Frontend", items: ["React", "Next.js", "HTML/CSS", "Streamlit"] },
-  { group: "Backend", items: ["FastAPI", "SQLAlchemy", "Alembic", "Celery", "REST APIs", "JWT", "Firebase"] },
-  { group: "Data", items: ["PostgreSQL", "pgvector", "Redis", "MySQL", "MongoDB", "Pandas", "Tableau"] },
-  { group: "Testing & ops", items: ["pytest", "Playwright", "Docker", "GitHub Actions (CI/CD)", "GCP", "Azure ML"] },
-  { group: "ML / AI", items: ["scikit-learn", "XGBoost", "PyTorch", "TensorFlow", "Hugging Face", "RAG"] },
-  { group: "CS fundamentals", items: ["Data Structures & Algorithms", "Object-Oriented Programming", "Database Design"] },
 ];

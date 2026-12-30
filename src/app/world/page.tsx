@@ -4,7 +4,7 @@ import Portfolio from "@/components/Portfolio";
 export const metadata: Metadata = {
   title: "3D workspace",
   description:
-    "An optional interactive 3D workspace: four miniature project labs with guided demos. The main portfolio is a regular scrolling page at the site root.",
+    "Six projects as miniature 3D labs, with demos and write-ups.",
   alternates: { canonical: "/world" },
 };
 

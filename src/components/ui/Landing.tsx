@@ -1,11 +1,11 @@
 "use client";
 
+import Link from "next/link";
 import { profile } from "@/data/profile";
 import { actions } from "@/lib/store";
 
 /**
- * The first screen: who Mansi is, and two ways in. It sits above the 3D world
- * and fades out as the visitor scrolls into it.
+ * The first screen, above the 3D world. It fades out as the visitor scrolls in.
  */
 export function Landing({ onExplore, worldAvailable, embedded = false }: { onExplore: () => void; worldAvailable: boolean; embedded?: boolean }) {
   return (
@@ -26,19 +26,17 @@ export function Landing({ onExplore, worldAvailable, embedded = false }: { onExp
             <a href="#work" className="btn btn--primary landing__cta">
               See projects <span aria-hidden>↓</span>
             </a>
-            {worldAvailable && (
-              <button type="button" className="btn landing__cta" onClick={onExplore}>
-                Explore in 3D
-              </button>
-            )}
             {profile.resumeUrl && (
               <a className="btn landing__cta" href={profile.resumeUrl} download>
-                Résumé PDF
+                Résumé
               </a>
             )}
             <a className="landing__link" href={profile.contact.github} target="_blank" rel="noopener noreferrer">
               GitHub
             </a>
+            <Link className="landing__link" href="/world" prefetch={false}>
+              3D workspace
+            </Link>
           </div>
         ) : (
         <div className="landing__actions">
@@ -56,7 +54,7 @@ export function Landing({ onExplore, worldAvailable, embedded = false }: { onExp
             Quick View
           </button>
           <button type="button" className="landing__link" onClick={() => actions.openQuickView("contact")}>
-            Resume &amp; contact
+            Résumé and contact
           </button>
         </div>
         )}
@@ -64,7 +62,7 @@ export function Landing({ onExplore, worldAvailable, embedded = false }: { onExp
           <p className="landing__note">The 3D workspace needs WebGL, which isn&apos;t available here. Quick View has everything.</p>
         )}
       </div>
-      {worldAvailable && (
+      {worldAvailable && !embedded && (
         <p className="landing__hint" aria-hidden>
           Scroll to enter the workspace
         </p>

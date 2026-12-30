@@ -229,11 +229,7 @@ export default function Portfolio({ embedded = false }: { embedded?: boolean }) 
 
   return (
     <Root ref={root as React.Ref<never>} className="home" data-entered={entered || undefined} data-mode={mode}>
-      {embedded ? (
-        <a href="#work" className="skip-link">
-          Skip to projects
-        </a>
-      ) : (
+      {!embedded && (
         <a href="#quick-view-entry" className="skip-link" onClick={(e) => (e.preventDefault(), actions.openQuickView())}>
           Skip the 3D world: open Quick View
         </a>
@@ -250,7 +246,7 @@ export default function Portfolio({ embedded = false }: { embedded?: boolean }) 
       <Landing onExplore={explore} worldAvailable={mode !== "fallback"} embedded={embedded} />
 
       {mode === "3d" && <PlatformLabels />}
-      <TopBar onHome={toLanding} embedded={embedded} />
+      {!embedded && <TopBar onHome={toLanding} />}
 
       {mode === "3d" && (
         <p className="home__hint" style={{ opacity: focusedId || !ready || !entered ? 0 : 1 }} aria-hidden>
@@ -259,7 +255,7 @@ export default function Portfolio({ embedded = false }: { embedded?: boolean }) 
       )}
 
       {/* Scroll runway: landing screen + the camera's approach. */}
-      <div ref={track} className="home__track" data-active={mode !== "fallback" || undefined} aria-hidden>
+      <div ref={track} className="home__track" data-active={mode !== "fallback" || undefined} data-short={embedded || undefined} aria-hidden>
         {!embedded && <span id="work" className="home__work-anchor" />}
       </div>
 
