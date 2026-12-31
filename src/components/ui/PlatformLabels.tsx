@@ -11,6 +11,7 @@ export function PlatformLabels() {
   const hoveredId = useWorld((s) => s.hoveredId);
   const ready = useWorld((s) => s.sceneReady);
   const entered = useWorld((s) => s.entered);
+  useWorld((s) => s.look); // redraw the dots when the color changes
 
   return (
     <nav aria-label="Projects in the 3D world" className="pointer-events-none fixed inset-0 z-10 overflow-hidden">

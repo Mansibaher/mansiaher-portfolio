@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { actions } from "@/lib/store";
 
 const LOOKS = [
   { id: "cyan", label: "Cyan", color: "#5ee7ff" },
@@ -39,6 +40,7 @@ export function Looks() {
 
   const pick = (id: string) => {
     setLook(id);
+    actions.look(id);
     const { dataset } = document.documentElement;
     if (id === "cyan") delete dataset.look;
     else dataset.look = id;

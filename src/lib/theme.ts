@@ -1,11 +1,34 @@
 import { Color } from "three";
 
+// The color swatches set the main scene color. Reading it through getters keeps
+// every `palette.cyan` in the scene on the chosen color; Experience remounts the
+// platforms when it changes.
+const LOOK_COLORS = {
+  cyan: { main: "#5ee7ff", grid: "#22d3ee" },
+  violet: { main: "#a78bfa", grid: "#8b5cf6" },
+  amber: { main: "#fbbf24", grid: "#f59e0b" },
+  mint: { main: "#4ade80", grid: "#22c55e" },
+} as const;
+
+export type SceneLook = keyof typeof LOOK_COLORS;
+
+let look: SceneLook = "cyan";
+
+export function setSceneLook(id: string | undefined): SceneLook {
+  look = id && id in LOOK_COLORS ? (id as SceneLook) : "cyan";
+  return look;
+}
+
 // Shared scene palette. Keep the lighting restrained: cyan + white,
 // with violet/amber only as occasional accents.
 export const palette = {
   background: "#05070a",
-  grid: "#22d3ee",
-  cyan: "#5ee7ff",
+  get grid(): string {
+    return LOOK_COLORS[look].grid;
+  },
+  get cyan(): string {
+    return LOOK_COLORS[look].main;
+  },
   water: "#38bdf8",
   white: "#e8f6ff",
   violet: "#a78bfa",
@@ -25,7 +48,9 @@ export const palette = {
 export type Accent = "cyan" | "violet" | "amber" | "ice";
 
 export const accentColor: Record<Accent, string> = {
-  cyan: palette.cyan,
+  get cyan() {
+    return palette.cyan;
+  },
   violet: palette.violet,
   amber: palette.amber,
   ice: palette.ice,

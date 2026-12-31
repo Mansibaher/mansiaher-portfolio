@@ -32,6 +32,7 @@ const PLATFORMS: Record<string, PlatformComponent> = {
 
 export default function Experience({ paused = false }: { paused?: boolean }) {
   const layout = useWorld((s) => s.layout);
+  const look = useWorld((s) => s.look);
   const [quality, setQuality] = useState<"high" | "low">("high");
 
   return (
@@ -70,11 +71,11 @@ export default function Experience({ paused = false }: { paused?: boolean }) {
       {/* Cool rim light from behind for silhouette separation */}
       <directionalLight position={[-8, 5, -8]} intensity={0.45} color={palette.cyan} />
 
-      <IsoGrid />
+      <IsoGrid key={look} />
 
       {projects.map((p, i) => {
         const Platform = PLATFORMS[p.id];
-        return Platform ? <Platform key={p.id} project={p} position={platformPosition(i, layout)} /> : null;
+        return Platform ? <Platform key={`${p.id}-${look}`} project={p} position={platformPosition(i, layout)} /> : null;
       })}
 
       {quality === "high" && <Bloom strength={0.6} radius={0.55} threshold={1} />}

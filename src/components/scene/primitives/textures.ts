@@ -1,3 +1,4 @@
+import { palette } from "@/lib/theme";
 import { CanvasTexture, RepeatWrapping, SRGBColorSpace } from "three";
 import { seeded } from "@/lib/motion";
 
@@ -41,7 +42,7 @@ export function makeMonitorTexture(kind: MonitorKind, seed: number, accent: stri
     case "chart":
       for (let i = 0; i < 4; i++) {
         const y0 = 20 + i * 78;
-        ctx.strokeStyle = i % 2 ? accent : "#5ee7ff";
+        ctx.strokeStyle = i % 2 ? accent : palette.cyan;
         ctx.lineWidth = 3;
         sparkline(ctx, rand, 12, y0, 232, 46);
       }
@@ -51,7 +52,7 @@ export function makeMonitorTexture(kind: MonitorKind, seed: number, accent: stri
         const mine = rand() > 0.5;
         const w = 80 + rand() * 110;
         const h = 18 + Math.floor(rand() * 3) * 12;
-        ctx.fillStyle = mine ? "rgba(94,231,255,0.25)" : "rgba(255,255,255,0.08)";
+        ctx.fillStyle = mine ? `${palette.cyan}40` : "rgba(255,255,255,0.08)";
         roundRect(ctx, mine ? 244 - w : 12, y, w, h, 6);
         ctx.fill();
         y += h + 10;
@@ -119,7 +120,7 @@ export function makePreviewTexture(kind: PreviewKind, title: string, accent: str
       for (let i = 0; i < 3; i++) {
         const y = 156 + i * 112;
         panel(ctx, 32, y, 960, 96);
-        ctx.fillStyle = "#5ee7ff";
+        ctx.fillStyle = palette.cyan;
         ctx.font = "600 20px ui-monospace, monospace";
         ctx.fillText(["core/security.py  L12–51", "api/deps.py  L20–59", "services/auth.py  L88–127"][i], 52, y + 32);
         ctx.fillStyle = "#64748b";
@@ -137,7 +138,7 @@ export function makePreviewTexture(kind: PreviewKind, title: string, accent: str
         ctx.fillStyle = "#94a3b8";
         ctx.font = "16px ui-monospace, monospace";
         ctx.fillText(`SENSOR S${i + 1} · pressure`, 672, y + 24);
-        ctx.strokeStyle = i === 2 ? "#fbbf24" : "#5ee7ff";
+        ctx.strokeStyle = i === 2 ? "#fbbf24" : palette.cyan;
         ctx.lineWidth = 3;
         sparkline(ctx, rand, 672, y + 36, 304, 44, i === 2);
       }
@@ -163,7 +164,7 @@ export function makePreviewTexture(kind: PreviewKind, title: string, accent: str
       ];
       let y = 104;
       for (const b of bubbles) {
-        ctx.fillStyle = b.me ? "rgba(94,231,255,0.18)" : "rgba(255,255,255,0.06)";
+        ctx.fillStyle = b.me ? `${palette.cyan}2e` : "rgba(255,255,255,0.06)";
         roundRect(ctx, b.x, y, b.w, b.h, 12);
         ctx.fill();
         if (!b.me) {
@@ -263,7 +264,7 @@ function codeLines(
   accent: string,
   thickness = 5,
 ) {
-  const colors = ["#5ee7ff", "#e8f6ff", "#7dd3fc", accent, "#64748b"];
+  const colors = [palette.cyan, "#e8f6ff", "#7dd3fc", accent, "#64748b"];
   for (let y = y0; y < y1 - 4; y += lineH) {
     let x = x0 + Math.floor(rand() * 4) * 12;
     const tokens = 1 + Math.floor(rand() * 4);

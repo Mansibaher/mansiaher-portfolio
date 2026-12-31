@@ -79,6 +79,8 @@ export default function Portfolio({ embedded = false }: { embedded?: boolean }) 
   useEffect(() => {
     const ok = hasWebGL();
     setMode(ok ? "3d" : "fallback");
+    // Saved by the swatches; restored on <html> by the script in layout.tsx.
+    actions.look(document.documentElement.dataset.look);
     if (ok) setEngine(loadExperience());
 
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
