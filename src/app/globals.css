@@ -10,10 +10,17 @@
 :root {
   --bg: #05070a;
   --cyan: #5ee7ff;
+  --cyan-2: #a5f3fc;
+  --cyan-rgb: 94, 231, 255;
   --violet: #a78bfa;
   --amber: #fbbf24;
   color-scheme: dark;
 }
+
+/* Color picked with the swatches. home.css does the same for the homepage's own variables. */
+html[data-look="violet"] { --cyan: #a78bfa; --cyan-2: #ddd6fe; --cyan-rgb: 167, 139, 250; --color-cyan-300: #a78bfa; }
+html[data-look="amber"] { --cyan: #fbbf24; --cyan-2: #fde68a; --cyan-rgb: 251, 191, 36; --color-cyan-300: #fbbf24; }
+html[data-look="mint"] { --cyan: #4ade80; --cyan-2: #bbf7d0; --cyan-rgb: 74, 222, 128; --color-cyan-300: #4ade80; }
 
 html,
 body {
@@ -56,7 +63,7 @@ body {
 /* ---------- Panels ---------- */
 .panel {
   background: linear-gradient(180deg, rgba(14, 20, 27, 0.92), rgba(8, 12, 17, 0.94));
-  border: 1px solid rgba(94, 231, 255, 0.12);
+  border: 1px solid rgba(var(--cyan-rgb), 0.12);
   box-shadow:
     0 0 0 1px rgba(0, 0, 0, 0.4),
     0 24px 60px -20px rgba(0, 0, 0, 0.8),
@@ -83,7 +90,7 @@ body {
   white-space: nowrap;
 }
 .chip--status {
-  border-color: rgba(94, 231, 255, 0.35);
+  border-color: rgba(var(--cyan-rgb), 0.35);
   color: var(--cyan);
 }
 .chip--warn {
@@ -135,16 +142,16 @@ body {
   cursor: pointer;
 }
 .btn:hover {
-  border-color: rgba(94, 231, 255, 0.5);
+  border-color: rgba(var(--cyan-rgb), 0.5);
   color: white;
 }
 .btn--primary {
-  border-color: rgba(94, 231, 255, 0.5);
-  background: rgba(94, 231, 255, 0.1);
+  border-color: rgba(var(--cyan-rgb), 0.5);
+  background: rgba(var(--cyan-rgb), 0.1);
   color: var(--cyan);
 }
 .btn--primary:hover {
-  background: rgba(94, 231, 255, 0.18);
+  background: rgba(var(--cyan-rgb), 0.18);
 }
 .btn--small {
   padding: 6px 12px;
@@ -178,7 +185,7 @@ body {
   will-change: transform;
   padding: 6px 12px 6px 10px;
   border-radius: 999px;
-  border: 1px solid rgba(94, 231, 255, 0.18);
+  border: 1px solid rgba(var(--cyan-rgb), 0.18);
   background: rgba(5, 7, 10, 0.72);
   backdrop-filter: blur(6px);
   font-size: 12px;
@@ -188,9 +195,9 @@ body {
   user-select: none;
 }
 .platform-label[data-active] {
-  border-color: rgba(94, 231, 255, 0.6);
+  border-color: rgba(var(--cyan-rgb), 0.6);
   color: white;
-  box-shadow: 0 0 24px -6px rgba(94, 231, 255, 0.5);
+  box-shadow: 0 0 24px -6px rgba(var(--cyan-rgb), 0.5);
 }
 .platform-label__dot {
   width: 6px;
@@ -311,9 +318,9 @@ video.media__frame {
   border: 1px solid rgba(148, 163, 184, 0.4);
 }
 .step[data-state="current"] {
-  border-color: rgba(94, 231, 255, 0.5);
+  border-color: rgba(var(--cyan-rgb), 0.5);
   color: white;
-  background: rgba(94, 231, 255, 0.06);
+  background: rgba(var(--cyan-rgb), 0.06);
 }
 .step[data-state="current"] .step__n,
 .step[data-state="done"] .step__n {
@@ -338,11 +345,11 @@ video.media__frame {
   transition: border-color 0.2s, color 0.2s, background 0.2s;
 }
 .chip--button:hover {
-  border-color: rgba(94, 231, 255, 0.5);
+  border-color: rgba(var(--cyan-rgb), 0.5);
 }
 .chip--active {
-  border-color: rgba(94, 231, 255, 0.7);
-  background: rgba(94, 231, 255, 0.1);
+  border-color: rgba(var(--cyan-rgb), 0.7);
+  background: rgba(var(--cyan-rgb), 0.1);
   color: white;
 }
 .input {
@@ -356,7 +363,7 @@ video.media__frame {
 }
 .input:focus {
   outline: none;
-  border-color: rgba(94, 231, 255, 0.6);
+  border-color: rgba(var(--cyan-rgb), 0.6);
 }
 .pipe {
   stroke: rgba(56, 189, 248, 0.55);
@@ -368,7 +375,7 @@ video.media__frame {
 }
 .sensor {
   fill: #0e2a3a;
-  stroke: #5ee7ff;
+  stroke: var(--cyan);
   stroke-width: 2;
   transition: r 0.3s;
 }
@@ -403,7 +410,7 @@ video.media__frame {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  border-left: 1px solid rgba(94, 231, 255, 0.15);
+  border-left: 1px solid rgba(var(--cyan-rgb), 0.15);
   padding-left: 18px;
 }
 .timeline__item {
@@ -418,7 +425,7 @@ video.media__frame {
   height: 7px;
   border-radius: 999px;
   background: var(--cyan);
-  box-shadow: 0 0 10px rgba(94, 231, 255, 0.6);
+  box-shadow: 0 0 10px rgba(var(--cyan-rgb), 0.6);
 }
 .contact-row {
   display: flex;
@@ -430,8 +437,8 @@ video.media__frame {
   transition: border-color 0.2s, background 0.2s;
 }
 .contact-row:hover {
-  border-color: rgba(94, 231, 255, 0.4);
-  background: rgba(94, 231, 255, 0.04);
+  border-color: rgba(var(--cyan-rgb), 0.4);
+  background: rgba(var(--cyan-rgb), 0.04);
 }
 .qv-nav {
   width: 100%;
@@ -454,7 +461,7 @@ video.media__frame {
 /* ---------- Static pages ---------- */
 .static-page {
   background:
-    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(94, 231, 255, 0.08), transparent),
+    radial-gradient(ellipse 80% 40% at 50% -10%, rgba(var(--cyan-rgb), 0.08), transparent),
     var(--bg);
 }
 
@@ -477,7 +484,7 @@ video.media__frame {
 .loader {
   width: 28px;
   height: 28px;
-  border: 1px solid rgba(94, 231, 255, 0.5);
+  border: 1px solid rgba(var(--cyan-rgb), 0.5);
   transform: rotate(45deg);
   animation: loader 1.6s ease-in-out infinite;
 }
@@ -824,9 +831,9 @@ html[data-boot="1"] .boot {
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(circle at 50% 46%, rgba(94, 231, 255, 0.22), transparent 55%),
-    linear-gradient(rgba(94, 231, 255, 0.09) 1px, transparent 1px) 0 0 / 32px 32px,
-    linear-gradient(90deg, rgba(94, 231, 255, 0.09) 1px, transparent 1px) 0 0 / 32px 32px;
+    radial-gradient(circle at 50% 46%, rgba(var(--cyan-rgb), 0.22), transparent 55%),
+    linear-gradient(rgba(var(--cyan-rgb), 0.09) 1px, transparent 1px) 0 0 / 32px 32px,
+    linear-gradient(90deg, rgba(var(--cyan-rgb), 0.09) 1px, transparent 1px) 0 0 / 32px 32px;
 }
 .d-cover__dot,
 .d-cover__label {
@@ -841,10 +848,10 @@ html[data-boot="1"] .boot {
   width: 64px;
   height: 64px;
   border-radius: 50%;
-  background: radial-gradient(circle at 34% 28%, #fff, #a5f3fc 28%, var(--cyan) 62%, #1d8fb0);
+  background: radial-gradient(circle at 34% 28%, #fff, var(--cyan-2) 28%, var(--cyan) 62%, #1d8fb0);
   box-shadow:
-    0 0 18px rgba(94, 231, 255, 0.7),
-    0 0 54px rgba(94, 231, 255, 0.35);
+    0 0 18px rgba(var(--cyan-rgb), 0.7),
+    0 0 54px rgba(var(--cyan-rgb), 0.35);
   transition: scale 0.2s;
 }
 .d-cover__dot i {
@@ -858,7 +865,7 @@ html[data-boot="1"] .boot {
 }
 .d-cover__label {
   padding: 4px 12px;
-  border: 1px solid rgba(94, 231, 255, 0.35);
+  border: 1px solid rgba(var(--cyan-rgb), 0.35);
   border-radius: 999px;
   background: rgba(5, 7, 10, 0.8);
   font-family: var(--font-mono);
@@ -885,13 +892,13 @@ html[data-boot="1"] .boot {
   height: 26px;
   display: grid;
   place-items: center;
-  border: 1px solid rgba(94, 231, 255, 0.4);
+  border: 1px solid rgba(var(--cyan-rgb), 0.4);
   border-radius: 50%;
   font-family: var(--font-mono);
   font-size: 12px;
   color: var(--cyan);
 }
-.study__steps li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 30px; bottom: 4px; border-left: 1px solid rgba(94, 231, 255, 0.2); }
+.study__steps li:not(:last-child)::after { content: ""; position: absolute; left: 13px; top: 30px; bottom: 4px; border-left: 1px solid rgba(var(--cyan-rgb), 0.2); }
 .study__steps strong { display: block; font-weight: 500; color: white; }
 .study__steps span { font-size: 15px; line-height: 1.65; color: rgb(170 182 195); }
 .study__table { margin-top: 16px; max-width: 44rem; }
